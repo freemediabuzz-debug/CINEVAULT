@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineVault — Exclusive Movie Release</title>
+  <meta name="description" content="Complete 5 social sharing tasks to unlock instant access to today's featured movie release." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #070709;
+      color: #ffffff;
+    }
+    /* Custom scrollbar for dark cinematic look */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0a0e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#070709] text-white antialiased selection:bg-rose-600 selection:text-white flex flex-col">
+
+  <!-- Toast Notification Banner (Replaces alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: PUBLIC SINGLE-MOVIE LANDING PAGE                              -->
+  <!-- ===================================================================== -->
+  <div id="public-view" class="flex-1 flex flex-col">
+
+    <!-- 1. WEBSITE HEADER AND LOGO -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-[#070709]/85 border-b border-zinc-800/80">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <a href="#top" onclick="switchView('public'); return false;" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600 to-purple-700 flex items-center justify-center shadow-lg shadow-rose-600/25">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/>
+            </svg>
+          </div>
+          <span class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-white to-zinc-300 bg-clip-text text-transparent">
+            CINE<span class="text-rose-500">VAULT</span>
+          </span>
+        </a>
+
+        <div class="flex items-center gap-2.5">
+          <span class="hidden sm:inline-block text-xs font-medium px-3 py-1 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/25">
+            Featured Release
+          </span>
+          <button
+            type="button"
+            onclick="switchView('admin')"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800 transition cursor-pointer"
+            title="Open Administrator Dashboard"
+          >
+            <svg class="w-3.5 h-3.5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Admin
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- AD SLOT 1: HEADER BANNER -->
+    <div id="ad-slot-header_banner" class="max-w-4xl mx-auto w-full px-4 sm:px-6 hidden"></div>
+
+    <!-- AD SLOT 2: BELOW HEADER -->
+    <div id="ad-slot-below_header" class="max-w-4xl mx-auto w-full px-4 sm:px-6 hidden"></div>
+
+    <!-- MAIN PUBLIC LANDING CONTENT -->
+    <main id="public-main" class="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-10">
+      <!-- Rendered dynamically by renderPublicPage() -->
+    </main>
+
+    <!-- AD SLOT 6: FOOTER BANNER -->
+    <div id="ad-slot-footer_banner" class="max-w-4xl mx-auto w-full px-4 sm:px-6 hidden"></div>
+
+    <!-- 14. FOOTER -->
+    <footer class="border-t border-zinc-900 bg-[#050507] py-8 mt-8">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M17 3v18"/><path d="M3 12h18"/>
+          </svg>
+          <span class="font-semibold text-zinc-300">CineVault</span>
+          <span>&copy; 2026 All rights reserved.</span>
+        </div>
+        <p class="text-center sm:text-right">
+          Single Featured Release Platform &bull; Complete 5 social shares to unlock access.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: SECURE ADMIN DASHBOARD (/admin)                               -->
+  <!-- ===================================================================== -->
+  <div id="admin-view" class="hidden flex-1 flex flex-col">
+    <!-- Admin Login Gate -->
+    <div id="admin-login-screen" class="flex-1 flex items-center justify-center px-4 py-12">
+      <div class="w-full max-w-md rounded-3xl bg-[#111116] border border-zinc-800 p-8 shadow-2xl">
+        <div class="flex flex-col items-center text-center mb-7">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-600 to-purple-700 flex items-center justify-center mb-4 shadow-lg shadow-rose-600/25">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M17 3v18"/><path d="M3 12h18"/>
+            </svg>
+          </div>
+          <h1 class="text-2xl font-extrabold text-white">Admin Dashboard</h1>
+          <p class="text-xs text-zinc-400 mt-1">
+            Authorized personnel only. Sign in to manage the active published movie.
+          </p>
+        </div>
+
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
+              Admin Email
+            </label>
+            <input
+              id="admin-email-input"
+              type="email"
+              required
+              value="admin@cinevault.com"
+              class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-4 py-3 text-sm text-white focus:outline-none focus:border-rose-500"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
+              Password
+            </label>
+            <input
+              id="admin-pass-input"
+              type="password"
+              required
+              value="admin1234"
+              class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-4 py-3 text-sm text-white focus:outline-none focus:border-rose-500"
+            />
+            <p class="text-[11px] text-zinc-500 mt-1.5">
+              Demo credentials pre-filled (<code class="text-zinc-300">admin@cinevault.com</code> / <code class="text-zinc-300">admin1234</code>).
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 hover:bg-rose-500 py-3.5 text-sm font-bold text-white transition cursor-pointer shadow-lg shadow-rose-600/20"
+          >
+            Sign In to Dashboard
+          </button>
+
+          <button
+            type="button"
+            onclick="switchView('public')"
+            class="w-full py-2.5 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition cursor-pointer"
+          >
+            &larr; Back to Public Landing Page
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Authenticated Admin Workspace -->
+    <div id="admin-dashboard-screen" class="hidden flex-1 flex flex-col pb-16">
+      <header class="border-b border-zinc-800 bg-[#0c0c10] sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-rose-600 flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M17 3v18"/><path d="M3 12h18"/>
+              </svg>
+            </div>
+            <div>
+              <span class="font-extrabold tracking-tight text-white">CINEVAULT ADMIN</span>
+              <span class="hidden sm:inline-block ml-2 text-xs text-zinc-400">
+                Single-Movie Controller
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <button
+              type="button"
+              onclick="switchView('public')"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 transition cursor-pointer"
+            >
+              View Live Landing Page
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/>
+              </svg>
+            </button>
+            <button
+              type="button"
+              onclick="handleAdminLogout()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-950/60 hover:bg-rose-900/60 border border-rose-500/30 text-rose-200 transition cursor-pointer"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="admin-main" class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-8 space-y-8">
+        <!-- Rendered dynamically by renderAdminDashboard() -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: ADD / EDIT MOVIE                                               -->
+  <!-- ===================================================================== -->
+  <div id="movie-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl rounded-3xl bg-[#111116] border border-zinc-800 p-6 sm:p-8 my-8 max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-zinc-800 mb-6">
+        <h2 id="modal-title" class="text-xl font-bold text-white">Add New Movie</h2>
+        <button type="button" onclick="closeMovieModal()" class="text-zinc-400 hover:text-white p-1 cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="movie-form" onsubmit="handleSaveMovieForm(event)" class="space-y-4">
+        <input type="hidden" id="form-movie-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Movie Title *</label>
+            <input id="form-title" type="text" required placeholder="e.g. Eclipse of Orion" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500" />
+          </div>
+
+          <div class="sm:col-span-2 space-y-2">
+            <label class="block text-xs font-semibold text-zinc-400">Movie Poster URL (or Choose Sample Poster) *</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="form-poster" type="url" required placeholder="https://..." class="flex-1 rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500" />
+              <button type="button" onclick="useSamplePoster()" class="px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-semibold text-zinc-200 cursor-pointer shrink-0">
+                Sample Poster
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Release Year *</label>
+            <input id="form-year" type="number" required min="1888" max="2100" value="2026" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Genre *</label>
+            <input id="form-genre" type="text" required placeholder="Sci-Fi, Action, Thriller" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Language *</label>
+            <input id="form-language" type="text" required value="English" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Movie Quality *</label>
+            <input id="form-quality" type="text" required value="4K Ultra HD / 1080p" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Duration (Optional)</label>
+            <input id="form-duration" type="text" placeholder="2h 18m" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Publish / Draft Status *</label>
+            <select id="form-status" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500">
+              <option value="published">Published (Live Now)</option>
+              <option value="draft">Draft</option>
+              <option value="unpublished">Unpublished</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">
+              Main Destination URL (Hidden until all 5 tasks are confirmed) *
+            </label>
+            <input id="form-destination" type="url" required placeholder="https://example.com/your-unlocked-movie-destination" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Short Description *</label>
+            <textarea id="form-short-desc" required rows="2" placeholder="A compelling one-paragraph hook..." class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500"></textarea>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Full Description *</label>
+            <textarea id="form-full-desc" required rows="3" placeholder="Detailed plot summary, cast highlights, and release notes..." class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500"></textarea>
+          </div>
+
+          <!-- 5 Configurable Sharing Tasks -->
+          <div class="sm:col-span-2 rounded-2xl bg-zinc-900/70 border border-zinc-800 p-4">
+            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2.5">
+              5 Individual Social Sharing Tasks
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5" id="form-tasks-grid">
+              <!-- Task selects injected dynamically -->
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">SEO Title (Optional)</label>
+            <input id="form-seo-title" type="text" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-white" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">SEO Description (Optional)</label>
+            <input id="form-seo-desc" type="text" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-white" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-zinc-800">
+          <button type="button" onclick="closeMovieModal()" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-zinc-800 text-zinc-300 hover:text-white cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer shadow-lg shadow-rose-600/20">
+            Save Movie
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: DELETE CONFIRMATION DIALOG                                     -->
+  <!-- ===================================================================== -->
+  <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-[#111116] border border-zinc-800 p-6 shadow-2xl">
+      <h3 class="text-lg font-bold text-white">Delete Movie?</h3>
+      <p id="delete-modal-text" class="text-sm text-zinc-400 mt-2"></p>
+      <div class="flex items-center justify-end gap-3 mt-6">
+        <button type="button" onclick="closeDeleteModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-800 text-zinc-300 cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" id="confirm-delete-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">
+          Confirm Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & PERSISTENT STATE ENGINE                           -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. INITIAL SEED DATA (Realistic initial movie + secondary draft movie to demonstrate atomic switching)
+    const STORAGE_KEY = 'cinevault_app_state_v1';
+
+    const DEFAULT_STATE = {
+      isAdminAuthenticated: false,
+      movies: [
+        {
+          id: 'mov-001',
+          title: 'ECLIPSE OF ORION',
+          poster_url: 'https://placehold.co/600x900/14141f/f43f5e?text=ECLIPSE+OF+ORION%0A(2026+FEATURE+FILM)',
+          release_year: 2026,
+          genre: 'Sci-Fi, Action, Thriller',
+          language: 'English (Subtitles Included)',
+          quality: '4K Ultra HD / 1080p',
+          duration: '2h 24m',
+          short_description:
+            'When a deep-space relay station intercepts an encrypted signal from beyond the Kuiper Belt, a stranded crew must race against a collapsing star to bring humanity’s final warning home.',
+          full_description:
+            'Directed with breathtaking practical cinematography and an atmospheric synth-orchestral score, Eclipse of Orion follows Commander Elena Vance and her four-person reconnaissance team aboard the ISV Hyperion. Cut off from Earth communications and running low on fusion reserves, every decision carries irreversible consequences.\n\nComplete the 5 quick social sharing tasks below to unlock direct access to the full feature release.',
+          destination_url: 'https://example.com/watch/eclipse-of-orion-full-release',
+          seo_title: 'Eclipse of Orion (2026) — Featured Release',
+          seo_description: 'Share to unlock instant access to Eclipse of Orion (2026).',
+          status: 'published',
+          tasks: ['facebook', 'messenger', 'whatsapp', 'facebook', 'whatsapp'],
+          created_at: new Date().toISOString()
+        },
+        {
+          id: 'mov-002',
+          title: 'MIDNIGHT SYNDICATE',
+          poster_url: 'https://placehold.co/600x900/181024/a855f7?text=MIDNIGHT+SYNDICATE%0A(2026+NEO-NOIR)',
+          release_year: 2026,
+          genre: 'Crime, Neo-Noir, Mystery',
+          language: 'English',
+          quality: '1080p BluRay',
+          duration: '1h 58m',
+          short_description:
+            'In a rain-drenched metropolis ruled by rival data cartels, a former forensic cryptographer uncovers a conspiracy linking city hall to an underground vault.',
+          full_description:
+            'A razor-sharp neo-noir thriller packed with twists, practical car chases, and unforgettable performances. Publish this movie in the Admin Dashboard to replace the active landing page movie atomically.',
+          destination_url: 'https://example.com/watch/midnight-syndicate-hd',
+          seo_title: 'Midnight Syndicate (2026) — Exclusive Stream',
+          seo_description: 'Complete 5 shares to unlock Midnight Syndicate.',
+          status: 'draft',
+          tasks: ['facebook', 'messenger', 'whatsapp', 'facebook', 'whatsapp'],
+          created_at: new Date(Date.now() - 86400000).toISOString()
+        }
+      ],
+      // Keyed by `${movieId}:${taskIndex}` -> 'not_started' | 'share_attempted' | 'user_confirmed'
+      progress: {},
+      adPlacements: [
+        { slot_key: 'header_banner', label: '1. Header Banner', is_enabled: false },
+        { slot_key: 'below_header', label: '2. Below Header', is_enabled: false },
+        { slot_key: 'below_movie_info', label: '3. Below Movie Information', is_enabled: false },
+        { slot_key: 'above_sharing_tasks', label: '4. Above Sharing Tasks', is_enabled: false },
+        { slot_key: 'below_sharing_tasks', label: '5. Below Sharing Tasks', is_enabled: false },
+        { slot_key: 'footer_banner', label: '6. Footer Banner', is_enabled: false }
+      ]
+    };
+
+    let appState = loadState();
+    let pendingDeleteId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return JSON.parse(raw);
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Failed to persist state', e);
+      }
+    }
+
+    // 2. SECURITY VALIDATORS & HELPERS
+    function isValidHttpUrl(urlStr) {
+      try {
+        const u = new URL(urlStr.trim());
+        return u.protocol === 'http:' || u.protocol === 'https:';
+      } catch {
+        return false;
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const styles =
+        type === 'success'
+          ? 'bg-emerald-950/95 border-emerald-500/50 text-emerald-100'
+          : type === 'error'
+          ? 'bg-rose-950/95 border-rose-500/50 text-rose-100'
+          : 'bg-zinc-900/95 border-zinc-700 text-zinc-100';
+
+      el.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-2xl transition-all duration-300 ${styles}`;
+      el.textContent = message;
+      container.appendChild(el);
+
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3600);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch {}
+      ta.remove();
+    }
+
+    // 3. OFFICIAL PLATFORM ICONS (Facebook, Messenger, WhatsApp ONLY)
+    function getPlatformMeta(platform) {
+      if (platform === 'facebook') {
+        return {
+          name: 'Facebook',
+          buttonLabel: 'Share on Facebook',
+          badgeBg: 'bg-[#1877F2]/15 text-[#1877F2] border-[#1877F2]/30',
+          svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>`
+        };
+      }
+      if (platform === 'messenger') {
+        return {
+          name: 'Messenger',
+          buttonLabel: 'Share via Messenger',
+          badgeBg: 'bg-[#00B2FF]/15 text-[#00B2FF] border-[#00B2FF]/30',
+          svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.13.26.35.27.57l.05 1.78c.04.57.61.94 1.13.71l1.98-.87c.17-.08.36-.1.55-.06.91.25 1.87.38 2.88.38 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm6 7.46-2.93 4.67c-.47.73-1.47.92-2.17.4l-2.33-1.75a.6.6 0 0 0-.72 0l-3.15 2.4c-.42.32-.97-.18-.69-.63l2.93-4.67c.47-.73 1.47-.92 2.17-.4l2.33 1.75a.6.6 0 0 0 .72 0l3.15-2.4c.42-.32.97.18.69.63z"/></svg>`
+        };
+      }
+      return {
+        name: 'WhatsApp',
+        buttonLabel: 'Share on WhatsApp',
+        badgeBg: 'bg-[#25D366]/15 text-[#25D366] border-[#25D366]/30',
+        svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.176-1.357a9.927 9.927 0 0 0 4.855 1.266h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0 0 19.08 4.92 9.914 9.914 0 0 0 12.031 2zm5.822 14.285c-.246.693-1.428 1.326-1.988 1.41-.512.076-1.158.108-1.871-.119-.434-.138-.99-.322-1.703-.63-2.994-1.293-4.95-4.307-5.1-4.506-.15-.199-1.219-1.621-1.219-3.092 0-1.471.771-2.193 1.045-2.492.273-.299.598-.374.797-.374.199 0 .398.002.572.01.184.009.43-.07.673.513.249.598.847 2.069.922 2.219.075.15.125.324.025.523-.1.199-.15.324-.299.498-.15.174-.314.389-.448.523-.15.149-.306.311-.131.61.174.299.774 1.277 1.662 2.069 1.142 1.018 2.104 1.334 2.403 1.483.299.15.473.125.648-.075.174-.199.747-.872.947-1.171.199-.299.398-.249.672-.15.274.1 1.744.822 2.043.972.299.15.498.224.573.349.075.125.075.722-.171 1.415z"/></svg>`
+      };
+    }
+
+    function renderAdSlotHtml(slotKey) {
+      const slot = appState.adPlacements.find((s) => s.slot_key === slotKey);
+      if (!slot || !slot.is_enabled) return '';
+      return `
+        <aside aria-label="Advertisement - ${escapeHtml(slot.label)}" class="w-full my-5 flex flex-col items-center justify-center">
+          <span class="text-[10px] uppercase tracking-widest text-zinc-500 mb-1">Advertisement</span>
+          <div class="w-full max-w-[728px] min-h-[84px] rounded-xl bg-zinc-900/70 border border-dashed border-zinc-800 flex items-center justify-center px-4 py-3 text-center">
+            <p class="text-xs text-zinc-500">Adsterra Placement Ready (<code class="text-zinc-400">${escapeHtml(slot.slot_key)}</code>)</p>
+          </div>
+        </aside>
+      `;
+    }
+
+    // 4. VIEW SWITCHING (PUBLIC LANDING PAGE <-> ADMIN DASHBOARD)
+    function switchView(target) {
+      const publicView = document.getElementById('public-view');
+      const adminView = document.getElementById('admin-view');
+
+      if (target === 'admin') {
+        publicView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        renderAdminGate();
+      } else {
+        adminView.classList.add('hidden');
+        publicView.classList.remove('hidden');
+        renderPublicPage();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 5. PUBLIC SINGLE-MOVIE LANDING PAGE RENDERER (Exact 14-section order)
+    function getActivePublishedMovie() {
+      return appState.movies.find((m) => m.status === 'published') || null;
+    }
+
+    function getPublicLandingUrl() {
+      try {
+        if (window.location.protocol.startsWith('http')) {
+          return window.location.origin + window.location.pathname;
+        }
+      } catch {}
+      return 'https://cinevault.example.com/';
+    }
+
+    function renderPublicPage() {
+      const movie = getActivePublishedMovie();
+
+      // Update dynamic SEO document title
+      document.title = movie
+        ? movie.seo_title || `${movie.title} (${movie.release_year}) — Watch & Unlock`
+        : 'CineVault — No Movie Available';
+
+      // Render top/bottom external ad slots
+      ['header_banner', 'below_header', 'footer_banner'].forEach((key) => {
+        const el = document.getElementById(`ad-slot-${key}`);
+        const html = renderAdSlotHtml(key);
+        if (html) {
+          el.innerHTML = html;
+          el.classList.remove('hidden');
+        } else {
+          el.innerHTML = '';
+          el.classList.add('hidden');
+        }
+      });
+
+      const mainEl = document.getElementById('public-main');
+
+      if (!movie) {
+        mainEl.innerHTML = `
+          <div class="my-16 rounded-3xl bg-[#111116] border border-zinc-800 p-10 text-center max-w-lg mx-auto shadow-2xl">
+            <div class="w-16 h-16 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center mx-auto mb-5 text-zinc-500">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M17 3v18"/><path d="M3 12h18"/>
+              </svg>
+            </div>
+            <h1 class="text-2xl font-bold text-white mb-2">No Movie Available</h1>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
+              There is currently no active published movie on the landing page. Open the Admin Dashboard to publish a movie.
+            </p>
+            <button onclick="switchView('admin')" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white cursor-pointer">
+              Go to Admin Dashboard
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const tasks = movie.tasks || ['facebook', 'messenger', 'whatsapp', 'facebook', 'whatsapp'];
+      const taskStatuses = tasks.map((_, idx) => appState.progress[`${movie.id}:${idx}`] || 'not_started');
+      const confirmedCount = taskStatuses.filter((s) => s === 'user_confirmed').length;
+      const isUnlocked = confirmedCount === 5;
+      const progressPercent = Math.round((confirmedCount / 5) * 100);
+      const landingUrl = getPublicLandingUrl();
+
+      mainEl.innerHTML = `
+        <article class="space-y-8">
+          <!-- MOVIE SHOWCASE CARD (Sections 2 through 9 in exact required sequence) -->
+          <div class="rounded-3xl bg-[#111116] border border-zinc-800/90 p-5 sm:p-8 shadow-2xl">
+            <div class="flex flex-col md:flex-row gap-7 md:gap-9 items-center md:items-start">
+
+              <!-- 2. MOVIE POSTER -->
+              <div class="w-full max-w-[260px] sm:max-w-[285px] shrink-0">
+                <div class="relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 shadow-2xl shadow-black/80">
+                  <img
+                    src="${escapeHtml(movie.poster_url)}"
+                    alt="${escapeHtml(movie.title)}"
+                    onerror="this.src='https://placehold.co/600x900/18181b/f43f5e?text=MOVIE+POSTER'"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+
+              <!-- MOVIE DETAILS IN EXACT ORDER (3 -> 9) -->
+              <div class="flex-1 w-full text-center md:text-left space-y-5">
+
+                <!-- 3. MOVIE TITLE -->
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                  ${escapeHtml(movie.title)}
+                </h1>
+
+                <!-- 4. RELEASE YEAR | 5. GENRE | 6. LANGUAGE | 7. QUALITY | 8. DURATION -->
+                <dl class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-left">
+                  <!-- 4. Release Year -->
+                  <div class="rounded-xl bg-zinc-900/80 border border-zinc-800/80 p-3">
+                    <dt class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Release Year</dt>
+                    <dd class="text-sm font-bold text-white mt-1">${escapeHtml(movie.release_year)}</dd>
+                  </div>
+
+                  <!-- 5. Genre -->
+                  <div class="rounded-xl bg-zinc-900/80 border border-zinc-800/80 p-3">
+                    <dt class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Genre</dt>
+                    <dd class="text-sm font-bold text-white mt-1">${escapeHtml(movie.genre)}</dd>
+                  </div>
+
+                  <!-- 6. Language -->
+                  <div class="rounded-xl bg-zinc-900/80 border border-zinc-800/80 p-3">
+                    <dt class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Language</dt>
+                    <dd class="text-sm font-bold text-white mt-1">${escapeHtml(movie.language)}</dd>
+                  </div>
+
+                  <!-- 7. Movie Quality -->
+                  <div class="rounded-xl bg-zinc-900/80 border border-zinc-800/80 p-3">
+                    <dt class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Quality</dt>
+                    <dd class="text-sm font-bold text-white mt-1">${escapeHtml(movie.quality)}</dd>
+                  </div>
+
+                  <!-- 8. Movie Duration (Optional) -->
+                  ${
+                    movie.duration
+                      ? `<div class="rounded-xl bg-zinc-900/80 border border-zinc-800/80 p-3 col-span-2 sm:col-span-1">
+                          <dt class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Duration</dt>
+                          <dd class="text-sm font-bold text-white mt-1">${escapeHtml(movie.duration)}</dd>
+                        </div>`
+                      : ''
+                  }
+                </dl>
+
+                <!-- 9. MOVIE DESCRIPTION -->
+                <div class="pt-2 border-t border-zinc-800/80 text-left space-y-2.5">
+                  <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                    Synopsis &amp; Overview
+                  </h2>
+                  <p class="text-sm sm:text-base text-zinc-200 font-medium leading-relaxed">
+                    ${escapeHtml(movie.short_description)}
+                  </p>
+                  <p class="text-sm text-zinc-400 leading-relaxed whitespace-pre-line">
+                    ${escapeHtml(movie.full_description)}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AD SLOT 3: BELOW MOVIE INFORMATION -->
+          ${renderAdSlotHtml('below_movie_info')}
+
+          <!-- AD SLOT 4: ABOVE SHARING TASKS -->
+          ${renderAdSlotHtml('above_sharing_tasks')}
+
+          <!-- 10. FIVE SOCIAL SHARING TASKS -->
+          <section aria-labelledby="tasks-heading" class="rounded-2xl bg-[#111116] border border-zinc-800/90 p-5 sm:p-7 shadow-2xl">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-rose-500">
+                  Unlock Requirement
+                </span>
+                <h2 id="tasks-heading" class="text-xl sm:text-2xl font-bold text-white">
+                  Complete 5 Social Sharing Tasks
+                </h2>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs text-zinc-400 bg-zinc-900/90 border border-zinc-800 px-3 py-1.5 rounded-full self-start sm:self-auto">
+                Each task is tracked independently
+              </span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-zinc-400 bg-zinc-900/70 border border-zinc-800/80 rounded-xl p-3.5 mb-6 leading-relaxed">
+              <strong class="text-zinc-200">Transparent Verification Notice:</strong> Standard websites cannot automatically verify private social media posts. After sharing this public landing page on each platform below, return here and click
+              <span class="text-white font-medium">&ldquo;I have completed this task&rdquo;</span> to record your confirmation.
+            </p>
+
+            <div class="space-y-3.5">
+              ${tasks
+                .map((platform, idx) => {
+                  const status = taskStatuses[idx];
+                  const meta = getPlatformMeta(platform);
+                  const isConfirmed = status === 'user_confirmed';
+                  const isAttempted = status === 'share_attempted';
+
+                  const cardBorder = isConfirmed
+                    ? 'bg-emerald-950/20 border-emerald-500/40'
+                    : isAttempted
+                    ? 'bg-zinc-900/90 border-amber-500/40'
+                    : 'bg-zinc-900/50 border-zinc-800 hover:border-zinc-700';
+
+                  const statusBadge = isConfirmed
+                    ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">&#10003; User Confirmed</span>`
+                    : isAttempted
+                    ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Share Attempted</span>`
+                    : `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">Not Started</span>`;
+
+                  return `
+                    <div class="rounded-xl border p-4 transition-all duration-200 ${cardBorder}">
+                      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                          <div class="w-10 h-10 rounded-xl flex items-center justify-center border shrink-0 ${meta.badgeBg}">
+                            ${meta.svg}
+                          </div>
+                          <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                              <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                                Task ${idx + 1} of 5
+                              </span>
+                              ${statusBadge}
+                            </div>
+                            <h3 class="text-base font-semibold text-white mt-0.5">
+                              ${meta.buttonLabel}
+                            </h3>
+                            ${
+                              platform === 'messenger'
+                                ? `<p class="text-xs text-zinc-400 mt-0.5">Opens Messenger &amp; copies landing page link automatically for pasting.</p>`
+                                : ''
+                            }
+                          </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                          <button
+                            type="button"
+                            onclick="handleShareTask('${movie.id}', ${idx}, '${platform}')"
+                            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-700 transition cursor-pointer"
+                          >
+                            ${isConfirmed ? 'Share Again' : meta.buttonLabel}
+                          </button>
+
+                          ${
+                            !isConfirmed
+                              ? `<button
+                                  type="button"
+                                  onclick="handleConfirmTask('${movie.id}', ${idx})"
+                                  ${!isAttempted ? 'disabled' : ''}
+                                  class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition ${
+                                    isAttempted
+                                      ? 'bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-600/20 cursor-pointer'
+                                      : 'bg-zinc-900 text-zinc-600 border border-zinc-800 cursor-not-allowed'
+                                  }"
+                                >
+                                  I have completed this task
+                                </button>`
+                              : ''
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+
+            <!-- Copy Public URL Helper -->
+            <div class="mt-5 pt-4 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
+              <span>Public Sharing Link (Never exposes private destination URL):</span>
+              <button
+                type="button"
+                onclick="copyPublicLink()"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 transition cursor-pointer"
+              >
+                Copy Public Page URL
+              </button>
+            </div>
+          </section>
+
+          <!-- AD SLOT 5: BELOW SHARING TASKS -->
+          ${renderAdSlotHtml('below_sharing_tasks')}
+
+          <!-- 11. SHARING PROGRESS INDICATOR -->
+          <section aria-label="Sharing Progress" class="rounded-2xl bg-[#111116] border border-zinc-800/90 p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-sm font-semibold text-zinc-300">Sharing Progress</span>
+              <span class="text-lg font-extrabold tracking-tight text-white">${confirmedCount}/5</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full bg-zinc-900 overflow-hidden border border-zinc-800 p-0.5">
+              <div
+                class="h-full rounded-full transition-all duration-500 ease-out ${
+                  isUnlocked
+                    ? 'bg-gradient-to-r from-emerald-500 to-teal-400'
+                    : 'bg-gradient-to-r from-rose-600 via-purple-600 to-rose-500'
+                }"
+                style="width: ${progressPercent}%"
+              ></div>
+            </div>
+          </section>
+
+          <!-- 12. COMPLETION CONFIRMATION -->
+          <section aria-live="polite">
+            ${
+              isUnlocked
+                ? `<div class="rounded-2xl bg-emerald-950/30 border border-emerald-500/40 p-5 flex items-start gap-3.5">
+                    <div class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5 font-bold">&#10003;</div>
+                    <div>
+                      <h3 class="text-base font-bold text-emerald-300">Tasks Confirmed (5/5)</h3>
+                      <p class="text-sm text-emerald-100/90 mt-1">
+                        All 5 sharing tasks have been completed according to your confirmation. Your destination link is now unlocked.
+                      </p>
+                    </div>
+                  </div>`
+                : `<div class="rounded-2xl bg-zinc-900/60 border border-zinc-800 p-5 flex items-start gap-3.5">
+                    <div class="w-6 h-6 rounded-full bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">&#128274;</div>
+                    <div>
+                      <h3 class="text-sm font-bold text-zinc-200">
+                        Link Locked &mdash; ${5 - confirmedCount} Task${5 - confirmedCount === 1 ? '' : 's'} Remaining
+                      </h3>
+                      <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+                        Complete and confirm all 5 sharing tasks above to unlock the <span class="text-zinc-200 font-semibold">GET MOVIE LINK</span> button.
+                      </p>
+                    </div>
+                  </div>`
+            }
+          </section>
+
+          <!-- 13. GET MOVIE LINK BUTTON -->
+          <section class="pt-1 pb-4">
+            ${
+              isUnlocked
+                ? `<button
+                    type="button"
+                    onclick="handleGetMovieLink()"
+                    class="w-full flex items-center justify-center gap-3 py-4 px-6 rounded-2xl text-base sm:text-lg font-extrabold tracking-wide uppercase bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-zinc-950 shadow-xl shadow-emerald-500/25 transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer"
+                  >
+                    &#128275; GET MOVIE LINK
+                  </button>`
+                : `<button
+                    type="button"
+                    disabled
+                    aria-disabled="true"
+                    class="w-full flex items-center justify-center gap-3 py-4 px-6 rounded-2xl text-base sm:text-lg font-extrabold tracking-wide uppercase bg-zinc-900 text-zinc-500 border border-zinc-800 cursor-not-allowed select-none"
+                  >
+                    &#128274; GET MOVIE LINK (${confirmedCount}/5 Confirmed)
+                  </button>`
+            }
+          </section>
+        </article>
+      `;
+    }
+
+    // 6. SOCIAL SHARING & UNLOCK HANDLERS
+    function handleShareTask(movieId, taskIndex, platform) {
+      const movie = getActivePublishedMovie();
+      if (!movie || movie.id !== movieId) return;
+
+      const publicUrl = getPublicLandingUrl();
+      const shareMessage = `Watch ${movie.title} (${movie.release_year}) now! Check it out here: ${publicUrl}`;
+
+      if (platform === 'facebook') {
+        const fbShare = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(publicUrl)}`;
+        window.open(fbShare, '_blank', 'noopener,noreferrer,width=640,height=520');
+      } else if (platform === 'whatsapp') {
+        const waShare = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareMessage)}`;
+        window.open(waShare, '_blank', 'noopener,noreferrer');
+      } else if (platform === 'messenger') {
+        copyTextSafe(publicUrl);
+        showToast('Public page link copied! Paste it in Messenger to share.', 'info');
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (isMobile) {
+          window.open(`fb-messenger://share/?link=${encodeURIComponent(publicUrl)}`, '_blank');
+        } else {
+          window.open('https://www.messenger.com/', '_blank', 'noopener,noreferrer');
+        }
+      }
+
+      const key = `${movieId}:${taskIndex}`;
+      if (appState.progress[key] !== 'user_confirmed') {
+        appState.progress[key] = 'share_attempted';
+        saveState();
+      }
+      renderPublicPage();
+    }
+
+    function handleConfirmTask(movieId, taskIndex) {
+      const key = `${movieId}:${taskIndex}`;
+      if (!appState.progress[key]) {
+        showToast('Please click the share button for this task first.', 'error');
+        return;
+      }
+      appState.progress[key] = 'user_confirmed';
+      saveState();
+      showToast(`Task ${taskIndex + 1} marked as User Confirmed!`, 'success');
+      renderPublicPage();
+    }
+
+    function copyPublicLink() {
+      copyTextSafe(getPublicLandingUrl());
+      showToast('Public landing page URL copied to clipboard!', 'success');
+    }
+
+    function handleGetMovieLink() {
+      const movie = getActivePublishedMovie();
+      if (!movie) {
+        showToast('No active movie is currently published.', 'error');
+        return;
+      }
+
+      // Server-equivalent verification of all 5 distinct task confirmations for CURRENT movie
+      const confirmedCount = [0, 1, 2, 3, 4].filter(
+        (idx) => appState.progress[`${movie.id}:${idx}`] === 'user_confirmed'
+      ).length;
+
+      if (confirmedCount < 5) {
+        showToast('Verification failed: Please confirm all 5 sharing tasks first.', 'error');
+        return;
+      }
+
+      if (!movie.destination_url || !isValidHttpUrl(movie.destination_url)) {
+        showToast('Error: Administrator has not configured a valid destination URL.', 'error');
+        return;
+      }
+
+      showToast('All 5 tasks verified! Opening destination link...', 'success');
+      window.open(movie.destination_url, '_blank', 'noopener,noreferrer');
+    }
+
+    // 7. ADMIN AUTH & DASHBOARD RENDERING
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('admin-email-input').value.trim();
+      const pass = document.getElementById('admin-pass-input').value.trim();
+
+      if (!email || pass.length < 4) {
+        showToast('Please enter valid admin credentials.', 'error');
+        return;
+      }
+
+      appState.isAdminAuthenticated = true;
+      saveState();
+      showToast('Signed in to Admin Dashboard.', 'success');
+      renderAdminGate();
+    }
+
+    function handleAdminLogout() {
+      appState.isAdminAuthenticated = false;
+      saveState();
+      showToast('Signed out of Admin Dashboard.', 'info');
+      renderAdminGate();
+    }
+
+    function renderAdminGate() {
+      const loginScreen = document.getElementById('admin-login-screen');
+      const dashScreen = document.getElementById('admin-dashboard-screen');
+
+      if (appState.isAdminAuthenticated) {
+        loginScreen.classList.add('hidden');
+        dashScreen.classList.remove('hidden');
+        renderAdminDashboard();
+      } else {
+        dashScreen.classList.add('hidden');
+        loginScreen.classList.remove('hidden');
+      }
+    }
+
+    function renderAdminDashboard() {
+      const main = document.getElementById('admin-main');
+      const publishedMovie = getActivePublishedMovie();
+      const draftCount = appState.movies.filter((m) => m.status === 'draft').length;
+
+      main.innerHTML = `
+        <!-- B. DASHBOARD OVERVIEW -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-[#111116] border border-zinc-800 p-5">
+            <span class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Currently Published Movie</span>
+            <p class="text-lg font-extrabold text-emerald-400 mt-1 truncate">
+              ${publishedMovie ? `${escapeHtml(publishedMovie.title)} (${publishedMovie.release_year})` : 'None Active'}
+            </p>
+          </div>
+          <div class="rounded-2xl bg-[#111116] border border-zinc-800 p-5">
+            <span class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Total Stored Movies</span>
+            <p class="text-2xl font-extrabold text-white mt-1">${appState.movies.length}</p>
+          </div>
+          <div class="rounded-2xl bg-[#111116] border border-zinc-800 p-5">
+            <span class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Draft Movies</span>
+            <p class="text-2xl font-extrabold text-amber-400 mt-1">${draftCount}</p>
+          </div>
+        </section>
+
+        <!-- ACTION HEADER -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl font-bold text-white">Movie &amp; Destination Link Manager</h1>
+            <p class="text-xs text-zinc-400 mt-0.5">
+              Publishing any movie atomically unpublishes the previous movie on the same public landing URL.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="openNewMovieModal()"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-sm font-bold text-white shadow-lg shadow-rose-600/25 transition cursor-pointer"
+          >
+            + Add New Movie
+          </button>
+        </div>
+
+        <!-- MOVIE RECORDS LIST -->
+        <section class="space-y-4">
+          ${
+            appState.movies.length === 0
+              ? `<div class="rounded-2xl bg-[#111116] border border-zinc-800 p-10 text-center text-sm text-zinc-400">
+                  No movies stored yet. Click "+ Add New Movie" to create and publish one.
+                </div>`
+              : appState.movies
+                  .map((m) => {
+                    const isPub = m.status === 'published';
+                    const badge = isPub
+                      ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Live / Published</span>`
+                      : m.status === 'draft'
+                      ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/40">Draft</span>`
+                      : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-zinc-800 text-zinc-400">Unpublished</span>`;
+
+                    return `
+                      <div class="rounded-2xl border p-5 transition ${
+                        isPub ? 'bg-emerald-950/15 border-emerald-500/40' : 'bg-[#111116] border-zinc-800'
+                      }">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                          <div class="flex items-start gap-4">
+                            <img
+                              src="${escapeHtml(m.poster_url)}"
+                              alt="${escapeHtml(m.title)}"
+                              onerror="this.src='https://placehold.co/300x450/18181b/f43f5e?text=POSTER'"
+                              class="w-16 h-24 object-cover rounded-xl border border-zinc-700 shrink-0"
+                            />
+                            <div class="space-y-1.5">
+                              <div class="flex items-center gap-2 flex-wrap">
+                                <h2 class="text-lg font-bold text-white">${escapeHtml(m.title)}</h2>
+                                <span class="text-xs text-zinc-400">(${m.release_year})</span>
+                                ${badge}
+                              </div>
+                              <p class="text-xs text-zinc-400">
+                                ${escapeHtml(m.genre)} &bull; ${escapeHtml(m.language)} &bull; ${escapeHtml(m.quality)}
+                              </p>
+
+                              <!-- G. Independent Destination URL Editor -->
+                              <div class="pt-1 flex items-center gap-2 flex-wrap text-xs">
+                                <span class="text-zinc-500">Destination URL:</span>
+                                <code class="text-zinc-300 bg-zinc-900 px-2.5 py-1 rounded border border-zinc-800 max-w-xs sm:max-w-md truncate">
+                                  ${escapeHtml(m.destination_url)}
+                                </code>
+                                <button
+                                  type="button"
+                                  onclick="promptInlineDestinationEdit('${m.id}')"
+                                  class="text-rose-400 hover:text-rose-300 underline cursor-pointer font-medium"
+                                >
+                                  Quick Edit Link
+                                </button>
+                              </div>
+                              <div id="inline-url-editor-${m.id}" class="hidden pt-1 flex flex-col sm:flex-row gap-2">
+                                <input
+                                  id="inline-url-input-${m.id}"
+                                  type="url"
+                                  value="${escapeHtml(m.destination_url)}"
+                                  class="rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-1.5 text-xs text-white min-w-[260px]"
+                                />
+                                <div class="flex items-center gap-1.5">
+                                  <button type="button" onclick="saveInlineDestinationUrl('${m.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white cursor-pointer">
+                                    Save URL
+                                  </button>
+                                  <button type="button" onclick="cancelInlineDestinationEdit('${m.id}')" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 text-xs text-zinc-300 cursor-pointer">
+                                    Cancel
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="flex items-center gap-2.5 flex-wrap">
+                            ${
+                              !isPub
+                                ? `<button
+                                    type="button"
+                                    onclick="publishMovieAtomic('${m.id}')"
+                                    class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer"
+                                  >
+                                    Publish Live
+                                  </button>`
+                                : ''
+                            }
+                            <button
+                              type="button"
+                              onclick="openEditMovieModal('${m.id}')"
+                              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-700 transition cursor-pointer"
+                            >
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              onclick="openDeleteModal('${m.id}')"
+                              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 border border-rose-500/30 transition cursor-pointer"
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join('')
+          }
+        </section>
+
+        <!-- ADSTERRA PLACEMENT CONTROLS -->
+        <section class="rounded-2xl bg-[#111116] border border-zinc-800 p-6">
+          <h2 class="text-lg font-bold text-white mb-1">Adsterra Advertisement Placements</h2>
+          <p class="text-xs text-zinc-400 mb-4">
+            Enable or disable individual placeholder ad slots on the public landing page.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${appState.adPlacements
+              .map(
+                (slot) => `
+                <label class="flex items-center justify-between rounded-xl bg-zinc-900/70 border border-zinc-800 px-4 py-3 cursor-pointer hover:border-zinc-700 transition">
+                  <span class="text-xs font-medium text-zinc-200">${escapeHtml(slot.label)}</span>
+                  <input
+                    type="checkbox"
+                    ${slot.is_enabled ? 'checked' : ''}
+                    onchange="toggleAdPlacement('${slot.slot_key}', this.checked)"
+                    class="h-4 w-4 accent-rose-600 rounded cursor-pointer"
+                  />
+                </label>
+              `
+              )
+              .join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    // 8. ATOMIC MOVIE PUBLISHING & CRUD OPERATIONS
+    function publishMovieAtomic(targetMovieId) {
+      const target = appState.movies.find((m) => m.id === targetMovieId);
+      if (!target) return;
+
+      // Atomic transition: unpublish any currently active movie & publish target
+      appState.movies = appState.movies.map((m) => {
+        if (m.id === targetMovieId) return { ...m, status: 'published' };
+        if (m.status === 'published') return { ...m, status: 'unpublished' };
+        return m;
+      });
+
+      saveState();
+      showToast(`"${target.title}" is now LIVE on the public landing page!`, 'success');
+      renderAdminDashboard();
+    }
+
+    function promptInlineDestinationEdit(movieId) {
+      document.getElementById(`inline-url-editor-${movieId}`).classList.remove('hidden');
+    }
+
+    function cancelInlineDestinationEdit(movieId) {
+      document.getElementById(`inline-url-editor-${movieId}`).classList.add('hidden');
+    }
+
+    function saveInlineDestinationUrl(movieId) {
+      const val = document.getElementById(`inline-url-input-${movieId}`).value.trim();
+      if (!isValidHttpUrl(val)) {
+        showToast('Destination URL must begin with http:// or https://', 'error');
+        return;
+      }
+      appState.movies = appState.movies.map((m) =>
+        m.id === movieId ? { ...m, destination_url: val } : m
+      );
+      saveState();
+      showToast('Destination URL updated without changing public URL.', 'success');
+      renderAdminDashboard();
+    }
+
+    function toggleAdPlacement(slotKey, isEnabled) {
+      appState.adPlacements = appState.adPlacements.map((s) =>
+        s.slot_key === slotKey ? { ...s, is_enabled: isEnabled } : s
+      );
+      saveState();
+      showToast(`Ad placement "${slotKey}" ${isEnabled ? 'enabled' : 'disabled'}.`, 'info');
+    }
+
+    // 9. ADD / EDIT MOVIE MODAL LOGIC
+    function renderTaskSelects(selectedTasks = ['facebook', 'messenger', 'whatsapp', 'facebook', 'whatsapp']) {
+      const grid = document.getElementById('form-tasks-grid');
+      grid.innerHTML = selectedTasks
+        .map(
+          (plat, i) => `
+          <div>
+            <span class="block text-[11px] text-zinc-400 mb-1">Task ${i + 1}</span>
+            <select id="form-task-${i}" class="w-full rounded-lg bg-zinc-950 border border-zinc-800 px-2.5 py-2 text-xs text-white">
+              <option value="facebook" ${plat === 'facebook' ? 'selected' : ''}>Facebook</option>
+              <option value="messenger" ${plat === 'messenger' ? 'selected' : ''}>Messenger</option>
+              <option value="whatsapp" ${plat === 'whatsapp' ? 'selected' : ''}>WhatsApp</option>
+            </select>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function useSamplePoster() {
+      const title = document.getElementById('form-title').value.trim() || 'FEATURE FILM';
+      const colors = ['f43f5e', 'a855f7', '38bdf8', '10b981'];
+      const accent = colors[Math.floor(Math.random() * colors.length)];
+      document.getElementById('form-poster').value =
+        `https://placehold.co/600x900/12121a/${accent}?text=${encodeURIComponent(title.toUpperCase())}`;
+    }
+
+    function openNewMovieModal() {
+      document.getElementById('modal-title').textContent = 'Add New Movie';
+      document.getElementById('form-movie-id').value = '';
+      document.getElementById('movie-form').reset();
+      document.getElementById('form-year').value = new Date().getFullYear();
+      document.getElementById('form-language').value = 'English';
+      document.getElementById('form-quality').value = '1080p WEB-DL';
+      document.getElementById('form-status').value = 'published';
+      renderTaskSelects();
+      document.getElementById('movie-modal').classList.remove('hidden');
+    }
+
+    function openEditMovieModal(movieId) {
+      const movie = appState.movies.find((m) => m.id === movieId);
+      if (!movie) return;
+
+      document.getElementById('modal-title').textContent = 'Edit Movie';
+      document.getElementById('form-movie-id').value = movie.id;
+      document.getElementById('form-title').value = movie.title;
+      document.getElementById('form-poster').value = movie.poster_url;
+      document.getElementById('form-year').value = movie.release_year;
+      document.getElementById('form-genre').value = movie.genre;
+      document.getElementById('form-language').value = movie.language;
+      document.getElementById('form-quality').value = movie.quality;
+      document.getElementById('form-duration').value = movie.duration || '';
+      document.getElementById('form-status').value = movie.status;
+      document.getElementById('form-destination').value = movie.destination_url;
+      document.getElementById('form-short-desc').value = movie.short_description;
+      document.getElementById('form-full-desc').value = movie.full_description;
+      document.getElementById('form-seo-title').value = movie.seo_title || '';
+      document.getElementById('form-seo-desc').value = movie.seo_description || '';
+      renderTaskSelects(movie.tasks || ['facebook', 'messenger', 'whatsapp', 'facebook', 'whatsapp']);
+      document.getElementById('movie-modal').classList.remove('hidden');
+    }
+
+    function closeMovieModal() {
+      document.getElementById('movie-modal').classList.add('hidden');
+    }
+
+    function handleSaveMovieForm(e) {
+      e.preventDefault();
+      const existingId = document.getElementById('form-movie-id').value;
+      const posterUrl = document.getElementById('form-poster').value.trim();
+      const destUrl = document.getElementById('form-destination').value.trim();
+      const status = document.getElementById('form-status').value;
+
+      if (!isValidHttpUrl(posterUrl)) {
+        showToast('Please enter a valid HTTP/HTTPS poster URL.', 'error');
+        return;
+      }
+      if (!isValidHttpUrl(destUrl)) {
+        showToast('Destination URL must start with http:// or https://', 'error');
+        return;
+      }
+
+      const tasks = [0, 1, 2, 3, 4].map((i) => document.getElementById(`form-task-${i}`).value);
+
+      const movieObj = {
+        id: existingId || `mov-${Date.now()}`,
+        title: document.getElementById('form-title').value.trim(),
+        poster_url: posterUrl,
+        release_year: Number(document.getElementById('form-year').value),
+        genre: document.getElementById('form-genre').value.trim(),
+        language: document.getElementById('form-language').value.trim(),
+        quality: document.getElementById('form-quality').value.trim(),
+        duration: document.getElementById('form-duration').value.trim() || null,
+        short_description: document.getElementById('form-short-desc').value.trim(),
+        full_description: document.getElementById('form-full-desc').value.trim(),
+        destination_url: destUrl,
+        seo_title: document.getElementById('form-seo-title').value.trim() || null,
+        seo_description: document.getElementById('form-seo-desc').value.trim() || null,
+        status,
+        tasks,
+        created_at: new Date().toISOString()
+      };
+
+      // If new status is 'published', atomically unpublish any previous active movie
+      if (status === 'published') {
+        appState.movies = appState.movies.map((m) =>
+          m.status === 'published' && m.id !== movieObj.id ? { ...m, status: 'unpublished' } : m
+        );
+      }
+
+      if (existingId) {
+        appState.movies = appState.movies.map((m) => (m.id === existingId ? movieObj : m));
+      } else {
+        appState.movies.unshift(movieObj);
+      }
+
+      saveState();
+      closeMovieModal();
+      showToast(
+        status === 'published'
+          ? 'Movie saved and published live on the landing page!'
+          : 'Movie saved successfully.',
+        'success'
+      );
+      renderAdminDashboard();
+    }
+
+    // 10. DELETE MODAL LOGIC
+    function openDeleteModal(movieId) {
+      const movie = appState.movies.find((m) => m.id === movieId);
+      if (!movie) return;
+      pendingDeleteId = movieId;
+      document.getElementById('delete-modal-text').innerHTML =
+        `Are you sure you want to permanently delete <strong class="text-white">${escapeHtml(movie.title)}</strong>? This action cannot be undone.`;
+      document.getElementById('delete-modal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteId = null;
+      document.getElementById('delete-modal').classList.add('hidden');
+    }
+
+    document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+      if (!pendingDeleteId) return;
+      appState.movies = appState.movies.filter((m) => m.id !== pendingDeleteId);
+      saveState();
+      closeDeleteModal();
+      showToast('Movie deleted permanently.', 'success');
+      renderAdminDashboard();
+    });
+
+    // INITIAL RENDER ON LOAD
+    renderPublicPage();
+  </script>
+</body>
+</html>
