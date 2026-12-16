@@ -4,7 +4,8 @@ const $=id=>document.getElementById(id);
 const url='https://freemediabuzz-debug.github.io/CINEVAULT/';
 const destination='https://learnify69.github.io/FTG-BOX/';
 const title='Avengers: Doomsday (2026) • CineVault';
-const key='cinevault.doomsday.v3';
+const testing=location.pathname.endsWith('/android-test.html');
+const key=testing?'cv.android.check.2':'cinevault.doomsday.v3';
 
 const words={
  featured:['Marvel Studios','মার্ভেল স্টুডিওস'],
@@ -16,7 +17,7 @@ const words={
  about:['About the film','সিনেমা সম্পর্কে'],
  story:['The Russo brothers return to the Avengers after Infinity War and Endgame. This time the heroes have to work with people from worlds they barely know. The trailer raises a question that matters as much as who can stop Doom. Who can they trust?','ইনফিনিটি ওয়ার ও এন্ডগেমের পর আবার অ্যাভেঞ্জার্সের পরিচালনায় ফিরেছেন রুশো ভাইয়েরা। এবার নায়কদের পাশে লড়তে হবে অন্য জগতের অপরিচিত মানুষদের। ডুমকে কে থামাবে, তার পাশাপাশি ট্রেলারটি আরেকটি প্রশ্ন তোলে। এই লড়াইয়ে কাকে বিশ্বাস করা যায়?'],
  directors:['Directors','পরিচালক'],writers:['Writers','চিত্রনাট্য'],cast:['Selected cast','অভিনয়ে'],
- hint:['For Instagram and TikTok, paste the copied link into a chat. Facebook lets you add your own caption.','Instagram ও TikTok চ্যাটে কপি করা লিংক পেস্ট করুন। Facebook-এ নিজের ক্যাপশন যোগ করতে পারবেন।'],
+ hint:['Instagram and TikTok use a copied link. Paste it into the chat you choose.','Instagram ও TikTok-এ চ্যাট বেছে কপি করা লিংক পেস্ট করুন।'],
  confirm:['✓ I shared it','✓ শেয়ার করেছি'],cancel:['Go back','ফিরে যান'],
  faq:['How does the counter work?','শেয়ার কীভাবে গণনা হয়?'],
  answer:['Choose any of the five apps. Send this page to interested people, then return and confirm each share once. Opening an app alone never counts. The count stays in this browser. We cannot verify delivery or see recipients.','পাঁচটি অ্যাপের যেকোনোটি বেছে নিন। আগ্রহী কাউকে পেজটি পাঠিয়ে এখানে ফিরে প্রতিবার একবার নিশ্চিত করুন। শুধু অ্যাপ খুললে কাউন্ট বাড়বে না। অগ্রগতি এই ব্রাউজারে সেভ হয়। কে পেয়েছেন বা মেসেজ পৌঁছেছে কি না আমরা দেখতে পাই না।'],
@@ -32,24 +33,15 @@ const chats={
 };
 const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
   (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-const caption='Who would you pick to face Doctor Doom? Choose one Avenger and one member of the Fantastic Four. 👀 #AvengersDoomsday';
-let draft=caption;
 const messengerURL=url+'trailer.html';
-const facebookURL=url+'team.html';
 const linkFor=app=>app==='Messenger'?messengerURL:url;
-function inbox(app){
-  const web=chats[app];
-  if(!/Android/i.test(navigator.userAgent))return web;
-  const pkg=app==='Instagram'?'com.instagram.android':'com.zhiliaoapp.musically';
-  return web.replace('https:', 'intent:')+'#Intent;scheme=https;package='+pkg+';S.browser_fallback_url='+encodeURIComponent(web)+';end';
-}
 const direct=app=>app==='Instagram'||app==='TikTok';
 let opened=false;
 function read(){
   try{
     const n=Number(localStorage.getItem(key));
     count=Number.isInteger(n)&&n>=0&&n<=5?n:0;
-    bn=localStorage.getItem(key+'.lang')==='bn';
+    bn=testing||localStorage.getItem(key+'.lang')==='bn';
   }catch{temporary=true}
 }
 function save(k,value){
@@ -76,35 +68,30 @@ function render(){
     attempt?t('Did you share on '+attempt+'? Confirm only after sending.',attempt+'-এ পাঠিয়েছেন? পাঠানোর পর নিশ্চিত করুন।'):
     done?t('Five shares confirmed. You can open FTG Box or share again.','৫টি শেয়ার নিশ্চিত করেছেন। এখন FTG Box খুলতে বা আবার শেয়ার করতে পারেন।'):
     t('Choose an app, send the link, then return to confirm. '+(5-count)+' left.','অ্যাপ বেছে লিংক পাঠান। ফিরে এসে নিশ্চিত করুন। আর '+num(5-count)+'টি বাকি।');
-  const fb=attempt==='Facebook', dm=direct(attempt);
-  if(fb)$('instruction').textContent=copied?t('Caption copied. In Create post, press and hold the empty text area above the link, then tap Paste.','ক্যাপশন কপি হয়েছে। Create post-এ লিংকের ওপরের খালি জায়গায় চেপে ধরে Paste চাপুন।'):t('Edit the caption if you like. Copy it and paste it above the link in Facebook.','চাইলে ক্যাপশন সম্পাদনা করুন। কপি করে Facebook পোস্টে লিংকের ওপরে পেস্ট করুন।');
+  const dm=direct(attempt);
   if(dm&&!opened&&copied){
-    $('instruction').textContent=t('Link copied. Tap the '+attempt+' inbox button below and paste it in a chat.','লিংক কপি হয়েছে। নিচের '+attempt+' ইনবক্স বাটন চাপুন ও চ্যাটে পেস্ট করুন।');
+    $('instruction').textContent=t('Link copied. Open '+attempt+' below, select a chat and paste.', 'লিংক কপি হয়েছে। নিচে '+attempt+' খুলে চ্যাট বেছে পেস্ট করুন।');
   }
-  if(copyBlocked&&(chat||fb)){
-    $('instruction').textContent=fb?t('Automatic copy failed. Select the caption, copy it, then open Facebook and paste it.','কপি করা যায়নি। ক্যাপশন সিলেক্ট করে কপি করুন। তারপর Facebook খুলে পেস্ট করুন।'):t('Copy the selected link, then open '+attempt+' and paste it into a chat.','লিংকটি কপি করুন। তারপর '+attempt+' খুলে চ্যাটে পেস্ট করুন।');
+  if(copyBlocked&&chat){
+    $('instruction').textContent=t('Press and hold the link, choose Copy, then paste it in '+attempt+'.','লিংক চেপে ধরে Copy চাপুন। তারপর '+attempt+' চ্যাটে পেস্ট করুন।');
   }
   $('options').hidden=!!attempt;
   $('hint').hidden=!!attempt;
   $('pending').hidden=!attempt;
   $('confirm').hidden=done;
   $('confirm').disabled=!opened;
-  $('fallback').hidden=!chat&&!fb;
-  if(chat||fb){
+  $('fallback').hidden=!chat;
+  if(chat){
     const field=$('linkField');
-    field.readOnly=!fb;
-    const value=fb?draft:linkFor(attempt);
-    if(field.value!==value)field.value=value;
-    field.rows=fb?4:2;
-    field.setAttribute('aria-label',fb?t('Facebook caption','Facebook ক্যাপশন'):'CineVault URL');
-    field.hidden=false;
-    $('copyLink').textContent=copied?t('Copy again','আবার কপি করুন'):fb?t('Copy caption','ক্যাপশন কপি করুন'):t('Copy link','লিংক কপি করুন');
-    $('messages').href=fb?$('facebook').href:dm&&!opened?inbox(attempt):chats[attempt];
-    $('messages').textContent=dm?t(attempt+' inbox ↗',attempt+' ইনবক্স ↗'):t('Open '+attempt+' ↗',attempt+' খুলুন ↗');
+    field.value=linkFor(attempt);
+    field.setAttribute('aria-label','CineVault URL');
+    $('copyLink').textContent=copied?t('Copy again','আবার কপি করুন'):t('Copy link','লিংক কপি করুন');
+    $('messages').href=chats[attempt];
+    $('messages').textContent=dm?t('Open '+attempt+' inbox ↗',attempt+' ইনবক্স খুলুন ↗'):t('Open Messenger ↗','Messenger খুলুন ↗');
     $('posterFile').hidden=attempt!=='Messenger';
     $('posterFile').textContent=t('Save poster ↓','পোস্টার সেভ করুন ↓');
     $('guide').hidden=false;
-    $('guide').textContent=fb?t('Facebook controls the post text. The question is also in the link preview title.','পোস্টের লেখা Facebook নিয়ন্ত্রণ করে। লিংকের প্রিভিউ শিরোনামেও প্রশ্নটি আছে।'):
+    $('guide').textContent=
       attempt==='Messenger'?t('No preview? Save the poster and attach it in the chat.','প্রিভিউ না দেখালে পোস্টার সেভ করে চ্যাটে ছবি হিসেবে দিন।'):
       attempt==='TikTok'?t('If the app opens on Home, tap Inbox → New message.','হোম খুললে Inbox → New message চাপুন।'):
       t('If the app opens on Home, tap Messages → New message.','হোম খুললে Messages → New message চাপুন।');
@@ -122,93 +109,79 @@ function render(){
   $('warning').hidden=!$('warning').textContent;
 }
 $('language').onclick=()=>{bn=!bn;save(key+'.lang',bn?'bn':'en');render()};
-$('facebook').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(facebookURL);
+$('facebook').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url);
 $('whatsapp').href='https://wa.me/?text='+encodeURIComponent(url+'?preview=2');
 $('linkField').value=url;
 $('linkField').onclick=e=>{if(e.target.readOnly)e.target.select()};
-$('linkField').oninput=e=>{
-  if(attempt==='Facebook'){
-    draft=e.target.value;copied=copyBlocked=false;++copyId;
-    $('messages').textContent=t('Copy & open Facebook ↗','কপি করে Facebook খুলুন ↗');
-    $('copyLink').textContent=t('Copy caption','ক্যাপশন কপি করুন');
-    $('instruction').textContent=t('Copy your edited caption before opening Facebook.','Facebook খোলার আগে সম্পাদিত ক্যাপশন কপি করুন।');
-  }
-};
 for(const [app,link] of Object.entries(chats)){
-  const a=$(app.toLowerCase());
-  a.href=direct(app)?inbox(app):link;
-  if(direct(app)&&mobile)a.target='_self';
+  $(app.toLowerCase()).href=link;
 }
 if(mobile){
   $('messenger').href='fb-messenger://share?link='+encodeURIComponent(messengerURL);
   $('messenger').target='_self';
 }
 let copyBlocked=false;
-const pendingKey=key+'.pending';
+const pendingKey=key+'.pending5';
 function persistAttempt(){
   try{sessionStorage.setItem(pendingKey,JSON.stringify({attempt,count,opened}))}catch{}
 }
-// Keep the app launch in the original tap. If copying needs to be async,
-// leave the inbox link visible for a second tap instead of losing focus.
-function copyBeforeLaunch(event){
-  if(copyBlocked)return;
+// Try a synchronous copy on the original tap so the app can open immediately.
+function copySelection(){
   const field=$('linkField');
-  if(!field.value.trim())return;
-  ++copyId;
   try{
     field.focus({preventScroll:true});
     field.select();
     field.setSelectionRange(0,field.value.length);
-    if(document.execCommand('copy')){
-      copied=true;
-      field.blur();
-      render();
-      return;
-    }
-  }catch{}
-  event.preventDefault();
-  opened=false;
-  copied=false;
-  persistAttempt();
-  render();
-  copyURL();
+    const ok=document.execCommand('copy');
+    if(ok)field.blur();
+    return ok;
+  }catch{return false}
 }
 async function copyURL(){
   const id=++copyId;
   try{
-    await navigator.clipboard.writeText(attempt==='Facebook'?draft:linkFor(attempt));
-    if(id===copyId){copyBlocked=false;persistAttempt();copied=true;render()}
+    await navigator.clipboard.writeText(linkFor(attempt));
+    if(id!==copyId)return;
+    copied=true;
   }catch{
-    if(id===copyId){copyBlocked=true;copied=false;render();$('linkField').select()}
+    if(id!==copyId)return;
+    copied=copySelection();
   }
+  copyBlocked=!copied;
+  render();
+  if(copyBlocked)$('linkField').select();
 }
 $('copyLink').onclick=copyURL;
-$('messages').onclick=e=>{
+$('messages').onclick=()=>{
   opened=true;
-  if(!copied&&!copyBlocked)copyBeforeLaunch(e);
   persistAttempt();
-  if(direct(attempt))setTimeout(render,0);
-  else render();
+  $('confirm').disabled=false;
 };
 for(const app of ['Facebook','WhatsApp',...Object.keys(chats)]){
   $(app.toLowerCase()).onclick=e=>{
     if(attempt){e.preventDefault();return}
-    const dm=direct(app),fb=app==='Facebook';
-    if(fb)e.preventDefault();
     ++copyId;
     copied=copyBlocked=false;
-    opened=!fb;
     attempt=app;
+    opened=true;
+    if(direct(app)){
+      $('fallback').hidden=false;
+      $('linkField').value=url;
+      copied=copySelection();
+      if(!copied){
+        e.preventDefault();
+        opened=false;
+      }
+    }
     persistAttempt();
     render();
-    if(dm)copyBeforeLaunch(e);
-    else if(app==='Messenger'||fb)copyURL();
+    if(app==='Messenger'||(direct(app)&&!copied))copyURL();
   };
 }
 function clearAttempt(){++copyId;copied=copyBlocked=opened=false;attempt='';persistAttempt();render()}
 $('cancel').onclick=()=>{clearAttempt();$('facebook').focus()};
 $('confirm').onclick=()=>{
-  if(!attempt||count>=5||!opened)return;
+  if(testing||!attempt||count>=5||!opened)return;
   count++;save(key,count);clearAttempt();
   $(count===5?'destination':'facebook').focus();
 };
