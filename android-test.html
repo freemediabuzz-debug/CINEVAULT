@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CineVault • Android শেয়ার পরীক্ষা</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="cinevault-v4.css">
+<style>
+body{max-width:620px;margin:0 auto;padding:18px 12px 48px}
+body:before{background:none}
+#count,#steps,#pending,#locked,#unlocked,#notice,#hint,#warning,.card details,.card h2{display:none!important}
+h1{font:700 25px/1.4 system-ui;letter-spacing:0;margin:6px 0}
+small{color:#8cebc4}p{margin:10px 0}
+.card{padding:14px}.apps>*{flex-direction:column;font-size:clamp(11px,3.3vw,15px)}
+#result{margin-top:10px;width:100%;font:inherit;padding:12px 6px;border-radius:10px;background:#fff;color:#122}
+#summary{width:100%;font:15px/1.5 system-ui;border-radius:12px;padding:10px;background:#122520;color:white;border:1px solid #64947a}
+#report{background:#90f3c4;color:#072418;width:100%;margin:10px 0}
+#log{display:grid;gap:6px;margin:14px 0}
+#log button{justify-content:space-between;font-size:14px;text-align:left}
+#log span{color:#95edce}
+#next{color:#ffe2a1}
+</style></head><body>
+<small>CINEVAULT · ANDROID TEST</small>
+<h1>পাঁচটি অ্যাপে শেয়ার পরীক্ষা</h1>
+<p id="device"></p>
+<p>একটি অ্যাপ বেছে নিন। চ্যাট বা পোস্টের খসড়ায় লিংক ও প্রিভিউ দেখুন। <strong>Send বা Post চাপবেন না।</strong> খসড়া বন্ধ করে এখানে ফিরে ফল বেছে নিন। লিংক বা ক্যাপশন কপি করলে আগের ক্লিপবোর্ড বদলাবে।</p>
+<div hidden><span id="detailsLink"></span><span id="language"></span><span id="featured"></span><span id="date"></span><span id="genre"></span><span id="synopsis"></span><span id="trailer"></span><span id="film"></span><span id="about"></span><span id="story"></span><span id="directors"></span><span id="writers"></span><span id="cast"></span><span id="footer"></span><span id="official"></span></div>
+<div class="card">
+<div class="row" aria-live="polite"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path id="lock" d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg><span id="heading"></span></h2><span id="count"></span></div>
+<div id="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<p id="instruction" role="status"></p>
+<div class="apps" id="options" hidden>
+<a class="action" target="_blank" rel="noopener noreferrer" id="facebook"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 22v-9h3l.5-3.6H14V7c0-1.1.3-1.8 1.9-1.8H18V2a26 26 0 0 0-3-.2c-3.1 0-5 1.9-5 5.2v2.4H7V13h3v9z"/></svg>Facebook</a>
+<a class="action" id="messenger" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1C5.8 1 1 5.5 1 11.6c0 3.2 1.3 6 3.7 8v3.2l3.5-1.9c1.2.4 2.4.6 3.8.6 6.2 0 11-4.4 11-10S18.2 1 12 1M5 15l5.7-6.1 3.6 2.7 5-2.7-5.7 6.1-3.5-2.8z"/></svg>Messenger</a>
+<a class="action" target="_blank" rel="noopener noreferrer" id="whatsapp"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" d="M2 22l1.5-5A10 10 0 1 1 7 20.5Z"/><path d="M8 6.5c-3 2-1 6 2 8.5s7 3 7.7-.2c.2-.7-3-2.2-3.4-1.9l-1.3 1.3c-1.5-.6-3-2-3.6-3.4l1-1.4c.2-.4-1-3.6-2.4-2.9"/></svg>WhatsApp</a>
+<a class="action" id="instagram" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/></g><circle cx="17.7" cy="6.3" r="1.3"/></svg>Instagram</a>
+<a class="action" id="tiktok" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 2h3.6c.3 3.1 2 4.8 5.1 5.2v3.7A9 9 0 0 1 16.6 9v6.7a6.8 6.8 0 1 1-7.8-6.8v3.9a3.1 3.1 0 1 0 4.2 2.9z"/></svg>TikTok</a>
+</div>
+<p id="hint"></p>
+<div id="fallback" hidden><textarea id="linkField" rows="2" readonly></textarea><p id="guide"></p><a class="action" href="doomsday-share.jpg" id="posterFile" download="Avengers-Doomsday.jpg" hidden></a><button id="copyLink"></button><a class="action" id="messages" target="_blank" rel="noopener noreferrer"></a></div>
+<div id="pending" class="row" hidden><button id="confirm"></button><button id="cancel"></button></div>
+<button id="locked" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>Unlock Movie</button>
+<div id="unlocked" hidden></div>
+<noscript>Enable JavaScript to use the five-share counter.</noscript>
+<small id="notice"></small><small id="warning" role="alert" hidden></small>
+<details><summary id="faq"></summary><p id="answer"></p></details>
+</div>
+
+<section id="response" hidden><h2 id="which"></h2><p id="how"></p>
+<label for="result">ফোনে কী দেখলেন?</label>
+<select id="result"><option value="">ফল বেছে নিন</option></select></section>
+<p id="next" role="status"></p><div id="log"></div>
+<textarea readonly id="summary" rows="7" aria-label="পরীক্ষার ফল"></textarea>
+<button id="report">ফল কপি করুন</button><p id="status" role="status"></p>
+<small>ফল এই ট্যাবেই থাকে। কোনো মেসেজ, পরিচয় বা চ্যাট সংগ্রহ করা হয় না। রিপোর্টটি এই কথোপকথনে পেস্ট করুন।</small>
+<script>
+// Snapshot of sharing-v4.js at 4a8884e. Use separate keys so tests cannot unlock the main page.
+
+'use strict';
+const $=id=>document.getElementById(id);
+const url='https://freemediabuzz-debug.github.io/CINEVAULT/';
+const destination='https://learnify69.github.io/FTG-BOX/';
+const title='Avengers: Doomsday (2026) • CineVault';
+const key='cv.android.check.1';
+
+const words={
+ featured:['Marvel Studios','মার্ভেল স্টুডিওস'],
+ date:['Dec 18, 2026 · US','১৮ ডিসেম্বর ২০২৬ · যুক্তরাষ্ট্র'],
+ genre:['Action / Sci-Fi','অ্যাকশন / সাই-ফাই'],
+ synopsis:['Three universes collide. Can the Avengers and the Fantastic Four find common ground before Doctor Doom makes his move?','তিনটি মহাবিশ্ব মুখোমুখি। ডক্টর ডুমের পরবর্তী চালের আগে কি অ্যাভেঞ্জার্স আর ফ্যান্টাস্টিক ফোর একজোট হতে পারবে?'],
+ trailer:['Official trailer','অফিসিয়াল ট্রেলার'],
+ detailsLink:['About the film ↓','সিনেমা সম্পর্কে ↓'],
+ about:['About the film','সিনেমা সম্পর্কে'],
+ story:['The Russo brothers return to the Avengers after Infinity War and Endgame. This time the heroes have to work with people from worlds they barely know. The trailer raises a question that matters as much as who can stop Doom. Who can they trust?','ইনফিনিটি ওয়ার ও এন্ডগেমের পর আবার অ্যাভেঞ্জার্সের পরিচালনায় ফিরেছেন রুশো ভাইয়েরা। এবার নায়কদের পাশে লড়তে হবে অন্য জগতের অপরিচিত মানুষদের। ডুমকে কে থামাবে, তার পাশাপাশি ট্রেলারটি আরেকটি প্রশ্ন তোলে। এই লড়াইয়ে কাকে বিশ্বাস করা যায়?'],
+ directors:['Directors','পরিচালক'],writers:['Writers','চিত্রনাট্য'],cast:['Selected cast','অভিনয়ে'],
+ hint:['For Instagram and TikTok, paste the copied link into a chat. Facebook lets you add your own caption.','Instagram ও TikTok চ্যাটে কপি করা লিংক পেস্ট করুন। Facebook-এ নিজের ক্যাপশন যোগ করতে পারবেন।'],
+ confirm:['✓ I shared it','✓ শেয়ার করেছি'],cancel:['Go back','ফিরে যান'],
+ faq:['How does the counter work?','শেয়ার কীভাবে গণনা হয়?'],
+ answer:['Choose any of the five apps. Send this page to interested people, then return and confirm each share once. Opening an app alone never counts. The count stays in this browser. We cannot verify delivery or see recipients.','পাঁচটি অ্যাপের যেকোনোটি বেছে নিন। আগ্রহী কাউকে পেজটি পাঠিয়ে এখানে ফিরে প্রতিবার একবার নিশ্চিত করুন। শুধু অ্যাপ খুললে কাউন্ট বাড়বে না। অগ্রগতি এই ব্রাউজারে সেভ হয়। কে পেয়েছেন বা মেসেজ পৌঁছেছে কি না আমরা দেখতে পাই না।'],
+  notice:['FTG Box is an external site with ads and possible pop-ups. Full movie availability is unverified.','FTG Box একটি বাইরের সাইট। সেখানে বিজ্ঞাপন ও পপ-আপ থাকতে পারে। পুরো সিনেমা পাওয়া যাবে কি না যাচাই করা যায়নি।'],
+  footer:['CineVault • Independent fan page','CineVault • স্বাধীন ফ্যান পেজ'],
+  official:['Official movie info ↗','সিনেমার অফিসিয়াল তথ্য ↗']
+};
+let count=0,bn=false,attempt='',temporary=false,copied=false,copyId=0;
+const chats={
+  Messenger:'https://www.facebook.com/messages/new/',
+  Instagram:'https://www.instagram.com/direct/inbox/',
+  TikTok:'https://www.tiktok.com/messages'
+};
+const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+  (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+const caption='Who would you pick to face Doctor Doom? Choose one Avenger and one member of the Fantastic Four. 👀 #AvengersDoomsday';
+let draft=caption;
+const messengerURL=url+'trailer.html';
+const facebookURL=url+'team.html';
+const linkFor=app=>app==='Messenger'?messengerURL:url;
+function inbox(app){
+  const web=chats[app];
+  if(!/Android/i.test(navigator.userAgent))return web;
+  const pkg=app==='Instagram'?'com.instagram.android':'com.zhiliaoapp.musically';
+  return web.replace('https:', 'intent:')+'#Intent;scheme=https;package='+pkg+';S.browser_fallback_url='+encodeURIComponent(web)+';end';
+}
+const direct=app=>app==='Instagram'||app==='TikTok';
+let opened=false;
+function read(){
+  try{
+    const n=Number(localStorage.getItem(key));
+    count=Number.isInteger(n)&&n>=0&&n<=5?n:0;
+    bn=localStorage.getItem(key+'.lang')==='bn';
+  }catch{temporary=true}
+}
+function save(k,value){
+  try{localStorage.setItem(k,String(value))}catch{temporary=true}
+}
+const t=(en,bd)=>bn?bd:en;
+const num=n=>String(n).replace(/\d/g,x=>bn?'০১২৩৪৫৬৭৮৯'[x]:x);
+function render(){
+  document.documentElement.lang=bn?'bn':'en';
+  $('language').textContent=t('বাংলা','English');
+  $('language').lang=t('bn','en');
+  for(const [id,pair] of Object.entries(words))$(id).textContent=pair[+bn];
+  const done=count===5;
+  $('heading').textContent=done?t('Link unlocked','লিংক আনলক হয়েছে'):t('Share to unlock','শেয়ার করে আনলক করুন');
+  $('count').textContent=num(count)+' / '+num(5);
+  $('lock').setAttribute('d',done?'M7 10V7a5 5 0 0 1 10 0M9 16l2 2 4-4':'M7 10V7a5 5 0 0 1 10 0v3M12 15v2');
+  [...$('steps').children].forEach((el,i)=>el.classList.toggle('done',i<count));
+
+  const chat=Object.hasOwn(chats,attempt);
+  $('instruction').textContent=chat?
+    (copied?t('Link copied. Paste it in a '+attempt+' chat and send.', 'লিংক কপি হয়েছে। '+attempt+' চ্যাটে পেস্ট করে পাঠান।'):
+    t('Copy the link and send it in a '+attempt+' chat.', 'লিংক কপি করে '+attempt+' চ্যাটে পাঠান।'))+
+    (done?'':t(' Then confirm here.',' তারপর এখানে নিশ্চিত করুন।')):
+    attempt?t('Did you share on '+attempt+'? Confirm only after sending.',attempt+'-এ পাঠিয়েছেন? পাঠানোর পর নিশ্চিত করুন।'):
+    done?t('Five shares confirmed. You can open FTG Box or share again.','৫টি শেয়ার নিশ্চিত করেছেন। এখন FTG Box খুলতে বা আবার শেয়ার করতে পারেন।'):
+    t('Choose an app, send the link, then return to confirm. '+(5-count)+' left.','অ্যাপ বেছে লিংক পাঠান। ফিরে এসে নিশ্চিত করুন। আর '+num(5-count)+'টি বাকি।');
+  const fb=attempt==='Facebook', dm=direct(attempt);
+  if(fb)$('instruction').textContent=copied?t('Caption copied. In Create post, press and hold the empty text area above the link, then tap Paste.','ক্যাপশন কপি হয়েছে। Create post-এ লিংকের ওপরের খালি জায়গায় চেপে ধরে Paste চাপুন।'):t('Edit the caption if you like. Copy it and paste it above the link in Facebook.','চাইলে ক্যাপশন সম্পাদনা করুন। কপি করে Facebook পোস্টে লিংকের ওপরে পেস্ট করুন।');
+  if(dm&&!opened&&copied){
+    $('instruction').textContent=t('Link copied. Tap the '+attempt+' inbox button below and paste it in a chat.','লিংক কপি হয়েছে। নিচের '+attempt+' ইনবক্স বাটন চাপুন ও চ্যাটে পেস্ট করুন।');
+  }
+  if(copyBlocked&&(chat||fb)){
+    $('instruction').textContent=fb?t('Automatic copy failed. Select the caption, copy it, then open Facebook and paste it.','কপি করা যায়নি। ক্যাপশন সিলেক্ট করে কপি করুন। তারপর Facebook খুলে পেস্ট করুন।'):t('Copy the selected link, then open '+attempt+' and paste it into a chat.','লিংকটি কপি করুন। তারপর '+attempt+' খুলে চ্যাটে পেস্ট করুন।');
+  }
+  $('options').hidden=!!attempt;
+  $('hint').hidden=!!attempt;
+  $('pending').hidden=!attempt;
+  $('confirm').hidden=done;
+  $('confirm').disabled=!opened;
+  $('fallback').hidden=!chat&&!fb;
+  if(chat||fb){
+    const field=$('linkField');
+    field.readOnly=!fb;
+    const value=fb?draft:linkFor(attempt);
+    if(field.value!==value)field.value=value;
+    field.rows=fb?4:2;
+    field.setAttribute('aria-label',fb?t('Facebook caption','Facebook ক্যাপশন'):'CineVault URL');
+    field.hidden=false;
+    $('copyLink').textContent=copied?t('Copy again','আবার কপি করুন'):fb?t('Copy caption','ক্যাপশন কপি করুন'):t('Copy link','লিংক কপি করুন');
+    $('messages').href=fb?$('facebook').href:dm&&!opened?inbox(attempt):chats[attempt];
+    $('messages').textContent=dm?t(attempt+' inbox ↗',attempt+' ইনবক্স ↗'):t('Open '+attempt+' ↗',attempt+' খুলুন ↗');
+    $('posterFile').hidden=attempt!=='Messenger';
+    $('posterFile').textContent=t('Save poster ↓','পোস্টার সেভ করুন ↓');
+    $('guide').hidden=false;
+    $('guide').textContent=fb?t('Facebook controls the post text. The question is also in the link preview title.','পোস্টের লেখা Facebook নিয়ন্ত্রণ করে। লিংকের প্রিভিউ শিরোনামেও প্রশ্নটি আছে।'):
+      attempt==='Messenger'?t('No preview? Save the poster and attach it in the chat.','প্রিভিউ না দেখালে পোস্টার সেভ করে চ্যাটে ছবি হিসেবে দিন।'):
+      attempt==='TikTok'?t('If the app opens on Home, tap Inbox → New message.','হোম খুললে Inbox → New message চাপুন।'):
+      t('If the app opens on Home, tap Messages → New message.','হোম খুললে Messages → New message চাপুন।');
+  }
+  $('locked').hidden=done;
+  $('unlocked').hidden=!done;
+  $('unlocked').replaceChildren();
+  if(done){
+    const a=document.createElement('a');
+    a.href=destination;a.target='_blank';a.rel='noopener noreferrer';a.className='action';a.id='destination';
+    a.textContent='Unlock Movie';a.setAttribute('aria-describedby','notice');
+    $('unlocked').append(a);
+  }
+  $('warning').textContent=(temporary?t('Storage unavailable. Progress lasts for this visit only.','স্টোরেজ বন্ধ থাকায় অগ্রগতি সাময়িক।'):'');
+  $('warning').hidden=!$('warning').textContent;
+}
+$('language').onclick=()=>{bn=!bn;save(key+'.lang',bn?'bn':'en');render()};
+$('facebook').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(facebookURL);
+$('whatsapp').href='https://wa.me/?text='+encodeURIComponent(url+'?preview=2');
+$('linkField').value=url;
+$('linkField').onclick=e=>{if(e.target.readOnly)e.target.select()};
+$('linkField').oninput=e=>{
+  if(attempt==='Facebook'){
+    draft=e.target.value;copied=copyBlocked=false;++copyId;
+    $('messages').textContent=t('Copy & open Facebook ↗','কপি করে Facebook খুলুন ↗');
+    $('copyLink').textContent=t('Copy caption','ক্যাপশন কপি করুন');
+    $('instruction').textContent=t('Copy your edited caption before opening Facebook.','Facebook খোলার আগে সম্পাদিত ক্যাপশন কপি করুন।');
+  }
+};
+for(const [app,link] of Object.entries(chats)){
+  const a=$(app.toLowerCase());
+  a.href=direct(app)?inbox(app):link;
+  if(direct(app)&&mobile)a.target='_self';
+}
+if(mobile){
+  $('messenger').href='fb-messenger://share?link='+encodeURIComponent(messengerURL);
+  $('messenger').target='_self';
+}
+let copyBlocked=false;
+const pendingKey=key+'.pending';
+function persistAttempt(){
+  try{sessionStorage.setItem(pendingKey,JSON.stringify({attempt,count,opened}))}catch{}
+}
+// Keep the app launch in the original tap. If copying needs to be async,
+// leave the inbox link visible for a second tap instead of losing focus.
+function copyBeforeLaunch(event){
+  if(copyBlocked)return;
+  const field=$('linkField');
+  if(!field.value.trim())return;
+  ++copyId;
+  try{
+    field.focus({preventScroll:true});
+    field.select();
+    field.setSelectionRange(0,field.value.length);
+    if(document.execCommand('copy')){
+      copied=true;
+      field.blur();
+      render();
+      return;
+    }
+  }catch{}
+  event.preventDefault();
+  opened=false;
+  copied=false;
+  persistAttempt();
+  render();
+  copyURL();
+}
+async function copyURL(){
+  const id=++copyId;
+  try{
+    await navigator.clipboard.writeText(attempt==='Facebook'?draft:linkFor(attempt));
+    if(id===copyId){copyBlocked=false;persistAttempt();copied=true;render()}
+  }catch{
+    if(id===copyId){copyBlocked=true;copied=false;render();$('linkField').select()}
+  }
+}
+$('copyLink').onclick=copyURL;
+$('messages').onclick=e=>{
+  opened=true;
+  if(!copied&&!copyBlocked)copyBeforeLaunch(e);
+  persistAttempt();
+  if(direct(attempt))setTimeout(render,0);
+  else render();
+};
+for(const app of ['Facebook','WhatsApp',...Object.keys(chats)]){
+  $(app.toLowerCase()).onclick=e=>{
+    if(attempt){e.preventDefault();return}
+    const dm=direct(app),fb=app==='Facebook';
+    if(fb)e.preventDefault();
+    ++copyId;
+    copied=copyBlocked=false;
+    opened=!fb;
+    attempt=app;
+    persistAttempt();
+    render();
+    if(dm)copyBeforeLaunch(e);
+    else if(app==='Messenger'||fb)copyURL();
+  };
+}
+function clearAttempt(){++copyId;copied=copyBlocked=opened=false;attempt='';persistAttempt();render()}
+$('cancel').onclick=()=>{clearAttempt();$('facebook').focus()};
+$('confirm').onclick=()=>{
+  if(!attempt||count>=5||!opened)return;
+  count++;save(key,count);clearAttempt();
+  $(count===5?'destination':'facebook').focus();
+};
+window.addEventListener('storage',e=>{
+  if(e.key===key||e.key===null){read();clearAttempt()}
+});
+read();bn=true;
+try{
+  const prior=JSON.parse(sessionStorage.getItem(pendingKey));
+  if(count<5&&prior?.count===count&&['Facebook','WhatsApp',...Object.keys(chats)].includes(prior.attempt)){attempt=prior.attempt;opened=prior.opened!==false;}
+}catch{}
+render();
+
+</script>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),apps=['Facebook','Messenger','WhatsApp','Instagram','TikTok'];
+const tips=['ক্যাপশন কপি করে Facebook খুলুন বাটন চাপুন। খসড়ায় Paste করে লেখা ও লিংক কার্ড দেখুন।','চ্যাটে লিংক আছে কি না দেখুন। দরকার হলে পেস্ট করুন। প্রিভিউয়ের জন্য কয়েক সেকেন্ড অপেক্ষা করুন।','চ্যাট বেছে নিয়ে লিংক ও পোস্টার দেখুন।','Messages থেকে চ্যাট বেছে লিংক পেস্ট করুন।','Inbox থেকে চ্যাট বেছে লিংক পেস্ট করুন।'];
+const platform=/Android/i.test(navigator.userAgent)?'Android':'Android শনাক্ত হয়নি';
+el('device').textContent=platform+' · '+(platform==='Android'?'Chrome-এ এই ট্যাবটি খোলা রাখুন।':'বাস্তব ফোনে পরীক্ষার জন্য Android-এর Chrome-এ লিংকটি খুলুন।');
+const record='cv.test.observations.1';
+let results={},active='';
+try{results=JSON.parse(sessionStorage.getItem(record)||'{}')||{}}catch{}
+function refresh(){
+  const i=apps.indexOf(attempt);
+  el('response').hidden=i<0;
+  el('instruction').hidden=i<0;
+  el('confirm').onclick=null;
+  if(i>=0){
+    el('which').textContent=attempt;
+    el('how').textContent=tips[i];
+    if(active!==attempt){
+      const opts=['ফল বেছে নিন',i===0?'পেস্ট ও কার্ড ঠিক আছে':i<=2?'লিংক ও ছবি ঠিক আছে':'ইনবক্স ও পেস্ট ঠিক আছে','অ্যাপ খোলেনি','হোম খুলেছে','শুধু ওয়েব খুলেছে','লগইন চেয়েছে','পেস্ট হয়নি','লিংক অনুপস্থিত','ছবি আসেনি','সাধারণ শেয়ার মেনু এসেছে','খসড়ায় প্রিভিউ যাচাই করা যায়নি','পরে পরীক্ষা করব'];
+      el('result').replaceChildren(...opts.map((v,j)=>new Option(v,j?v:'')));
+    }
+  }
+  active=attempt;
+  el('log').replaceChildren();
+  let lines=['CineVault • '+platform+' • 4a8884e'];
+  apps.forEach(app=>{
+    const button=document.createElement('button'),label=document.createElement('span');
+    label.textContent=results[app]||'বাকি';
+    button.append(app,label);button.onclick=()=>{if(attempt)clearAttempt();el(app.toLowerCase()).click();refresh()};
+    el('log').append(button);lines.push(app+' — '+label.textContent);
+  });
+  el('summary').value=lines.join('\n');
+  el('next').textContent=apps.filter(a=>results[a]).length+' / 5 ফল রেকর্ড হয়েছে। আবার পরীক্ষা করতে অ্যাপের নাম চাপুন।';
+}
+el('result').onchange=()=>{
+  const v=el('result').value;if(!attempt||!v)return;
+  if(v==='পরে পরীক্ষা করব')delete results[attempt];else results[attempt]=v;
+  try{sessionStorage.setItem(record,JSON.stringify(results))}catch{}
+  clearAttempt();refresh();el('status').textContent='';window.scrollTo(0,0);
+};
+el('report').onclick=async()=>{try{await navigator.clipboard.writeText(el('summary').value);el('status').textContent='কপি হয়েছে। ChatGPT-তে পেস্ট করুন।'}catch{el('summary').select();el('status').textContent='নির্বাচিত ফল কপি করে ChatGPT-তে পেস্ট করুন।'}};
+el('options').addEventListener('click',refresh);
+window.addEventListener('pageshow',refresh);
+refresh();
+})();
+</script></body></html>
