@@ -1,709 +1,295 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Avengers: Doomsday (2026) | CineVault</title>
-  <meta name="description" content="Avengers: Doomsday (2026) — view the featured movie poster and visit CineVault." />
-  <link rel="canonical" href="https://freemediabuzz-debug.github.io/CINEVAULT/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="CineVault" />
-  <meta property="og:url" content="https://freemediabuzz-debug.github.io/CINEVAULT/" />
-  <meta property="og:title" content="Avengers: Doomsday (2026) | CineVault" />
-  <meta property="og:description" content="Watch Avengers: Doomsday (2026) on CineVault. View the movie poster and visit the featured release page." />
-  <meta property="og:image" content="https://i.pinimg.com/1200x/cb/09/11/cb09119585a6a77efd2d740a374fd7c7.jpg" />
-  <meta property="og:image:secure_url" content="https://i.pinimg.com/1200x/cb/09/11/cb09119585a6a77efd2d740a374fd7c7.jpg" />
-  <meta property="og:image:alt" content="Avengers: Doomsday (2026) movie poster" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Avengers: Doomsday (2026) | CineVault" />
-  <meta name="twitter:description" content="Watch Avengers: Doomsday (2026) on CineVault." />
-  <meta name="twitter:image" content="https://i.pinimg.com/1200x/cb/09/11/cb09119585a6a77efd2d740a374fd7c7.jpg" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #070709;
-      color: #ffffff;
-    }
-    /* Custom scrollbar for dark cinematic look */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0a0a0e;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #27272a;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #3f3f46;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CineVault — Discover films & build your watchlist</title>
+<meta name="description" content="Explore 40 hand-picked films, from sci-fi epics to Studio Ghibli classics. Find trailers, filter by runtime and keep a personal watchlist.">
+<link rel="canonical" href="https://freemediabuzz-debug.github.io/CINEVAULT/">
+<meta name="theme-color" content="#0a0b10">
+<meta property="og:title" content="CineVault • Find your next film">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freemediabuzz-debug.github.io/CINEVAULT/">
+<meta property="og:image" content="https://image.tmdb.org/t/p/w1280/118C6REGfDxqwYxgP59BJsiPQXP.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://image.tmdb.org">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23ff533c' width='32' height='32' rx='9'/%3E%3Cpath fill='white' d='M11 7L25 16L11 25Z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0a0b10;--line:#292b34;--light:#b2b6c4;--red:#ff5844}
+body{margin:0;background:var(--bg);color:#fafafa;font:15px/1.5 Arial,sans-serif}
+body:has(dialog[open]){overflow:hidden}
+.wrap{width:min(90%,1440px);margin:auto}
+header,footer{border-bottom:1px solid var(--line);background:#0e0f15}
+.row,button,.btn,.logo,nav{display:flex;align-items:center;gap:10px}
+.row{flex-wrap:wrap}.between{justify-content:space-between}
+header .wrap{min-height:76px;gap:clamp(14px,3vw,52px)}
+.logo{font-size:23px;letter-spacing:-1.2px;font-weight:1000;gap:0}
+.logo span{color:var(--red)}
+.logo svg{width:34px;height:34px;margin-right:9px}
+svg{width:18px;height:18px;flex:none}
+button,a,select,input{font:inherit;color:inherit;text-decoration:none}
+button,select,.btn,input{border:1px solid var(--line);background:#181920;border-radius:10px;min-height:43px;padding:0 15px;font-size:14px}
+button,select,.btn{cursor:pointer;font-weight:600;justify-content:center;transition:.2s}
+button:hover,.btn:hover,select:hover{background:#30323d}
+:focus-visible{outline:3px solid #ffac86;outline-offset:3px}
+nav button{padding:0 6px;background:none;border:0;color:var(--light);border-radius:0}
+nav button[aria-pressed=true]{color:white;box-shadow:inset 0 -2px var(--red)}
+.search{position:relative;margin-left:auto;width:min(30vw,355px)}
+.search svg{position:absolute;left:14px;top:13px;color:var(--light)}
+input{width:100%;padding-left:43px}
+input::placeholder{color:#acafbc}
+#hero{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(410px,36vw,570px);background:radial-gradient(ellipse at 80% 50%,#997859,#343346 36%,#10111a 70%)}
+#hero img,#hero:after,.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#hero img{z-index:-2;object-position:62% 42%}
+#hero:after{content:"";z-index:-1;background:linear-gradient(90deg,#090a10f5,#090a10a6 38%,transparent 78%),linear-gradient(0deg,var(--bg),transparent 43%)}
+#feature{padding:50px 0 66px;max-width:610px}
+.kicker{font-size:11px;letter-spacing:2.6px;color:#ff8978;text-transform:uppercase;font-weight:800}
+.kicker:before{content:"";display:inline-block;background:var(--red);width:25px;height:2px;vertical-align:middle;margin-right:12px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(46px,6vw,93px);line-height:1.04;letter-spacing:-.06em;margin:14px 0}
+p{line-height:1.65;color:#d1d3df;max-width:480px;margin:17px 0 25px;font-size:16px}
+.meta{color:#dedfeb;font-size:14px;font-weight:bold}
+.meta b{color:#ff8471;margin:0 7px}
+.primary{background:#ea3b28;border-color:transparent;box-shadow:0 6px 24px #e7392433;color:white}
+.primary:hover{background:#ff513b}
+#feature button,#feature a{min-height:49px;padding:0 21px}
+#pager{position:absolute;right:5%;bottom:40px}
+#pager button,.close,.save{width:42px;height:42px;min-height:0;padding:0;border-radius:50%;background:#101119c9;border-color:#ffffff40}
+#pager button:hover,.close:hover,.save:hover{background:#44444a}
+#pager span{letter-spacing:2px;font-size:12px;margin-right:8px}
+#library{padding:28px 0 70px;min-height:65vh}
+h2{font-size:clamp(25px,2.4vw,36px);letter-spacing:-.045em}
+#count{color:var(--light);font-size:14px}
+#genres{flex-wrap:nowrap;overflow:auto;padding:5px 3px 10px;scrollbar-width:thin;scrollbar-color:#363843 transparent;margin:15px -3px}
+#genres button{border-radius:30px;white-space:nowrap;min-height:37px;font-size:13px}
+#genres [aria-pressed=true]{background:#f7f7fa;color:#14151a}
+#grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 19px}
+article{position:relative;min-width:0}
+.tile{display:block;width:100%;text-align:left;background:none!important;padding:0;border:none}
+.cover{position:relative;display:grid;place-items:center;aspect-ratio:2/3;overflow:hidden;border-radius:13px;border:1px solid #ffffff15;background:linear-gradient(145deg,#101323,hsl(var(--h) 45% 30%),#101019);text-align:center;font-size:21px;letter-spacing:-.6px;padding:12px}
+.cover img{transition:transform .35s}
+.tile:hover img{transform:scale(1.045)}
+.tile:hover strong{color:#ff8978}
+.tile strong{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:16px;margin:11px 0 3px}
+small,footer{color:var(--light);font-size:13px}
+.save{position:absolute;right:9px;top:9px;width:36px;height:36px}
+[aria-pressed=true].save,[aria-pressed=true].saved{background:#b32c20;color:white}
+footer{border-top:1px solid var(--line);padding:30px 0}
+footer a{text-decoration:underline}
+dialog{width:min(94%,740px);border:1px solid #393b47;border-radius:20px;padding:26px;background:#13141c;color:white;max-height:90dvh}
+dialog::backdrop{background:#030408cf;backdrop-filter:blur(6px)}
+.close{position:absolute;top:13px;right:13px;z-index:2}
+.details{display:grid;grid-template-columns:32% 1fr;gap:24px}
+.details .cover{align-self:start}
+.details h2{line-height:1.08;margin:14px 26px 13px 0}
+.details p{font-size:15px;margin:12px 0}
+.related{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+.related h3{margin-bottom:10px}
+#empty{text-align:center;padding:48px 0}#empty button{margin:20px auto}
+[hidden]{display:none!important}
+@media(max-width:1120px){#grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:920px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}header .wrap{gap:10px;justify-content:space-between;padding:12px 0}.search{width:100%}#pager{bottom:12px}#feature{padding-bottom:79px}select{max-width:30vw;padding:0 6px}}
+@media(max-width:720px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}.details{display:block}.details .cover{width:110px;float:left;margin:0 16px 12px 0}.details p{clear:both}dialog{padding:18px}.filters{width:100%;gap:6px}.filters select{flex:1;min-width:0;font-size:12px}.logo{font-size:19px}.logo svg{width:27px;margin-right:6px}nav,nav button{gap:5px}nav button{font-size:13px}#hero:after{background:linear-gradient(0deg,var(--bg),#090a10c7 50%,#090a101c)}#feature{padding-top:137px}#feature p{font-size:14px}#feature button,#feature a{padding:0 14px;min-height:44px}#hero img{object-position:63% center}.meta{font-size:13px}#library{padding-top:23px}}
+@media(max-width:560px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 13px}.tile strong{font-size:14px}.cover{font-size:16px}#pager button{width:36px;height:36px}nav button{padding:0 3px}h1{font-size:clamp(37px,10vw,54px)}.details h2{font-size:21px}.details .cover{width:84px}.details .cover span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
-<body class="min-h-screen bg-[#070709] text-white antialiased selection:bg-rose-600 selection:text-white flex flex-col">
-
-  <!-- Toast Notification Banner (Replaces alert/confirm) -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
-
-  <!-- ===================================================================== -->
-  <!-- VIEW 1: PUBLIC SINGLE-MOVIE LANDING PAGE                              -->
-  <!-- ===================================================================== -->
-  <div id="public-view" class="flex-1 flex flex-col">
-
-    <!-- 1. WEBSITE HEADER AND LOGO -->
-    <header class="sticky top-0 z-30 backdrop-blur-md bg-[#070709]/85 border-b border-zinc-800/80">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        <a href="#top" onclick="switchView('public'); return false;" class="flex items-center gap-2.5 group">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600 to-purple-700 flex items-center justify-center shadow-lg shadow-rose-600/25">
-            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/>
-            </svg>
-          </div>
-          <span class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-white to-zinc-300 bg-clip-text text-transparent">
-            CINE<span class="text-rose-500">VAULT</span>
-          </span>
-        </a>
-
-        <div class="flex items-center gap-2.5">
-          <span class="hidden sm:inline-block text-xs font-medium px-3 py-1 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/25">
-            Featured Release
-          </span>
-        </div>
-      </div>
-    </header>
-
-    <!-- AD SLOT 1: HEADER BANNER -->
-    <div id="ad-slot-header_banner" class="max-w-4xl mx-auto w-full px-4 sm:px-6 hidden"></div>
-
-    <!-- AD SLOT 2: BELOW HEADER -->
-    <div id="ad-slot-below_header" class="max-w-4xl mx-auto w-full px-4 sm:px-6 hidden"></div>
-
-    <!-- MAIN PUBLIC LANDING CONTENT -->
-    <main id="public-main" class="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-10">
-      <!-- Rendered dynamically by renderPublicPage() -->
-    </main>
-
-    <!-- AD SLOT 6: FOOTER BANNER -->
-    <div id="ad-slot-footer_banner" class="max-w-4xl mx-auto w-full px-4 sm:px-6 hidden"></div>
-
-    <!-- 14. FOOTER -->
-    <footer class="border-t border-zinc-900 bg-[#050507] py-8 mt-8">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-        <div class="flex items-center gap-2">
-          <svg class="w-4 h-4 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M17 3v18"/><path d="M3 12h18"/>
-          </svg>
-          <span class="font-semibold text-zinc-300">CineVault</span>
-          <span>&copy; 2026 All rights reserved.</span>
-        </div>
-        <p class="text-center sm:text-right">
-          Single Featured Release Platform &bull; Complete 5 social shares to unlock access.
-        </p>
-      </div>
-    </footer>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- APPLICATION LOGIC & PERSISTENT STATE ENGINE                           -->
-  <!-- ===================================================================== -->
-  <script>
-    // 1. INITIAL SEED DATA (Realistic initial movie + secondary draft movie to demonstrate atomic switching)
-    const STORAGE_KEY = 'cinevault_app_state_v1';
-
-    const DEFAULT_STATE = {
-      movies: [
-        {
-          id: 'mov-001',
-          title: 'Avengers: Doomsday',
-          poster_url: 'https://i.pinimg.com/1200x/cb/09/11/cb09119585a6a77efd2d740a374fd7c7.jpg',
-          release_year: 2026,
-          genre: 'Sci-Fi, Action, Thriller',
-          language: 'English, Hindi',
-          quality: '4K Ultra HD / 1080p',
-          duration: '2h 31m',
-          short_description:
-            'The Avengers join forces with the Fantastic Four, the Thunderbolts and Earth’s other mightiest superheroes to save the multiverse from the evil Doctor Doom.',
-          full_description:
-            'Complete the 5 quick social sharing tasks below to unlock direct access to the full feature release.',
-          destination_url: 'https://example.com/watch/eclipse-of-orion-full-release',
-          seo_title: 'Eclipse of Orion (2026) — Featured Release',
-          seo_description: 'Share to unlock instant access to Eclipse of Orion (2026).',
-          status: 'published',
-          tasks: ['facebook', 'messenger', 'whatsapp', 'facebook', 'whatsapp'],
-          created_at: new Date().toISOString()
-        },
-        {
-          id: 'mov-002',
-          title: 'MIDNIGHT SYNDICATE',
-          poster_url: 'https://placehold.co/600x900/181024/a855f7?text=MIDNIGHT+SYNDICATE%0A(2026+NEO-NOIR)',
-          release_year: 2026,
-          genre: 'Crime, Neo-Noir, Mystery',
-          language: 'English',
-          quality: '1080p BluRay',
-          duration: '1h 58m',
-          short_description:
-            'In a rain-drenched metropolis ruled by rival data cartels, a former forensic cryptographer uncovers a conspiracy linking city hall to an underground vault.',
-          full_description:
-            'A razor-sharp neo-noir thriller packed with twists, practical car chases, and unforgettable performances. This title is an alternate featured release.',
-          destination_url: 'https://example.com/watch/midnight-syndicate-hd',
-          seo_title: 'Midnight Syndicate (2026) — Exclusive Stream',
-          seo_description: 'Complete 5 shares to unlock Midnight Syndicate.',
-          status: 'draft',
-          tasks: ['facebook', 'messenger', 'whatsapp', 'facebook', 'whatsapp'],
-          created_at: new Date(Date.now() - 86400000).toISOString()
-        }
-      ],
-      // Keyed by `${movieId}:${taskIndex}` -> 'not_started' | 'share_attempted' | 'user_confirmed'
-      progress: {},
-      adPlacements: [
-        { slot_key: 'header_banner', label: '1. Header Banner', is_enabled: false },
-        { slot_key: 'below_header', label: '2. Below Header', is_enabled: false },
-        { slot_key: 'below_movie_info', label: '3. Below Movie Information', is_enabled: false },
-        { slot_key: 'above_sharing_tasks', label: '4. Above Sharing Tasks', is_enabled: false },
-        { slot_key: 'below_sharing_tasks', label: '5. Below Sharing Tasks', is_enabled: false },
-        { slot_key: 'footer_banner', label: '6. Footer Banner', is_enabled: false }
-      ]
-    };
-
-    let appState = loadState();
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_STATE);
-        return JSON.parse(raw);
-      } catch {
-        return structuredClone(DEFAULT_STATE);
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        console.error('Failed to persist state', e);
-      }
-    }
-
-    // 2. SECURITY VALIDATORS & HELPERS
-    function isValidHttpUrl(urlStr) {
-      try {
-        const u = new URL(urlStr.trim());
-        return u.protocol === 'http:' || u.protocol === 'https:';
-      } catch {
-        return false;
-      }
-    }
-
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      const styles =
-        type === 'success'
-          ? 'bg-emerald-950/95 border-emerald-500/50 text-emerald-100'
-          : type === 'error'
-          ? 'bg-rose-950/95 border-rose-500/50 text-rose-100'
-          : 'bg-zinc-900/95 border-zinc-700 text-zinc-100';
-
-      el.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-2xl transition-all duration-300 ${styles}`;
-      el.textContent = message;
-      container.appendChild(el);
-
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(8px)';
-        setTimeout(() => el.remove(), 300);
-      }, 3600);
-    }
-
-    function copyTextSafe(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
-    }
-
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-      } catch {}
-      ta.remove();
-    }
-
-    // 3. OFFICIAL PLATFORM ICONS (Facebook, Messenger, WhatsApp ONLY)
-    function getPlatformMeta(platform) {
-      if (platform === 'facebook') {
-        return {
-          name: 'Facebook',
-          buttonLabel: 'Share on Facebook',
-          badgeBg: 'bg-[#1877F2]/15 text-[#1877F2] border-[#1877F2]/30',
-          svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>`
-        };
-      }
-      if (platform === 'messenger') {
-        return {
-          name: 'Messenger',
-          buttonLabel: 'Share on Messenger',
-          badgeBg: 'bg-[#00B2FF]/15 text-[#00B2FF] border-[#00B2FF]/30',
-          svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.13.26.35.27.57l.05 1.78c.04.57.61.94 1.13.71l1.98-.87c.17-.08.36-.1.55-.06.91.25 1.87.38 2.88.38 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm6 7.46-2.93 4.67c-.47.73-1.47.92-2.17.4l-2.33-1.75a.6.6 0 0 0-.72 0l-3.15 2.4c-.42.32-.97-.18-.69-.63l2.93-4.67c.47-.73 1.47-.92 2.17-.4l2.33 1.75a.6.6 0 0 0 .72 0l3.15-2.4c.42-.32.97.18.69.63z"/></svg>`
-        };
-      }
-      return {
-        name: 'WhatsApp',
-        buttonLabel: 'Share on WhatsApp',
-        badgeBg: 'bg-[#25D366]/15 text-[#25D366] border-[#25D366]/30',
-        svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.176-1.357a9.927 9.927 0 0 0 4.855 1.266h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0 0 19.08 4.92 9.914 9.914 0 0 0 12.031 2zm5.822 14.285c-.246.693-1.428 1.326-1.988 1.41-.512.076-1.158.108-1.871-.119-.434-.138-.99-.322-1.703-.63-2.994-1.293-4.95-4.307-5.1-4.506-.15-.199-1.219-1.621-1.219-3.092 0-1.471.771-2.193 1.045-2.492.273-.299.598-.374.797-.374.199 0 .398.002.572.01.184.009.43-.07.673.513.249.598.847 2.069.922 2.219.075.15.125.324.025.523-.1.199-.15.324-.299.498-.15.174-.314.389-.448.523-.15.149-.306.311-.131.61.174.299.774 1.277 1.662 2.069 1.142 1.018 2.104 1.334 2.403 1.483.299.15.473.125.648-.075.174-.199.747-.872.947-1.171.199-.299.398-.249.672-.15.274.1 1.744.822 2.043.972.299.15.498.224.573.349.075.125.075.722-.171 1.415z"/></svg>`
-      };
-    }
-
-    function renderAdSlotHtml(slotKey) {
-      const slot = appState.adPlacements.find((s) => s.slot_key === slotKey);
-      if (!slot || !slot.is_enabled) return '';
-      return `
-        <aside aria-label="Advertisement - ${escapeHtml(slot.label)}" class="w-full my-5 flex flex-col items-center justify-center">
-          <span class="text-[10px] uppercase tracking-widest text-zinc-500 mb-1">Advertisement</span>
-          <div class="w-full max-w-[728px] min-h-[84px] rounded-xl bg-zinc-900/70 border border-dashed border-zinc-800 flex items-center justify-center px-4 py-3 text-center">
-            <p class="text-xs text-zinc-500">Adsterra Placement Ready (<code class="text-zinc-400">${escapeHtml(slot.slot_key)}</code>)</p>
-          </div>
-        </aside>
-      `;
-    }
-
-    // Keep navigation on the public landing page only.
-    function switchView() {
-      document.getElementById('public-view').classList.remove('hidden');
-      renderPublicPage();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // 5. PUBLIC SINGLE-MOVIE LANDING PAGE RENDERER (Exact 14-section order)
-    function getActivePublishedMovie() {
-      return appState.movies.find((m) => m.status === 'published') || null;
-    }
-
-    function getPublicLandingUrl() {
-      try {
-        if (window.location.protocol.startsWith('http')) {
-          return window.location.origin + window.location.pathname + '?share=poster-v2';
-        }
-      } catch {}
-      return 'https://cinevault.example.com/';
-    }
-
-    function renderPublicPage() {
-      const movie = getActivePublishedMovie();
-
-      // Update dynamic SEO document title
-      document.title = movie
-        ? movie.seo_title || `${movie.title} (${movie.release_year}) — Watch & Unlock`
-        : 'CineVault — No Movie Available';
-
-      // Render top/bottom external ad slots
-      ['header_banner', 'below_header', 'footer_banner'].forEach((key) => {
-        const el = document.getElementById(`ad-slot-${key}`);
-        const html = renderAdSlotHtml(key);
-        if (html) {
-          el.innerHTML = html;
-          el.classList.remove('hidden');
-        } else {
-          el.innerHTML = '';
-          el.classList.add('hidden');
-        }
-      });
-
-      const mainEl = document.getElementById('public-main');
-
-      if (!movie) {
-        mainEl.innerHTML = `
-          <div class="my-16 rounded-3xl bg-[#111116] border border-zinc-800 p-10 text-center max-w-lg mx-auto shadow-2xl">
-            <div class="w-16 h-16 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center mx-auto mb-5 text-zinc-500">
-              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M17 3v18"/><path d="M3 12h18"/>
-              </svg>
-            </div>
-            <h1 class="text-2xl font-bold text-white mb-2">No Movie Available</h1>
-            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
-              There is currently no active published movie available on this landing page.
-            </p>
-          </div>
-        `;
-        return;
-      }
-
-      const tasks = movie.tasks || ['facebook', 'messenger', 'whatsapp', 'facebook', 'whatsapp'];
-      const taskStatuses = tasks.map((_, idx) => appState.progress[`${movie.id}:${idx}`] || 'not_started');
-      const confirmedCount = taskStatuses.filter((s) => s === 'user_confirmed').length;
-      const isUnlocked = confirmedCount === 5;
-      const progressPercent = Math.round((confirmedCount / 5) * 100);
-      const landingUrl = getPublicLandingUrl();
-
-      mainEl.innerHTML = `
-        <article class="space-y-8">
-          <!-- MOVIE SHOWCASE CARD (Sections 2 through 9 in exact required sequence) -->
-          <div class="rounded-3xl bg-[#111116] border border-zinc-800/90 p-5 sm:p-8 shadow-2xl">
-            <div class="flex flex-col md:flex-row gap-7 md:gap-9 items-center md:items-start">
-
-              <!-- 2. MOVIE POSTER -->
-              <div class="w-full max-w-[260px] sm:max-w-[285px] shrink-0">
-                <div class="relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 shadow-2xl shadow-black/80">
-                  <img
-                    src="${escapeHtml(movie.poster_url)}"
-                    alt="${escapeHtml(movie.title)}"
-                    onerror="this.src='https://placehold.co/600x900/18181b/f43f5e?text=MOVIE+POSTER'"
-                    class="w-full h-full object-cover"
-                  />
-                </div>
-              </div>
-
-              <!-- MOVIE DETAILS IN EXACT ORDER (3 -> 9) -->
-              <div class="flex-1 w-full text-center md:text-left space-y-5">
-
-                <!-- 3. MOVIE TITLE -->
-                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-                  ${escapeHtml(movie.title)}
-                </h1>
-
-                <!-- 4. RELEASE YEAR | 5. GENRE | 6. LANGUAGE | 7. QUALITY | 8. DURATION -->
-                <dl class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-left">
-                  <!-- 4. Release Year -->
-                  <div class="rounded-xl bg-zinc-900/80 border border-zinc-800/80 p-3">
-                    <dt class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Release Year</dt>
-                    <dd class="text-sm font-bold text-white mt-1">${escapeHtml(movie.release_year)}</dd>
-                  </div>
-
-                  <!-- 5. Genre -->
-                  <div class="rounded-xl bg-zinc-900/80 border border-zinc-800/80 p-3">
-                    <dt class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Genre</dt>
-                    <dd class="text-sm font-bold text-white mt-1">${escapeHtml(movie.genre)}</dd>
-                  </div>
-
-                  <!-- 6. Language -->
-                  <div class="rounded-xl bg-zinc-900/80 border border-zinc-800/80 p-3">
-                    <dt class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Language</dt>
-                    <dd class="text-sm font-bold text-white mt-1">${escapeHtml(movie.language)}</dd>
-                  </div>
-
-                  <!-- 7. Movie Quality -->
-                  <div class="rounded-xl bg-zinc-900/80 border border-zinc-800/80 p-3">
-                    <dt class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Quality</dt>
-                    <dd class="text-sm font-bold text-white mt-1">${escapeHtml(movie.quality)}</dd>
-                  </div>
-
-                  <!-- 8. Movie Duration (Optional) -->
-                  ${
-                    movie.duration
-                      ? `<div class="rounded-xl bg-zinc-900/80 border border-zinc-800/80 p-3 col-span-2 sm:col-span-1">
-                          <dt class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Duration</dt>
-                          <dd class="text-sm font-bold text-white mt-1">${escapeHtml(movie.duration)}</dd>
-                        </div>`
-                      : ''
-                  }
-                </dl>
-
-                <!-- 9. MOVIE DESCRIPTION -->
-                <div class="pt-2 border-t border-zinc-800/80 text-left space-y-2.5">
-                  <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-400">
-                    Synopsis &amp; Overview
-                  </h2>
-                  <p class="text-sm sm:text-base text-zinc-200 font-medium leading-relaxed">
-                    ${escapeHtml(movie.short_description)}
-                  </p>
-                  <p class="text-sm text-zinc-400 leading-relaxed whitespace-pre-line">
-                    ${escapeHtml(movie.full_description)}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- AD SLOT 3: BELOW MOVIE INFORMATION -->
-          ${renderAdSlotHtml('below_movie_info')}
-
-          <!-- AD SLOT 4: ABOVE SHARING TASKS -->
-          ${renderAdSlotHtml('above_sharing_tasks')}
-
-          <!-- 10. FIVE SOCIAL SHARING TASKS -->
-          <section aria-labelledby="tasks-heading" class="rounded-2xl bg-[#111116] border border-zinc-800/90 p-5 sm:p-7 shadow-2xl">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
-              <div>
-                <span class="text-xs font-semibold uppercase tracking-wider text-rose-500">
-                  Unlock Requirement
-                </span>
-                <h2 id="tasks-heading" class="text-xl sm:text-2xl font-bold text-white">
-                  Complete 5 Social Sharing Tasks
-                </h2>
-              </div>
-              <span class="inline-flex items-center gap-1.5 text-xs text-zinc-400 bg-zinc-900/90 border border-zinc-800 px-3 py-1.5 rounded-full self-start sm:self-auto">
-                Each task is tracked independently
-              </span>
-            </div>
-
-            <p class="text-xs sm:text-sm text-zinc-400 bg-zinc-900/70 border border-zinc-800/80 rounded-xl p-3.5 mb-6 leading-relaxed">
-              <strong class="text-zinc-200">Transparent Verification Notice:</strong> Standard websites cannot automatically verify private social media posts. After sharing this public landing page on each platform below, return here and click
-              <span class="text-white font-medium">&ldquo;I have completed this task&rdquo;</span> to record your confirmation.
-            </p>
-
-            <div class="space-y-3.5">
-              ${tasks
-                .map((platform, idx) => {
-                  const status = taskStatuses[idx];
-                  const meta = getPlatformMeta(platform);
-                  const isConfirmed = status === 'user_confirmed';
-                  const isAttempted = status === 'share_attempted';
-
-                  const cardBorder = isConfirmed
-                    ? 'bg-emerald-950/20 border-emerald-500/40'
-                    : isAttempted
-                    ? 'bg-zinc-900/90 border-amber-500/40'
-                    : 'bg-zinc-900/50 border-zinc-800 hover:border-zinc-700';
-
-                  const statusBadge = isConfirmed
-                    ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">&#10003; User Confirmed</span>`
-                    : isAttempted
-                    ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Share Attempted</span>`
-                    : `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">Not Started</span>`;
-
-                  return `
-                    <div class="rounded-xl border p-4 transition-all duration-200 ${cardBorder}">
-                      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div class="flex items-center gap-3.5">
-                          <div class="w-10 h-10 rounded-xl flex items-center justify-center border shrink-0 ${meta.badgeBg}">
-                            ${meta.svg}
-                          </div>
-                          <div>
-                            <div class="flex items-center gap-2 flex-wrap">
-                              <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">
-                                Task ${idx + 1} of 5
-                              </span>
-                              ${statusBadge}
-                            </div>
-                            <h3 class="text-base font-semibold text-white mt-0.5">
-                              ${meta.buttonLabel}
-                            </h3>
-                            ${
-                              platform === 'messenger'
-                                ? `<p class="text-xs text-zinc-400 mt-0.5">Opens Messenger.</p>`
-                                : ''
-                            }
-                          </div>
-                        </div>
-
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                          <button
-                            type="button"
-                            onclick="handleShareTask('${movie.id}', ${idx}, '${platform}')"
-                            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-700 transition cursor-pointer"
-                          >
-                            ${isConfirmed ? 'Share Again' : meta.buttonLabel}
-                          </button>
-
-                          ${
-                            !isConfirmed
-                              ? `<button
-                                  type="button"
-                                  onclick="handleConfirmTask('${movie.id}', ${idx})"
-                                  ${!isAttempted ? 'disabled' : ''}
-                                  class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition ${
-                                    isAttempted
-                                      ? 'bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-600/20 cursor-pointer'
-                                      : 'bg-zinc-900 text-zinc-600 border border-zinc-800 cursor-not-allowed'
-                                  }"
-                                >
-                                  I have completed this task
-                                </button>`
-                              : ''
-                          }
-                        </div>
-                      </div>
-                    </div>
-                  `;
-                })
-                .join('')}
-            </div>
-
-            <!-- Copy Public URL Helper -->
-            <div class="mt-5 pt-4 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
-              <span>Public Sharing Link (Never exposes private destination URL):</span>
-              <button
-                type="button"
-                onclick="copyPublicLink()"
-                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 transition cursor-pointer"
-              >
-                Copy Public Page URL
-              </button>
-            </div>
-          </section>
-
-          <!-- AD SLOT 5: BELOW SHARING TASKS -->
-          ${renderAdSlotHtml('below_sharing_tasks')}
-
-          <!-- 11. SHARING PROGRESS INDICATOR -->
-          <section aria-label="Sharing Progress" class="rounded-2xl bg-[#111116] border border-zinc-800/90 p-5 sm:p-6">
-            <div class="flex items-center justify-between mb-2.5">
-              <span class="text-sm font-semibold text-zinc-300">Sharing Progress</span>
-              <span class="text-lg font-extrabold tracking-tight text-white">${confirmedCount}/5</span>
-            </div>
-            <div class="w-full h-3.5 rounded-full bg-zinc-900 overflow-hidden border border-zinc-800 p-0.5">
-              <div
-                class="h-full rounded-full transition-all duration-500 ease-out ${
-                  isUnlocked
-                    ? 'bg-gradient-to-r from-emerald-500 to-teal-400'
-                    : 'bg-gradient-to-r from-rose-600 via-purple-600 to-rose-500'
-                }"
-                style="width: ${progressPercent}%"
-              ></div>
-            </div>
-          </section>
-
-          <!-- 12. COMPLETION CONFIRMATION -->
-          <section aria-live="polite">
-            ${
-              isUnlocked
-                ? `<div class="rounded-2xl bg-emerald-950/30 border border-emerald-500/40 p-5 flex items-start gap-3.5">
-                    <div class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5 font-bold">&#10003;</div>
-                    <div>
-                      <h3 class="text-base font-bold text-emerald-300">Tasks Confirmed (5/5)</h3>
-                      <p class="text-sm text-emerald-100/90 mt-1">
-                        All 5 sharing tasks have been completed according to your confirmation. Your destination link is now unlocked.
-                      </p>
-                    </div>
-                  </div>`
-                : `<div class="rounded-2xl bg-zinc-900/60 border border-zinc-800 p-5 flex items-start gap-3.5">
-                    <div class="w-6 h-6 rounded-full bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">&#128274;</div>
-                    <div>
-                      <h3 class="text-sm font-bold text-zinc-200">
-                        Link Locked &mdash; ${5 - confirmedCount} Task${5 - confirmedCount === 1 ? '' : 's'} Remaining
-                      </h3>
-                      <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-                        Complete and confirm all 5 sharing tasks above to unlock the <span class="text-zinc-200 font-semibold">GET MOVIE LINK</span> button.
-                      </p>
-                    </div>
-                  </div>`
-            }
-          </section>
-
-          <!-- 13. GET MOVIE LINK BUTTON -->
-          <section class="pt-1 pb-4">
-            ${
-              isUnlocked
-                ? `<button
-                    type="button"
-                    onclick="handleGetMovieLink()"
-                    class="w-full flex items-center justify-center gap-3 py-4 px-6 rounded-2xl text-base sm:text-lg font-extrabold tracking-wide uppercase bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-zinc-950 shadow-xl shadow-emerald-500/25 transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer"
-                  >
-                    &#128275; GET MOVIE LINK
-                  </button>`
-                : `<button
-                    type="button"
-                    disabled
-                    aria-disabled="true"
-                    class="w-full flex items-center justify-center gap-3 py-4 px-6 rounded-2xl text-base sm:text-lg font-extrabold tracking-wide uppercase bg-zinc-900 text-zinc-500 border border-zinc-800 cursor-not-allowed select-none"
-                  >
-                    &#128274; GET MOVIE LINK (${confirmedCount}/5 Confirmed)
-                  </button>`
-            }
-          </section>
-        </article>
-      `;
-    }
-
-    // 6. SOCIAL SHARING & UNLOCK HANDLERS
-    function handleShareTask(movieId, taskIndex, platform) {
-      const movie = getActivePublishedMovie();
-      if (!movie || movie.id !== movieId) return;
-
-      const publicUrl = getPublicLandingUrl();
-      const shareMessage = `Watch ${movie.title} (${movie.release_year}) now! Check it out here: ${publicUrl}`;
-
-      if (platform === 'facebook') {
-        const fbShare = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(publicUrl)}`;
-        window.open(fbShare, '_blank', 'noopener,noreferrer,width=640,height=520');
-      } else if (platform === 'whatsapp') {
-        const waShare = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareMessage)}`;
-        window.open(waShare, '_blank', 'noopener,noreferrer');
-      } else if (platform === 'messenger') {
-        copyTextSafe(publicUrl);
-        showToast('Public page link copied! Paste it in Messenger to share.', 'info');
-        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-        if (isMobile) {
-          window.open(`fb-messenger://share/?link=${encodeURIComponent(publicUrl)}`, '_blank');
-        } else {
-          window.open('https://www.messenger.com/', '_blank', 'noopener,noreferrer');
-        }
-      }
-
-      const key = `${movieId}:${taskIndex}`;
-      if (appState.progress[key] !== 'user_confirmed') {
-        appState.progress[key] = 'share_attempted';
-        saveState();
-      }
-      renderPublicPage();
-    }
-
-    function handleConfirmTask(movieId, taskIndex) {
-      const key = `${movieId}:${taskIndex}`;
-      if (!appState.progress[key]) {
-        showToast('Please click the share button for this task first.', 'error');
-        return;
-      }
-      appState.progress[key] = 'user_confirmed';
-      saveState();
-      showToast(`Task ${taskIndex + 1} marked as User Confirmed!`, 'success');
-      renderPublicPage();
-    }
-
-    function copyPublicLink() {
-      copyTextSafe(getPublicLandingUrl());
-      showToast('Public landing page URL copied to clipboard!', 'success');
-    }
-
-    function handleGetMovieLink() {
-      const movie = getActivePublishedMovie();
-      if (!movie) {
-        showToast('No active movie is currently published.', 'error');
-        return;
-      }
-
-      // Server-equivalent verification of all 5 distinct task confirmations for CURRENT movie
-      const confirmedCount = [0, 1, 2, 3, 4].filter(
-        (idx) => appState.progress[`${movie.id}:${idx}`] === 'user_confirmed'
-      ).length;
-
-      if (confirmedCount < 5) {
-        showToast('Verification failed: Please confirm all 5 sharing tasks first.', 'error');
-        return;
-      }
-
-      const destinationUrl = 'https://learnify69.github.io/FTG-BOX/';
-
-      showToast('All 5 tasks verified! Opening destination link...', 'success');
-      window.open(destinationUrl, '_blank', 'noopener,noreferrer');
-    }
-
-    // INITIAL RENDER ON LOAD
-    renderPublicPage();
-  </script>
+<body>
+<header><div class="wrap row">
+<a class="logo" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#ff513c"/><path d="M11 7L25 16L11 25Z" fill="white"/></svg>CINE<span>VAULT</span></a>
+<nav><button id="browse" aria-pressed="true">Discover</button><button id="list" aria-pressed="false">Watchlist <span id="total">0</span></button></nav>
+<label class="search row"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" placeholder="Search films, directors, years…" aria-label="Search films, directors or years"></label>
+</div></header>
+<main>
+<section id="hero" aria-label="Spotlight"><div class="wrap"><div id="feature" aria-live="polite"></div></div>
+<div id="pager" class="row"><span></span><button id="prev" aria-label="Previous film">❮</button><button id="next" aria-label="Next film">❯</button></div></section>
+<section class="wrap" id="library">
+<div class="row between"><div class="row"><h2 id="heading">Explore films</h2><span id="count" aria-live="polite"></span></div>
+<div class="row filters">
+<button id="random">⤨ &nbsp; Pick for me</button>
+<select id="length" aria-label="Running time"><option value="">Any length</option><option value="short">Under 90 min</option><option value="mid">90–120 min</option><option value="long">Over 120 min</option></select>
+<select id="sort" aria-label="Sort by"><option>Featured</option><option>Newest</option><option>Oldest</option><option>A–Z</option><option>Shortest</option></select>
+</div></div>
+<div class="row" id="genres" aria-label="Genres"></div>
+<div id="grid"></div>
+<div id="empty" hidden><h3></h3><button>Explore all films</button></div>
+</section></main>
+<footer><div class="wrap row between"><div>CineVault • Film discovery guide<br>Watchlist saved in this browser only. Availability varies by region.</div>
+<div>Film data from <a href="https://github.com/janaipakos/ghibliapi">Studio Ghibli API</a> and editorial selections.<br>Artwork via <a href="https://www.themoviedb.org/">TMDB</a> and Pinterest. Independent of TMDB.</div></div></footer>
+<dialog id="film" aria-labelledby="name"><button class="close" aria-label="Close film details">✕</button><div id="info"></div></dialog>
+<script>
+'use strict';
+// Title, year, minutes, director, genres, artwork, trailer, synopsis, backdrop, original title
+const catalog = [
+["Interstellar","2014","168","Christopher Nolan","Sci-Fi Drama","gEU2QniE6E77NI6lCU6MxlNBvIx","z4zTaTV4CH5","A pilot leaves his children on a failing Earth to search for a new home. Across a wormhole, every hour costs him years.","118C6REGfDxqwYxgP59BJsiPQXP"],
+["Dune: Part Two","2024","166","Denis Villeneuve","Sci-Fi Adventure","1pdfLvkbY9ohJlCjQH2CZjjYVvJ","Way9Dexny3w","On Arrakis, Paul finds a place among the Fremen and a future he fears in their prophecies.","xOMo8BRK7PfcJvTg5NSrWfYlNGG"],
+["Spider-Man: Across the Spider-Verse","2023","140","Joaquim Dos Santos, Kemp Powers & Justin K. Thompson","Animation Action","8Vt6mWEReuy4Of61Lnj5Xj704m8","shW9i6k8cB0","Miles Morales meets a society of Spider-People whose rules put his family at risk."],
+["Parasite","2019","132","Bong Joon Ho","Thriller Drama","7IiTTgloJzvGI1TAYymCfbfl3vT","5xH0HfJHsaY","One tutoring job gives a struggling family a foothold in a wealthy Seoul household."],
+["Avengers: Doomsday","2026","0","Anthony & Joe Russo","Action Sci-Fi","pin","","Heroes from across the Marvel universe face Doctor Doom. See Disney for release details and previews."],
+["Oppenheimer","2023","180","Christopher Nolan","Drama History","8Gxv8gSFCU0XGDykEGv7zR1n2ua","uYPbbksJxIg","A physicist looks back on the wartime project that made him famous as a hearing threatens his career."],
+["Everything Everywhere All at Once","2022","139","Daniel Kwan & Daniel Scheinert","Comedy Sci-Fi","w3LxiVYdWWRvEVdn5RYq6jIqkb1","wxN1T1uxQ2g","A laundromat owner visits lives she might have lived while trying to reach her daughter in this one."],
+["The Dark Knight","2008","152","Christopher Nolan","Action Thriller","qJ2tW6WMUDux911r6m7haRef0WH","EXeTwQWrcwY","The Joker turns Gotham’s trust in its heroes into a dangerous experiment."],
+["Coco","2017","105","Lee Unkrich","Animation Fantasy","gGEsBPAijhVUFoiNpgZXqRVWJt2","Ga6RYejo6Hk","A boy follows a guitar into the Land of the Dead to uncover the story behind his family’s ban on music."],
+["Inception","2010","148","Christopher Nolan","Sci-Fi Thriller","oYuLEt3zVCKq57qu2F8dT7NIa6f","YoHD9XEInc0","A thief who steals secrets from dreams takes on the delicate task of planting an idea."],
+["La La Land","2016","128","Damien Chazelle","Romance Drama","uDO8zWDhfWwoFdKS4fzkUJt0Rf0","0pdqf4P9MB8","An actor and a jazz pianist fall in love in Los Angeles as their careers pull them in different directions."],
+["Mad Max: Fury Road","2015","120","George Miller","Action Adventure","8tZYtuWezp8JbcsvHYO0O46tFbo","hEJnMQG9ev8","Furiosa leads an escape across the desert with an unwilling passenger chained to the convoy."],
+["The Matrix","1999","136","Lana & Lilly Wachowski","Sci-Fi Action","f89U3ADr1oiB1s9GkdPOEpXUk5H","vKQi3bBA1y8","A programmer follows a mysterious message into the world behind his everyday reality."],
+["Whiplash","2014","106","Damien Chazelle","Drama","7fn624j5lj3xTme2SgiLCeuedmO","7d_jQycdQGo","An ambitious jazz drummer earns a place in an ensemble run by a punishing conductor."],
+["The Grand Budapest Hotel","2014","100","Wes Anderson","Comedy Adventure","eWdyYQreja6JGCzqHWXpWHDrrPo","1Fg5iWmQjwk","A lobby boy helps a concierge untangle a disputed inheritance in a changing Europe."],
+["Inside Out","2015","95","Pete Docter","Animation Comedy","2H1TmgdfNtsKlU9jKdeNyYL5y8T","yRUAzGQ3nSY","A move to San Francisco throws the emotions running Riley’s inner world into disarray."],
+["Arrival","2016","116","Denis Villeneuve","Sci-Fi Drama","x2FJsf1ElAgr63Y3PNPtJrcmpoe","tFMo3UJ4B4g","A linguist begins a conversation with alien visitors and learns to see time differently."],
+["The Shawshank Redemption","1994","142","Frank Darabont","Drama","9cjIGRQLBu5kMjBOUcFDvF41PoX","PLl99DlL6b4","Two men build a friendship over decades inside a Maine prison."],
+["The Godfather","1972","175","Francis Ford Coppola","Drama Crime","3bhkrj58Vtu7enYsRolD1fZdja1","","A reluctant son returns home and is drawn into his father’s criminal empire."],
+["Pulp Fiction","1994","154","Quentin Tarantino","Crime Thriller","d5iIlFn5s0ImszYzBPb8JPIfbXD","","A boxer, two hitmen and a pair of robbers cross paths in Los Angeles."],
+["Castle in the Sky","1986","124","Hayao Miyazaki","Animation Adventure","npOnzAbLh6VOIu3naU5QaEcTepo","","Two children follow a mysterious crystal to a city above the clouds.","3cyjYtLWCBE1uvWINHFsFnE8LUK","天空の城ラピュタ"],
+["Grave of the Fireflies","1988","89","Isao Takahata","Animation Drama","qG3RYlIVpTYclR9TYIsy8p7m7AT","","Two siblings try to survive in Japan during the final months of World War II.","vkZSd0Lp8iCVBGpFH9L7LzLusjS","火垂るの墓"],
+["My Neighbor Totoro","1988","86","Hayao Miyazaki","Animation Fantasy","rtGDOeG9LzoerkDGZF9dnVeLppL","","Two sisters move to the countryside and meet a quiet giant in the woods.","etqr6fOOCXQOgwrQXaKwenTSuzx","となりのトトロ"],
+["Kiki's Delivery Service","1989","102","Hayao Miyazaki","Animation Fantasy","7nO5DUMnGUuXrA4r2h6ESOKQRrx","","A young witch starts a courier service in a seaside town.","h5pAEVma835u8xoE60kmLVopLct","魔女の宅急便"],
+["Only Yesterday","1991","118","Isao Takahata","Animation Drama","xjJU6rwzLX7Jk8HFQfVW6H5guMC","","On a trip to the countryside, Taeko revisits her fifth-grade memories.","isCrlWWI4JrdLKAUAwFb5cjAsH4","おもひでぽろぽろ"],
+["Porco Rosso","1992","93","Hayao Miyazaki","Animation Adventure","byKAndF6KQSDpGxp1mTr23jPbYp","","A pilot with a curious curse patrols the Adriatic skies.","nAeCzilMRXvGaxiCpv63ZRVRVgh","紅の豚"],
+["Pom Poko","1994","119","Isao Takahata","Animation Comedy","kowo9E1e1JcWLXj9cCvAOFZcy5n","","A community of shape-shifting tanuki tries to protect its forest.","jScPd0u0jeo66l8gwDl7W9hDUnM","平成狸合戦ぽんぽこ"],
+["Whisper of the Heart","1995","111","Yoshifumi Kondō","Animation Romance","5E3Hvbu0bg38ouYf6chGftVGqZ7","","A library card leads a young reader to an aspiring violin maker.","fRtaDgmj0CirvqFUG1XN48BDY1l","耳をすませば"],
+["Princess Mononoke","1997","134","Hayao Miyazaki","Animation Adventure","jHWmNr7m544fJ8eItsfNk8fs2Ed","","A cursed prince walks into a conflict between a mining settlement and the spirits of the forest.","6pTqSq0zYIWCsucJys8q5L92kUY","もののけ姫"],
+["My Neighbors the Yamadas","1999","104","Isao Takahata","Animation Comedy","wTGuHmMIBBgKakY80J1D52VvQKI","","Family life unfolds in a series of watercolor sketches.","nDOsicEg4RHDq0t23JKGSb58z6u","ホーホケキョ となりの山田くん"],
+["Spirited Away","2001","124","Hayao Miyazaki","Animation Fantasy","39wmItIWsg5sZMyRUHLkWBcuVCM","","In a bathhouse for spirits, Chihiro must find work and remember her name to bring her parents home.","bSXfU4dwZyBA1vMmXvejdRXBvuF","千と千尋の神隠し"],
+["The Cat Returns","2002","75","Hiroyuki Morita","Animation Fantasy","avPMO5cnaGHgLaNiAIhy33WoQLm","","Saving a cat brings Haru an unexpected royal proposal.","d4BTZvckFTthyhGX27LZnWxl0tl","猫の恩返し"],
+["Howl's Moving Castle","2004","119","Hayao Miyazaki","Animation Fantasy","TkTPELv4kC3u1lkloush8skOjE","","A young hat maker seeks refuge from a curse in a wandering castle.","hjlvbMKhQm7N8tYynr8yQ8GBmqe","ハウルの動く城"],
+["Tales from Earthsea","2006","116","Gorō Miyazaki","Animation Adventure","67yYwCPq7NbxSF6BIIXCMD34sY0","","A wizard and a prince investigate a world slipping out of balance.","j276noIGGmfi66EnCfewsL2OVTX","ゲド戦記"],
+["Ponyo","2008","100","Hayao Miyazaki","Animation Fantasy","mikKSEdk5kLhflWXbp4S5mmHsDo","","A small fish dreams of joining her friend on land.","6a1qZ1qat26mAIK3Lq8iYdGpyHm","崖の上のポニョ"],
+["Arrietty","2010","94","Hiromasa Yonebayashi","Animation Adventure","oc2OB2KDmSRDMelKEAA1n4YRQL0","","A tiny girl living beneath the floorboards is spotted on her first borrowing expedition.","7Z7WVzJsSReG8B0CaPk0bvWD7tK","借りぐらしのアリエッティ"],
+["From Up on Poppy Hill","2011","91","Gorō Miyazaki","Animation Romance","rRLYX4RZIyloHSJwvZKAhphAjiB","","Two students campaign to save their school clubhouse in 1960s Yokohama.","xtPBZYaWQMQxRpy7mkdk5n1bTxs","コクリコ坂から"],
+["The Wind Rises","2013","126","Hayao Miyazaki","Animation History","jfwSexzlIzaOgxP9A8bTA6t8YYb","","An engineer pursues his dreams of flight as Japan approaches war.","stM3jlD4nSJhlvR2DE7XnB0eN25","風立ちぬ"],
+["The Tale of the Princess Kaguya","2013","137","Isao Takahata","Animation Fantasy","mWRQNlWXYYfd2z4FRm99MsgHgiA","","A bamboo cutter finds a tiny child who grows up longing for the hills of her childhood.","lMaWlYThCSnsmW3usxWTpSuyZp1","かぐや姫の物語"],
+["When Marnie Was There","2014","103","Hiromasa Yonebayashi","Animation Drama","vug1dvDI1tSa60Z8qjCuUE7ntkO","","A summer by the marsh brings Anna a mysterious new friend.","axUX7urQDwCGQ9qbgh2Yys7qY9J","思い出のマーニー"]
+];
+const $=s=>document.querySelector(s);
+const films=catalog.map(([title,year,min,director,genres,poster,trailer,story,wide,original],id)=>({
+  title,year,min:+min,director,tags:genres.split(' '),poster,trailer,story,wide,original,id,
+  slug:title.toLowerCase().replace(/[^a-z0-9]+/g,'-'),
+}));
+const spotlight=[0,1,30,28,32];
+const modal=$('#film'), query=$('#query'), duration=$('#length'), sort=$('#sort');
+const key='cinevault.watchlist.v2';
+let saved=new Set(), genre='All', onlySaved=false, slide=0, results=[];
+try {
+  const stored=JSON.parse(localStorage.getItem(key));
+  if(Array.isArray(stored))saved=new Set(films.filter(f=>stored.includes(f.slug)).map(f=>f.slug));
+} catch {}
+const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="'+d+'"/></svg>';
+const bookmark=icon('M6 3H18V21L12 17L6 21Z');
+const play=icon('M6 4L20 12L6 20Z');
+const art=(f,wide=false)=>f.poster==='pin'?'https://i.pinimg.com/1200x/cb/09/11/cb09119585a6a77efd2d740a374fd7c7.jpg':
+  'https://image.tmdb.org/t/p/'+(wide?'w1280/'+f.wide:'w342/'+f.poster)+'.jpg';
+document.addEventListener('error',e=>{
+  if(e.target.tagName==='IMG')e.target.remove();
+},true);
+function cover(f){
+  return `<div class="cover" style="--h:${f.id*47}"><span aria-hidden="true">${f.title}</span><img loading="lazy" alt="" src="${art(f)}"></div>`;
+}
+function meta(f){
+  return `<div class="meta">${f.year} <b>·</b> ${f.tags.join(' / ')} ${f.min?'<b>·</b> '+Math.floor(f.min/60)+'h '+f.min%60+'m':''}</div>`;
+}
+const external=(url,label,cls='')=>`<a class="btn ${cls}" target="_blank" rel="noopener noreferrer" href="${url}">${label}</a>`;
+function preview(f){
+  if(f.poster==='pin')return external('https://movies.disney.com/avengers-doomsday','Disney previews ↗','primary');
+  return f.trailer?external('https://www.youtube.com/watch?v='+f.trailer,play+' Watch trailer','primary'):
+    external('https://www.youtube.com/results?search_query='+encodeURIComponent(f.title+' '+f.year+' official trailer'),'Find trailer ↗','primary');
+}
+function saveButton(f,compact=false){
+  const on=saved.has(f.slug);
+  return `<button class="${compact?'save':'saved'}" data-save="${f.id}" aria-label="Watchlist for ${f.title}" aria-pressed="${on}">${on?icon('M4 12L10 18L20 6'):bookmark}${compact?'':on?'Saved':'Watchlist'}</button>`;
+}
+function feature(){
+  const f=films[spotlight[slide]];
+  $('#feature').innerHTML=`<img fetchpriority="high" src="${art(f,true)}" alt=""><div class="kicker">In the spotlight</div><h1>${f.title}</h1>${meta(f)}<p>${f.story}</p><div class="row">${preview(f)}<button data-film="${f.id}">Film details ↗</button></div>`;
+  $('#pager span').textContent='0'+(slide+1)+' / 05';
+}
+$('#prev').onclick=()=>{slide=(slide+spotlight.length-1)%spotlight.length;feature()};
+$('#next').onclick=()=>{slide=(slide+1)%spotlight.length;feature()};
+const genres=['All',...new Set(films.flatMap(f=>f.tags))];
+$('#genres').innerHTML=genres.map(g=>`<button data-tag="${g}">${g}</button>`).join('');
+const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’:-]/g,'');
+function render(){
+  const terms=normalize(query.value.trim()).split(/\s+/);
+  results=films.filter(f=>{
+    if(onlySaved&&!saved.has(f.slug))return false;
+    if(genre!=='All'&&!f.tags.includes(genre))return false;
+    if(duration.value&&(!f.min||(f.min<90?'short':f.min<=120?'mid':'long')!==duration.value))return false;
+    const haystack=normalize([f.title,f.original,f.director,f.year,...f.tags,f.original?'ghibli':''].join(' '));
+    return terms.every(t=>haystack.includes(t));
+  });
+  const order=[null,(a,b)=>b.year-a.year,(a,b)=>a.year-b.year,(a,b)=>a.title.localeCompare(b.title),(a,b)=>(a.min||999)-(b.min||999)][sort.selectedIndex];
+  if(order)results.sort(order);
+  $('#hero').hidden=onlySaved||!!query.value.trim();
+  $('#heading').textContent=onlySaved?'My watchlist':query.value.trim()?'Search results':'Explore films';
+  $('#count').textContent=results.length+(results.length===1?' film':' films');
+  $('#total').textContent=saved.size;
+  $('#list').setAttribute('aria-pressed',onlySaved);
+  $('#browse').setAttribute('aria-pressed',!onlySaved);
+  document.querySelectorAll('[data-tag]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tag===genre));
+  $('#grid').innerHTML=results.map(f=>`<article><button class="tile" data-film="${f.id}" title="${f.title}">${cover(f)}<strong>${f.title}</strong><small>${f.year} &nbsp;·&nbsp; ${f.tags[0]}</small></button>${saveButton(f,true)}</article>`).join('');
+  $('#empty').hidden=!!results.length;
+  $('#random').disabled=!results.length;
+  $('#empty h3').textContent=onlySaved&&!saved.size?'Save a film using its bookmark to see it here.':'No matches. Try a different title or filter.';
+}
+function reset(list=false){
+  onlySaved=list;genre='All';query.value='';sort.selectedIndex=duration.selectedIndex=0;
+  $('#genres').scrollLeft=0;render();window.scrollTo(0,0);
+}
+$('#browse').onclick=$('#empty button').onclick=()=>reset();
+$('#list').onclick=()=>reset(true);
+query.oninput=duration.onchange=sort.onchange=render;
+function openFilm(f){
+  history.replaceState(null,'','#film/'+f.slug);
+  details(f);
+}
+function details(f){
+  const search=encodeURIComponent(f.title);
+  const score=m=>m.tags.filter(g=>f.tags.includes(g)).length+Number(m.director===f.director);
+  const related=films.filter(m=>m!==f&&score(m)).sort((a,b)=>score(b)-score(a)).slice(0,3);
+  $('#info').innerHTML=`<div class="details">${cover(f)}<div>
+    <div class="kicker">Film guide</div><h2 id="name">${f.title}</h2>${meta(f)}
+    <small>${f.original?f.original+' · ':''}Directed by ${f.director}</small>
+    <p>${f.story}</p><div class="row">${preview(f)}${saveButton(f)}
+    ${external('https://www.justwatch.com/us/search?q='+search,'JustWatch US ↗')}
+    ${external('https://www.imdb.com/find/?q='+search+'&s=tt','IMDb search ↗')}
+    <button id="copy">Copy link</button></div><div role="status" id="status"></div></div></div>
+    <div class="related"><h3>More like this</h3><div class="row">${related.map(m=>`<button data-film="${m.id}">${m.title}</button>`).join('')}</div></div>`;
+  $('#copy').onclick=async()=>{
+    const status=$('#status');
+    try{await navigator.clipboard.writeText(location.href);status.textContent='Link copied.'}
+    catch{const input=document.createElement('input');input.value=location.href;input.readOnly=true;status.replaceChildren(input);input.select()}
+  };
+  if(!modal.open)modal.showModal();
+  modal.scrollTop=0;$('.close').focus();
+}
+$('.close').onclick=()=>modal.close();
+modal.onclose=()=>history.replaceState(null,'',location.pathname+location.search);
+function route(){
+  const match=films.find(f=>location.hash==='#film/'+f.slug);
+  if(match)details(match);else if(modal.open)modal.close();
+}
+window.onhashchange=route;
+$('#random').onclick=()=>{if(results.length)openFilm(results[Math.floor(Math.random()*results.length)])};
+document.addEventListener('click',e=>{
+  const button=e.target.closest('button');
+  if(!button)return;
+  const d=button.dataset;
+  if(d.tag){genre=d.tag;render()}
+  if(d.film!==undefined)openFilm(films[d.film]);
+  if(d.save!==undefined){
+    const f=films[d.save],inModal=modal.contains(button);
+    saved.has(f.slug)?saved.delete(f.slug):saved.add(f.slug);
+    try{localStorage.setItem(key,JSON.stringify([...saved]))}
+    catch{$('footer .wrap div').textContent='Storage unavailable. Watchlist kept for this session only.'}
+    render();
+    if(inModal)button.outerHTML=saveButton(f);
+    const target=$(inModal?'#info .saved':'#grid [data-save="'+f.id+'"]')||$('#list');
+    target.focus({preventScroll:true});
+  }
+});
+feature();render();route();
+</script>
 </body>
 </html>
