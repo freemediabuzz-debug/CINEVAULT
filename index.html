@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Avengers: Doomsday (2026) • CineVault</title>
-<meta name="description" content="Share the Avengers: Doomsday page five times and confirm each share to reveal the external FTG Box link.">
+<meta name="description" content="Share five invite links. Five distinct visits unlock the external FTG Box page.">
 <meta name="theme-color" content="#070e0c">
 <link rel="canonical" href="https://freemediabuzz-debug.github.io/CINEVAULT/">
-<meta property="og:url" content="https://freemediabuzz-debug.github.io/CINEVAULT/">
+
 <meta property="og:type" content="website">
 <meta property="og:title" content="Avengers: Doomsday • CineVault">
-<meta property="og:description" content="Five confirmed shares unlock the FTG Box page.">
+<meta property="og:description" content="Five distinct referral visits unlock the FTG Box page.">
 <meta property="og:image" content="https://i.pinimg.com/1200x/cb/09/11/cb09119585a6a77efd2d740a374fd7c7.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23eac981' rx='9'/%3E%3Cpath d='M11 7L25 16L11 25Z'/%3E%3C/svg%3E">
@@ -65,7 +65,7 @@ h2 svg{color:var(--gold)}
 #locked,#destination{width:100%;min-height:52px;margin:14px 0 0;font-size:17px}
 #locked{color:#c0cec9;background:#02090855;border-style:dashed;cursor:not-allowed}
 #destination{color:#141810;background:linear-gradient(105deg,#ffe8b0,#eab358);box-shadow:0 7px 25px #eab35833;font-weight:800}
-#confirm{background:var(--mint);color:#082017;flex:1}
+
 #fallback{margin:10px 0 15px}
 #fallback input{width:100%;padding:10px;font-size:15px}
 small,details,footer{font-size:13px;color:var(--muted)}
@@ -94,11 +94,21 @@ h1{font-size:clamp(23px,6.5vw,49px);margin:11px 0 13px}
 #synopsis,.trailer,.card{grid-column:1/-1;margin:0}
 #synopsis{font-size:14px}.trailer{justify-self:start;min-height:40px;padding:7px 14px}
 h2{font-size:19px}.apps{gap:7px}.apps>*{font-size:clamp(11px,3.25vw,15px)}.apps svg{width:26px;height:26px}
-#pending{flex-wrap:wrap}#pending button{padding:10px}
+
 .info{grid-template-columns:1fr;gap:20px}.info p,dl{font-size:14px}#film h2{font-size:24px}
 }
 @media(max-width:365px){.card{padding:13px}.apps{gap:4px}.apps>*{font-size:11px}.meta>*{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+#slots{display:flex;gap:8px;margin:12px 0}
+#slots button{flex:1;padding:6px 2px;font-size:16px;color:#d8e6e2}
+#slots [aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#483d2370}
+#slots button:disabled{background:#193e30;color:#88efbd;cursor:default}
+#feedback{color:var(--gold);font-size:14px}
+#copy,#retry{width:100%;margin-top:10px}
+#feedback:empty{display:none}
+#fallback input{width:100%;margin:8px 0}
+#fallback{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -121,13 +131,12 @@ h2{font-size:19px}.apps{gap:7px}.apps>*{font-size:clamp(11px,3.25vw,15px)}.apps 
 <div class="row" aria-live="polite"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path id="lock" d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg><span id="heading"></span></h2><span id="count"></span></div>
 <div id="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <p id="instruction" role="status"></p>
-<div class="apps" id="options" hidden>
+<div id="slots" hidden><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button></div><div class="apps" id="options" hidden>
 <a class="action" target="_blank" rel="noopener noreferrer" id="facebook"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 22v-9h3l.5-3.6H14V7c0-1.1.3-1.8 1.9-1.8H18V2a26 26 0 0 0-3-.2c-3.1 0-5 1.9-5 5.2v2.4H7V13h3v9z"/></svg>Facebook</a>
 <button id="messenger"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1C5.8 1 1 5.5 1 11.6c0 3.2 1.3 6 3.7 8v3.2l3.5-1.9c1.2.4 2.4.6 3.8.6 6.2 0 11-4.4 11-10S18.2 1 12 1M5 15l5.7-6.1 3.6 2.7 5-2.7-5.7 6.1-3.5-2.8z"/></svg>Messenger</button>
 <a class="action" target="_blank" rel="noopener noreferrer" id="whatsapp"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" d="M2 22l1.5-5A10 10 0 1 1 7 20.5Z"/><path d="M8 6.5c-3 2-1 6 2 8.5s7 3 7.7-.2c.2-.7-3-2.2-3.4-1.9l-1.3 1.3c-1.5-.6-3-2-3.6-3.4l1-1.4c.2-.4-1-3.6-2.4-2.9"/></svg>WhatsApp</a>
 </div>
-<div id="fallback" hidden><input aria-label="CineVault URL" readonly><a class="action" id="messages" href="https://www.facebook.com/messages/" target="_blank" rel="noopener noreferrer">Open Messenger ↗</a></div>
-<div id="pending" class="row" hidden><button id="confirm"></button><button id="cancel"></button></div>
+<button id="copy" hidden></button><p role="status" id="feedback"></p><button id="retry" hidden></button><div id="fallback" hidden><input aria-label="CineVault URL" readonly><a class="action" id="messages" href="https://www.facebook.com/messages/" target="_blank" rel="noopener noreferrer">Open Messenger ↗</a></div>
 <button id="locked" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>Unlock Movie</button>
 <div id="unlocked" hidden></div>
 <noscript>Enable JavaScript to use the five-share counter.</noscript>
@@ -144,7 +153,7 @@ h2{font-size:19px}.apps{gap:7px}.apps>*{font-size:clamp(11px,3.25vw,15px)}.apps 
 'use strict';
 const $=id=>document.getElementById(id);
 const url='https://freemediabuzz-debug.github.io/CINEVAULT/';
-const destination='https://learnify69.github.io/FTG-BOX/';
+
 const title='Avengers: Doomsday (2026) • CineVault';
 const key='cinevault.doomsday.v3';
 
@@ -159,49 +168,65 @@ const words={
  story:['The Russo brothers return to the Avengers after Infinity War and Endgame. This time the heroes have to work with people from worlds they barely know. The trailer raises a question that matters as much as who can stop Doom. Who can they trust?','ইনফিনিটি ওয়ার ও এন্ডগেমের পর আবার অ্যাভেঞ্জার্সের পরিচালনায় ফিরেছেন রুশো ভাইয়েরা। এবার নায়কদের পাশে লড়তে হবে অন্য জগতের অপরিচিত মানুষদের। ডুমকে কে থামাবে, তার পাশাপাশি ট্রেলারটি আরেকটি প্রশ্ন তোলে। এই লড়াইয়ে কাকে বিশ্বাস করা যায়?'],
  directors:['Directors','পরিচালক'],writers:['Writers','চিত্রনাট্য'],cast:['Selected cast','অভিনয়ে'],
  messages:['Open Messenger ↗','Messenger খুলুন ↗'],
- confirm:['✓ I shared it','✓ শেয়ার করেছি'],cancel:['Go back','ফিরে যান'],
  faq:['How does the counter work?','শেয়ার কীভাবে গণনা হয়?'],
- answer:['Choose any of the three apps. Send this page to interested people, then return and confirm each share once. Opening an app alone never counts. The count stays in this browser. We cannot verify delivery or see recipients.','তিনটি অ্যাপের যেকোনোটি বেছে নিন। আগ্রহী কাউকে পেজটি পাঠিয়ে এখানে ফিরে প্রতিবার একবার নিশ্চিত করুন। শুধু অ্যাপ খুললে কাউন্ট বাড়বে না। অগ্রগতি এই ব্রাউজারে সেভ হয়। কে পেয়েছেন বা মেসেজ পৌঁছেছে কি না আমরা দেখতে পাই না।'],
+ answer:['Each numbered link needs one new visitor who keeps the page visible for at least four seconds. A browser or public network counts only once. Your own browser and starting network are excluded. Link previews do not count. We use a random browser ID and hashed network identifiers for this check. Progress expires after 30 days. Use the same browser and keep its site data.','প্রতিটি নম্বরের লিংক একজন নতুন ভিজিটরকে অন্তত চার সেকেন্ড খোলা রাখতে হবে। এক ব্রাউজার বা পাবলিক নেটওয়ার্ক একবারই গণনা হয়। নিজের ব্রাউজার ও শুরুর নেটওয়ার্ক, আর লিংক প্রিভিউ বাদ যায়। যাচাইয়ের জন্য র‍্যান্ডম ব্রাউজার আইডি ও নেটওয়ার্কের হ্যাশ ব্যবহার হয়। অগ্রগতি ৩০ দিন থাকে। একই ব্রাউজার ব্যবহার করুন ও সাইট ডাটা রাখুন।'],
   notice:['FTG Box is an external site with ads and possible pop-ups. Full movie availability is unverified.','FTG Box একটি বাইরের সাইট। সেখানে বিজ্ঞাপন ও পপ-আপ থাকতে পারে। পুরো সিনেমা পাওয়া যাবে কি না যাচাই করা যায়নি।'],
   footer:['CineVault • Independent fan page','CineVault • স্বাধীন ফ্যান পেজ'],
   official:['Official movie info ↗','সিনেমার অফিসিয়াল তথ্য ↗']
 };
-let count=0,bn=false,attempt='',temporary=false,busy=false,error='';
-function read(){
-  try{
-    const n=Number(localStorage.getItem(key));
-    count=Number.isInteger(n)&&n>=0&&n<=5?n:0;
-    bn=localStorage.getItem(key+'.lang')==='bn';
-  }catch{temporary=true}
-}
-function save(k,value){
-  try{localStorage.setItem(k,String(value))}catch{temporary=true}
-}
+const api='https://cinevault-visits.pages.dev';
+const incoming=new URLSearchParams(location.search).get('cv_invite')||'';
+const buttons=[...$('slots').children];
+let id='',bn=false,code='',slots=[],selected=1,destination='',offline=false,loading=false;
+let receipt=null,visitTimer=0,visitBusy=false,visitDone=false,notice='',manual='',messenger=false;
+try{
+  bn=localStorage.getItem(key+'.lang')==='bn';
+  id=localStorage.getItem('cv.visitor.v1')||'';
+  if(!/^[a-f0-9]{64}$/.test(id)){
+    const token=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
+    localStorage.setItem('cv.visitor.v1',token);id=token;
+  }
+}catch{id=''}
 const t=(en,bd)=>bn?bd:en;
 const num=n=>String(n).replace(/\d/g,x=>bn?'০১২৩৪৫৬৭৮৯'[x]:x);
+const link=()=>url+'?cv_invite='+code+'-'+selected;
+function links(){
+  $('facebook').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(link());
+  $('whatsapp').href='https://wa.me/?text='+encodeURIComponent(title+'\n'+link());
+}
 function render(){
   document.documentElement.lang=bn?'bn':'en';
   $('language').textContent=t('বাংলা','English');
   $('language').lang=t('bn','en');
-  for(const [id,pair] of Object.entries(words))$(id).textContent=pair[+bn];
-  const done=count===5;
-  $('heading').textContent=done?t('Link unlocked','লিংক আনলক হয়েছে'):t('Share to unlock','শেয়ার করে আনলক করুন');
-  $('count').textContent=num(count)+' / '+num(5);
+  for(const [k,pair] of Object.entries(words))$(k).textContent=pair[+bn];
+  const done=slots.length===5&&!!destination;
+  $('heading').textContent=done?t('Link unlocked','লিংক আনলক হয়েছে'):t('Verified visits','যাচাইকৃত ভিজিট');
+  $('count').textContent=num(slots.length)+' / '+num(5);
   $('lock').setAttribute('d',done?'M7 10V7a5 5 0 0 1 10 0M9 16l2 2 4-4':'M7 10V7a5 5 0 0 1 10 0v3M12 15v2');
-  [...$('steps').children].forEach((el,i)=>el.classList.toggle('done',i<count));
-
-  $('instruction').textContent=done?t('Five shares confirmed. Unlock Movie opens the external FTG Box page.','পাঁচটি শেয়ার নিশ্চিত হয়েছে। Unlock Movie চাপলে FTG Box সাইটটি খুলবে।'):
-    attempt==='copied'?t('Link copied. Open Messenger, paste it into a chat and send. Then confirm here.','লিংক কপি হয়েছে। Messenger খুলে চ্যাটে পেস্ট করে পাঠান। তারপর এখানে নিশ্চিত করুন।'):
-    attempt==='manual'?t('Copy the link below and send it in Messenger. Then confirm here.','নিচের লিংক কপি করে Messenger-এ পাঠান। তারপর এখানে নিশ্চিত করুন।'):
-    attempt?t('Did you share on '+attempt+'? Only confirm after sending.',attempt+'-এ পাঠিয়েছেন? পাঠানোর পরেই নিশ্চিত করুন।'):
-    t('Choose an app, share this page and return to confirm. '+(5-count)+' of 5 left.','অ্যাপ বেছে শেয়ার করুন। ফিরে এসে নিশ্চিত করুন। আর '+num(5-count)+'টি বাকি।');
-  if(!attempt&&!done&&typeof navigator.share==='function'&&matchMedia('(pointer:coarse)').matches){
-    $('instruction').textContent+=t(' For Messenger, select it in the share menu.',' Messenger ব্যবহার করলে শেয়ার মেনুতে সেটি বেছে নিন।');
-  }
-  $('options').hidden=done||!!attempt;
-  $('pending').hidden=done||!attempt;
-  $('fallback').hidden=!['manual','copied'].includes(attempt);
-  $('fallback').children[0].hidden=attempt!=='manual';
+  [...$('steps').children].forEach((el,i)=>el.classList.toggle('done',i<slots.length));
+  $('instruction').textContent=done?t('Five visits verified. Open the external FTG Box page below.','পাঁচটি ভিজিট যাচাই হয়েছে। নিচের বাটনে FTG Box খুলবে।'):
+    !id?t('Allow site storage to use your invite links.','লিংক পেতে ব্রাউজারের সাইট স্টোরেজ চালু রাখুন।'):
+    !code?t('Connecting to the verification server…','যাচাই সার্ভারে সংযোগ হচ্ছে…'):
+    t('Send each numbered link to a different person on a different network. Each must keep it open for 4 seconds. Unlock is automatic.','পাঁচটি লিংক আলাদা নেটওয়ার্কের পাঁচজনকে পাঠান। প্রত্যেকে ৪ সেকেন্ড পেজ খোলা রাখলে নিজে থেকেই আনলক হবে।');
+  $('slots').hidden=!code;
+  buttons.forEach((btn,i)=>{
+    const hit=slots.includes(i+1);
+    btn.disabled=hit;
+    btn.textContent=num(i+1)+(hit?' ✓':'');
+    btn.setAttribute('aria-pressed',!hit&&selected===i+1);
+    btn.setAttribute('aria-label',t('Link ','লিংক ')+num(i+1)+(hit?t(' verified',' যাচাই হয়েছে'):''));
+  });
+  $('options').hidden=$('copy').hidden=!code||done;
+  $('copy').textContent=t('Copy link '+selected,'লিংক '+num(selected)+' কপি করুন');
+  $('feedback').textContent=done?'':notice;
+  $('fallback').hidden=done||!manual&&!messenger;
+  $('fallback').children[0].hidden=!manual;
+  $('fallback').children[0].value=manual;
+  $('messages').hidden=!messenger;
+  $('retry').hidden=!offline;
+  $('retry').textContent=t('Retry verification','আবার যাচাই করুন');
+  $('warning').hidden=!offline;
+  $('warning').textContent=t('Unable to refresh. Visits must be verified online.','সংযোগ হয়নি। ভিজিট যাচাই করতে ইন্টারনেট প্রয়োজন।');
   $('locked').hidden=done;
   $('unlocked').hidden=!done;
   $('unlocked').replaceChildren();
@@ -211,58 +236,90 @@ function render(){
     a.textContent='Unlock Movie';a.setAttribute('aria-describedby','notice');
     $('unlocked').append(a);
   }
-  $('warning').textContent=error||(temporary?t('Storage unavailable. Progress lasts for this visit only.','স্টোরেজ বন্ধ থাকায় অগ্রগতি সাময়িক।'):'');
-  $('warning').hidden=!$('warning').textContent;
+  if(code&&!done)links();
 }
-$('language').onclick=()=>{bn=!bn;save(key+'.lang',bn?'bn':'en');render()};
-$('facebook').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url);
-$('whatsapp').href='https://wa.me/?text='+encodeURIComponent(title+'\n'+url);
-$('fallback').children[0].value=url;
-$('fallback').children[0].onclick=e=>e.target.select();
-const pendingKey=key+'.pending';
-function persistAttempt(){
-  try{sessionStorage.setItem(pendingKey,JSON.stringify({attempt,count}))}catch{}
+async function post(path,extra={}){
+  const response=await fetch(api+path,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({id,...extra}),credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
+  if(!response.ok)throw Error('offline');
+  return response.json();
 }
-function begin(mode){
-  if(count>=5||attempt)return;
-  attempt=mode;error='';persistAttempt();render();
+function queueVisit(){
+  clearTimeout(visitTimer);
+  if(!receipt||document.hidden||visitBusy||visitDone)return;
+  visitTimer=setTimeout(async()=>{
+    if(document.hidden||visitBusy||visitDone)return;
+    visitBusy=true;
+    try{
+      await post('/visit',{ref:incoming,...receipt});visitDone=true;
+    }catch{offline=true;render()}
+    finally{receipt=null;visitBusy=false}
+  },4200);
 }
-for(const app of ['Facebook','WhatsApp']){
-  $(app.toLowerCase()).onclick=e=>{
-    if(busy||attempt||count>=5){e.preventDefault();return}
-    begin(app);
+async function sync(){
+  if(!id||loading||document.hidden)return;
+  loading=true;
+  try{
+    const r=await post('/status',!visitDone&&incoming&&!receipt?{ref:incoming}:{});
+    if(!/^[a-f0-9]{32}$/.test(r.code)||!Array.isArray(r.slots))throw Error();
+    const changed=offline||code!==r.code||slots.join()!==r.slots.join();
+    offline=false;
+    if(r.proof){receipt=r.proof;queueVisit()}
+    if(changed){
+      if(code!==r.code){selected=1;notice=manual='';messenger=false}
+      code=r.code;slots=r.slots;destination=r.destination||'';
+      if(slots.includes(selected))selected=buttons.findIndex((_,i)=>!slots.includes(i+1))+1;
+      render();
+    }
+  }catch{offline=true;render()}
+  finally{loading=false}
+}
+function advance(n){
+  for(let i=1;i<=5;i++){
+    const next=(n+i-1)%5+1;
+    if(!slots.includes(next)){selected=next;break}
+  }
+}
+function prepared(n){
+  advance(n);
+  notice=t('Link '+n+' selected for sharing. Waiting for a new visitor.','লিংক '+num(n)+' শেয়ারের জন্য বেছে নিয়েছেন। নতুন ভিজিটের অপেক্ষা চলছে।');
+  manual='';messenger=false;render();
+}
+buttons.forEach((btn,i)=>btn.onclick=()=>{
+  selected=i+1;manual=notice='';messenger=false;render();
+});
+for(const app of ['facebook','whatsapp']){
+  $(app).onclick=()=>{
+    const n=selected;
+    setTimeout(()=>prepared(n),0);
   };
 }
+async function copy(asMessage){
+  const n=selected,value=link();
+  let copied=false;
+  try{await navigator.clipboard.writeText(value);copied=true}catch{}
+  advance(n);messenger=asMessage;manual=copied?'':value;
+  notice=copied?t('Link '+n+' copied. Paste it into '+(asMessage?'Messenger.':'a chat.'),'লিংক '+num(n)+' কপি হয়েছে। '+(asMessage?'Messenger':'চ্যাট')+'-এ পেস্ট করুন।'):
+    t('Copy the link below and send it.','নিচের লিংকটি কপি করে পাঠান।');
+  render();
+}
+$('copy').onclick=()=>copy(false);
+$('fallback').children[0].onclick=e=>e.target.select();
 $('messenger').onclick=async()=>{
-  if(busy||attempt||count>=5)return;
-  busy=true;error='';
-  try{
-    if(typeof navigator.share==='function'&&matchMedia('(pointer:coarse)').matches){
-      try{
-        await navigator.share({title,text:title,url});begin('Messenger');return;
-      }catch(e){
-        if(e.name==='AbortError'){error=t('Sharing canceled. Count unchanged.','শেয়ার বাতিল হয়েছে। কাউন্ট অপরিবর্তিত।');render();return}
-      }
-    }
-    try{await navigator.clipboard.writeText(url);begin('copied')}
-    catch{begin('manual')}
-  }finally{busy=false}
+  const n=selected;
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){
+    try{await navigator.share({title,text:title,url:link()});prepared(n);return}
+    catch(e){if(e.name==='AbortError')return}
+  }
+  await copy(true);
 };
-function clearAttempt(){attempt='';persistAttempt();render()}
-$('cancel').onclick=()=>{clearAttempt();$('facebook').focus()};
-$('confirm').onclick=()=>{
-  if(!attempt||count>=5)return;
-  count++;save(key,count);clearAttempt();
-  $(count===5?'destination':'facebook').focus();
-};
-window.addEventListener('storage',e=>{
-  if(e.key===key||e.key===null){read();clearAttempt()}
-});
-read();
-try{
-  const prior=JSON.parse(sessionStorage.getItem(pendingKey));
-  if(count<5&&prior?.count===count&&['Facebook','WhatsApp','Messenger','manual','copied'].includes(prior.attempt))attempt=prior.attempt;
-}catch{}
-render();
+$('language').onclick=()=>{bn=!bn;try{localStorage.setItem(key+'.lang',bn?'bn':'en')}catch{}notice='';render()};
+$('retry').onclick=sync;
+document.addEventListener('visibilitychange',()=>{queueVisit();sync()});
+window.addEventListener('online',sync);
+window.addEventListener('focus',sync);
+window.addEventListener('pageshow',sync);
+setInterval(()=>{if(!destination||offline)sync()},15000);
+render();sync();
 </script>
 </body></html>
