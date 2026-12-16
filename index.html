@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Avengers: Doomsday (2026) • CineVault</title>
-<meta name="description" content="Use your phone’s share menu five times to unlock the external FTG Box page.">
+<meta name="description" content="Share the Avengers: Doomsday page five times and confirm each share to reveal the external FTG Box link.">
 <meta name="theme-color" content="#070e0c">
 <link rel="canonical" href="https://freemediabuzz-debug.github.io/CINEVAULT/">
-
+<meta property="og:url" content="https://freemediabuzz-debug.github.io/CINEVAULT/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Avengers: Doomsday • CineVault">
-<meta property="og:description" content="Use your phone’s share menu five times to unlock the external FTG Box page.">
+<meta property="og:description" content="Five confirmed shares unlock the FTG Box page.">
 <meta property="og:image" content="https://i.pinimg.com/1200x/cb/09/11/cb09119585a6a77efd2d740a374fd7c7.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23eac981' rx='9'/%3E%3Cpath d='M11 7L25 16L11 25Z'/%3E%3C/svg%3E">
@@ -22,7 +22,7 @@ body:before,body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-even
 body:before{background:url(https://i.pinimg.com/1200x/cb/09/11/cb09119585a6a77efd2d740a374fd7c7.jpg) center 17%/cover;opacity:.27;filter:blur(5px) saturate(.85)}
 body:after{z-index:-1;background:linear-gradient(90deg,#04111150,#04121055 40%,#020b0ac9 77%),linear-gradient(#030a0999,transparent 45%,#030a09 99%)}
 .wrap{width:min(1180px,91%);margin:auto}
-header,footer,.brand,.row,.meta,.action,button,h2,.eyebrow,.trailer,.tools{display:flex;align-items:center;gap:10px}
+header,footer,.brand,.row,.meta,.action,button,h2,.apps,.eyebrow,.trailer,.tools{display:flex;align-items:center;gap:10px}
 header,footer,.row{justify-content:space-between}
 header{height:78px;border-bottom:1px solid var(--line)}
 .brand{font-size:24px;font-weight:950;letter-spacing:-1px;gap:0}
@@ -57,17 +57,17 @@ h2 svg{color:var(--gold)}
 #steps i{height:7px;flex:1;border-radius:8px;background:#ffffff21}
 #steps .done{background:linear-gradient(90deg,#35cc92,#86efc0);box-shadow:0 0 10px #60ffc544}
 #instruction{font-size:15px;margin:13px 0 15px}
-
-
-
-
-
+.apps>*{flex:1;min-width:0;padding:14px 4px;color:white;gap:8px;font-size:15px;box-shadow:0 6px 16px #0003}
+.apps svg{width:23px;height:23px;fill:currentColor;stroke:none}
+#facebook{background:linear-gradient(115deg,#1668ef,#074abb)}
+#messenger{background:linear-gradient(130deg,#236cfa,#742fd7 63%,#b12588)}
+#whatsapp{background:linear-gradient(120deg,#078951,#066549)}
 #locked,#destination{width:100%;min-height:52px;margin:14px 0 0;font-size:17px}
 #locked{color:#c0cec9;background:#02090855;border-style:dashed;cursor:not-allowed}
 #destination{color:#141810;background:linear-gradient(105deg,#ffe8b0,#eab358);box-shadow:0 7px 25px #eab35833;font-weight:800}
-
-
-
+#confirm{background:var(--mint);color:#082017;flex:1}
+#fallback{margin:10px 0 15px}
+#fallback input{width:100%;padding:10px;font-size:15px}
 small,details,footer{font-size:13px;color:var(--muted)}
 #notice,#warning{display:block;margin-top:10px}
 #warning{color:var(--gold)}
@@ -82,7 +82,7 @@ dt{color:var(--gold);font-weight:600}dd{margin:0}
 footer{border-top:1px solid var(--line);padding:22px 0;flex-wrap:wrap}
 [hidden]{display:none!important}
 :lang(bn) .eyebrow,:lang(bn) h2{letter-spacing:0}
-@media(max-width:1000px){main{grid-template-columns:36% 1fr;gap:4%}.card{padding:18px}}
+@media(max-width:1000px){main{grid-template-columns:36% 1fr;gap:4%}.card{padding:18px}.apps>*{flex-direction:column;gap:4px;font-size:14px;padding:10px 1px}}
 @media(max-width:760px){
 header{height:64px}.brand{font-size:19px}.brand svg{width:28px;margin-right:6px}.tools a{display:none}
 main{grid-template-columns:33% 1fr;gap:15px;padding:23px 0 30px}
@@ -93,25 +93,12 @@ h1{font-size:clamp(23px,6.5vw,49px);margin:11px 0 13px}
 .meta{gap:5px}.meta>*{font-size:11px;padding:3px 6px}
 #synopsis,.trailer,.card{grid-column:1/-1;margin:0}
 #synopsis{font-size:14px}.trailer{justify-self:start;min-height:40px;padding:7px 14px}
-h2{font-size:19px}
-
+h2{font-size:19px}.apps{gap:7px}.apps>*{font-size:clamp(11px,3.25vw,15px)}.apps svg{width:26px;height:26px}
+#pending{flex-wrap:wrap}#pending button{padding:10px}
 .info{grid-template-columns:1fr;gap:20px}.info p,dl{font-size:14px}#film h2{font-size:24px}
 }
-@media(max-width:365px){.card{padding:13px}.meta>*{font-size:10px}}
+@media(max-width:365px){.card{padding:13px}.apps{gap:4px}.apps>*{font-size:11px}.meta>*{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-
-
-
-
-#feedback{color:var(--gold);font-size:14px}
-
-#feedback:empty{display:none}
-
-
-#share{width:100%;background:#88efc0;color:#09271c;font-size:16px;min-height:50px;font-weight:800}
-#share:disabled{opacity:.65;cursor:wait}
-#qr{display:block;margin:14px auto;image-rendering:pixelated;border-radius:8px}
 </style>
 </head>
 <body>
@@ -134,10 +121,14 @@ h2{font-size:19px}
 <div class="row" aria-live="polite"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path id="lock" d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg><span id="heading"></span></h2><span id="count"></span></div>
 <div id="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <p id="instruction" role="status"></p>
-<button id="share" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M9 10.5l6-4M9 13.5l6 4"/></svg><span id="shareLabel"></span></button>
-<img id="qr" hidden src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACkAAAApAQAAAACAGz1bAAABDElEQVR4nGP8z8DAwNDIxMDAwMDAgEZ9FI6T5WBgYj8g6viBgelvPXuCAgMLA0/rewYGJoav/Q4MDEzMHe8cHjAw/bS+9VyAgYn/xUvmHwxM39laZDwYmBhNtWRuMLAwPYs98ouB8S/jmX/sG5k+Xzkes4KBhWnm6S3sC5k4Xx28q8DA9GtlqegNBqa/84y+ZTAw8Z5mm8vBwPif6+mety8ZfqQq/GVvYPyksmOC503GD1smvlByZGJd7dfzgoHxy8dzlp8XMv1b8PmLBwMTb97/6xoMTB9ln+sJMDCxH7nUtIOB8UvcdHN3SSaGf5u0HBiYGPis9ixgYPz+lPOjYSXTT5NtXBUMjHiCAADTI1v8RBZytwAAAABJRU5ErkJggg==" width="164" height="164" alt="CineVault QR">
-<p role="status" id="feedback"></p>
-<button id="locked" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg><span id="lockedLabel">Unlock Movie</span></button>
+<div class="apps" id="options" hidden>
+<a class="action" target="_blank" rel="noopener noreferrer" id="facebook"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 22v-9h3l.5-3.6H14V7c0-1.1.3-1.8 1.9-1.8H18V2a26 26 0 0 0-3-.2c-3.1 0-5 1.9-5 5.2v2.4H7V13h3v9z"/></svg>Facebook</a>
+<button id="messenger"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1C5.8 1 1 5.5 1 11.6c0 3.2 1.3 6 3.7 8v3.2l3.5-1.9c1.2.4 2.4.6 3.8.6 6.2 0 11-4.4 11-10S18.2 1 12 1M5 15l5.7-6.1 3.6 2.7 5-2.7-5.7 6.1-3.5-2.8z"/></svg>Messenger</button>
+<a class="action" target="_blank" rel="noopener noreferrer" id="whatsapp"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" d="M2 22l1.5-5A10 10 0 1 1 7 20.5Z"/><path d="M8 6.5c-3 2-1 6 2 8.5s7 3 7.7-.2c.2-.7-3-2.2-3.4-1.9l-1.3 1.3c-1.5-.6-3-2-3.6-3.4l1-1.4c.2-.4-1-3.6-2.4-2.9"/></svg>WhatsApp</a>
+</div>
+<div id="fallback" hidden><input aria-label="CineVault URL" readonly><a class="action" id="messages" href="https://www.facebook.com/messages/" target="_blank" rel="noopener noreferrer">Open Messenger ↗</a></div>
+<div id="pending" class="row" hidden><button id="confirm"></button><button id="cancel"></button></div>
+<button id="locked" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>Unlock Movie</button>
 <div id="unlocked" hidden></div>
 <noscript>Enable JavaScript to use the five-share counter.</noscript>
 <small id="notice"></small><small id="warning" role="alert" hidden></small>
@@ -153,7 +144,7 @@ h2{font-size:19px}
 'use strict';
 const $=id=>document.getElementById(id);
 const url='https://freemediabuzz-debug.github.io/CINEVAULT/';
-
+const destination='https://learnify69.github.io/FTG-BOX/';
 const title='Avengers: Doomsday (2026) • CineVault';
 const key='cinevault.doomsday.v3';
 
@@ -167,71 +158,111 @@ const words={
  about:['About the film','সিনেমা সম্পর্কে'],
  story:['The Russo brothers return to the Avengers after Infinity War and Endgame. This time the heroes have to work with people from worlds they barely know. The trailer raises a question that matters as much as who can stop Doom. Who can they trust?','ইনফিনিটি ওয়ার ও এন্ডগেমের পর আবার অ্যাভেঞ্জার্সের পরিচালনায় ফিরেছেন রুশো ভাইয়েরা। এবার নায়কদের পাশে লড়তে হবে অন্য জগতের অপরিচিত মানুষদের। ডুমকে কে থামাবে, তার পাশাপাশি ট্রেলারটি আরেকটি প্রশ্ন তোলে। এই লড়াইয়ে কাকে বিশ্বাস করা যায়?'],
  directors:['Directors','পরিচালক'],writers:['Writers','চিত্রনাট্য'],cast:['Selected cast','অভিনয়ে'],
+ messages:['Open Messenger ↗','Messenger খুলুন ↗'],
+ confirm:['✓ I shared it','✓ শেয়ার করেছি'],cancel:['Go back','ফিরে যান'],
  faq:['How does the counter work?','শেয়ার কীভাবে গণনা হয়?'],
- answer:['Each successful response from your phone’s share menu counts once. Send the link in the app you choose. We can’t verify delivery or tell if you cancel inside the app after it receives the link. Keep this tab open.','ফোনের শেয়ার মেনু থেকে সফলতার সংকেত পেলে একবার গণনা হয়। অ্যাপ বেছে লিংকটি পাঠান। অ্যাপে লিংক যাওয়ার পর পাঠানো বাতিল করলে বা প্রাপক না পেলেও তা জানা যায় না। এই ট্যাব খোলা রাখুন।'],
+ answer:['Choose any of the three apps. Send this page to interested people, then return and confirm each share once. Opening an app alone never counts. The count stays in this browser. We cannot verify delivery or see recipients.','তিনটি অ্যাপের যেকোনোটি বেছে নিন। আগ্রহী কাউকে পেজটি পাঠিয়ে এখানে ফিরে প্রতিবার একবার নিশ্চিত করুন। শুধু অ্যাপ খুললে কাউন্ট বাড়বে না। অগ্রগতি এই ব্রাউজারে সেভ হয়। কে পেয়েছেন বা মেসেজ পৌঁছেছে কি না আমরা দেখতে পাই না।'],
   notice:['FTG Box is an external site with ads and possible pop-ups. Full movie availability is unverified.','FTG Box একটি বাইরের সাইট। সেখানে বিজ্ঞাপন ও পপ-আপ থাকতে পারে। পুরো সিনেমা পাওয়া যাবে কি না যাচাই করা যায়নি।'],
   footer:['CineVault • Independent fan page','CineVault • স্বাধীন ফ্যান পেজ'],
   official:['Official movie info ↗','সিনেমার অফিসিয়াল তথ্য ↗']
 };
-const data={title,url};
-const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-  (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-let supported=false, bn=false, count=0, busy=false, feedback='';
-const progressKey=key+'.nativeShares.v1';
-try{
-  supported=mobile && typeof navigator.share==='function' &&
-    (!navigator.canShare || navigator.canShare(data));
-}catch{}
-try{bn=localStorage.getItem(key+'.lang')==='bn'}catch{}
-try{
-  const saved=sessionStorage.getItem(progressKey);
-  if(supported && /^[1-5]$/.test(saved))count=Number(saved);
-}catch{}
+let count=0,bn=false,attempt='',temporary=false,busy=false,error='';
+function read(){
+  try{
+    const n=Number(localStorage.getItem(key));
+    count=Number.isInteger(n)&&n>=0&&n<=5?n:0;
+    bn=localStorage.getItem(key+'.lang')==='bn';
+  }catch{temporary=true}
+}
+function save(k,value){
+  try{localStorage.setItem(k,String(value))}catch{temporary=true}
+}
 const t=(en,bd)=>bn?bd:en;
-const num=n=>bn?'০১২৩৪৫৬৭৮৯'[n]:String(n);
+const num=n=>String(n).replace(/\d/g,x=>bn?'০১২৩৪৫৬৭৮৯'[x]:x);
 function render(){
   document.documentElement.lang=bn?'bn':'en';
   $('language').textContent=t('বাংলা','English');
   $('language').lang=t('bn','en');
-  for(const [k,pair] of Object.entries(words))$(k).textContent=pair[+bn];
+  for(const [id,pair] of Object.entries(words))$(id).textContent=pair[+bn];
   const done=count===5;
   $('heading').textContent=done?t('Link unlocked','লিংক আনলক হয়েছে'):t('Share to unlock','শেয়ার করে আনলক করুন');
   $('count').textContent=num(count)+' / '+num(5);
   $('lock').setAttribute('d',done?'M7 10V7a5 5 0 0 1 10 0M9 16l2 2 4-4':'M7 10V7a5 5 0 0 1 10 0v3M12 15v2');
   [...$('steps').children].forEach((el,i)=>el.classList.toggle('done',i<count));
-  $('instruction').textContent=done?t('Five shares counted. The button opens FTG Box.','৫টি শেয়ার গণনা হয়েছে। নিচের বাটনে FTG Box খুলবে।'):
-    !mobile?t('Scan this code with your phone to share five times and unlock on that phone.','ফোন দিয়ে কোডটি স্ক্যান করুন। সেই ফোনেই ৫ বার শেয়ার করে আনলক করুন।'):
-    !supported?t('Open this page in Chrome on Android or Safari on iPhone to use the share menu.','শেয়ার মেনু ব্যবহার করতে Android-এ Chrome বা iPhone-এ Safari দিয়ে পেজটি খুলুন।'):
-    t('Share this page five times using your phone’s share menu. Choose an app such as WhatsApp, Messenger or Facebook each time. Nobody needs to open the link.','ফোনের শেয়ার মেনু দিয়ে পেজটি ৫ বার শেয়ার করুন। প্রতিবার WhatsApp, Messenger বা Facebook-এর মতো একটি অ্যাপ বেছে নিন। কাউকে লিংক খুলতে হবে না।');
-  $('qr').hidden=mobile;
-  $('share').hidden=done||!supported;
-  $('share').disabled=busy;
-  $('shareLabel').textContent=busy?t('Sharing…','শেয়ার হচ্ছে…'):t('Share link · '+(5-count)+' left','শেয়ার করুন · বাকি '+num(5-count)+'টি');
-  $('feedback').textContent=feedback==='cancel'?t('Sharing canceled. No share added.','শেয়ার বাতিল হয়েছে। গণনা বাড়েনি।'):
-    feedback==='error'?t('Could not share. Please try again.','শেয়ার করা যায়নি। আবার চেষ্টা করুন।'):'';
-  $('lockedLabel').textContent=t('Unlock Movie','মুভি আনলক করুন');
+
+  $('instruction').textContent=done?t('Five shares confirmed. Unlock Movie opens the external FTG Box page.','পাঁচটি শেয়ার নিশ্চিত হয়েছে। Unlock Movie চাপলে FTG Box সাইটটি খুলবে।'):
+    attempt==='copied'?t('Link copied. Open Messenger, paste it into a chat and send. Then confirm here.','লিংক কপি হয়েছে। Messenger খুলে চ্যাটে পেস্ট করে পাঠান। তারপর এখানে নিশ্চিত করুন।'):
+    attempt==='manual'?t('Copy the link below and send it in Messenger. Then confirm here.','নিচের লিংক কপি করে Messenger-এ পাঠান। তারপর এখানে নিশ্চিত করুন।'):
+    attempt?t('Did you share on '+attempt+'? Only confirm after sending.',attempt+'-এ পাঠিয়েছেন? পাঠানোর পরেই নিশ্চিত করুন।'):
+    t('Choose an app, share this page and return to confirm. '+(5-count)+' of 5 left.','অ্যাপ বেছে শেয়ার করুন। ফিরে এসে নিশ্চিত করুন। আর '+num(5-count)+'টি বাকি।');
+  if(!attempt&&!done&&typeof navigator.share==='function'&&matchMedia('(pointer:coarse)').matches){
+    $('instruction').textContent+=t(' For Messenger, select it in the share menu.',' Messenger ব্যবহার করলে শেয়ার মেনুতে সেটি বেছে নিন।');
+  }
+  $('options').hidden=done||!!attempt;
+  $('pending').hidden=done||!attempt;
+  $('fallback').hidden=!['manual','copied'].includes(attempt);
+  $('fallback').children[0].hidden=attempt!=='manual';
   $('locked').hidden=done;
   $('unlocked').hidden=!done;
+  $('unlocked').replaceChildren();
   if(done){
     const a=document.createElement('a');
-    a.href='https://learnify69.github.io/FTG-BOX/';
-    a.target='_blank';a.rel='noopener noreferrer';a.className='action';a.id='destination';
-    a.textContent=$('lockedLabel').textContent;a.setAttribute('aria-describedby','notice');
-    $('unlocked').replaceChildren(a);
+    a.href=destination;a.target='_blank';a.rel='noopener noreferrer';a.className='action';a.id='destination';
+    a.textContent='Unlock Movie';a.setAttribute('aria-describedby','notice');
+    $('unlocked').append(a);
   }
+  $('warning').textContent=error||(temporary?t('Storage unavailable. Progress lasts for this visit only.','স্টোরেজ বন্ধ থাকায় অগ্রগতি সাময়িক।'):'');
+  $('warning').hidden=!$('warning').textContent;
 }
-$('share').onclick=async event=>{
-  if(!event.isTrusted||!supported||busy||count>=5)return;
-  busy=true;feedback='';render();
+$('language').onclick=()=>{bn=!bn;save(key+'.lang',bn?'bn':'en');render()};
+$('facebook').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url);
+$('whatsapp').href='https://wa.me/?text='+encodeURIComponent(title+'\n'+url);
+$('fallback').children[0].value=url;
+$('fallback').children[0].onclick=e=>e.target.select();
+const pendingKey=key+'.pending';
+function persistAttempt(){
+  try{sessionStorage.setItem(pendingKey,JSON.stringify({attempt,count}))}catch{}
+}
+function begin(mode){
+  if(count>=5||attempt)return;
+  attempt=mode;error='';persistAttempt();render();
+}
+for(const app of ['Facebook','WhatsApp']){
+  $(app.toLowerCase()).onclick=e=>{
+    if(busy||attempt||count>=5){e.preventDefault();return}
+    begin(app);
+  };
+}
+$('messenger').onclick=async()=>{
+  if(busy||attempt||count>=5)return;
+  busy=true;error='';
   try{
-    await navigator.share(data);
-    count++;
-    try{sessionStorage.setItem(progressKey,String(count))}catch{}
-  }catch(e){feedback=e?.name==='AbortError'?'cancel':'error'}
-  finally{busy=false;render()}
-  if(count===5)$('destination').focus();
+    if(typeof navigator.share==='function'&&matchMedia('(pointer:coarse)').matches){
+      try{
+        await navigator.share({title,text:title,url});begin('Messenger');return;
+      }catch(e){
+        if(e.name==='AbortError'){error=t('Sharing canceled. Count unchanged.','শেয়ার বাতিল হয়েছে। কাউন্ট অপরিবর্তিত।');render();return}
+      }
+    }
+    try{await navigator.clipboard.writeText(url);begin('copied')}
+    catch{begin('manual')}
+  }finally{busy=false}
 };
-$('language').onclick=()=>{bn=!bn;try{localStorage.setItem(key+'.lang',bn?'bn':'en')}catch{}render()};
+function clearAttempt(){attempt='';persistAttempt();render()}
+$('cancel').onclick=()=>{clearAttempt();$('facebook').focus()};
+$('confirm').onclick=()=>{
+  if(!attempt||count>=5)return;
+  count++;save(key,count);clearAttempt();
+  $(count===5?'destination':'facebook').focus();
+};
+window.addEventListener('storage',e=>{
+  if(e.key===key||e.key===null){read();clearAttempt()}
+});
+read();
+try{
+  const prior=JSON.parse(sessionStorage.getItem(pendingKey));
+  if(count<5&&prior?.count===count&&['Facebook','WhatsApp','Messenger','manual','copied'].includes(prior.attempt))attempt=prior.attempt;
+}catch{}
 render();
 </script>
 </body></html>
