@@ -57,7 +57,8 @@ h2 svg{color:var(--gold)}
 #steps i{height:7px;flex:1;border-radius:8px;background:#ffffff21}
 #steps .done{background:linear-gradient(90deg,#35cc92,#86efc0);box-shadow:0 0 10px #60ffc544}
 #instruction{font-size:15px;margin:13px 0 15px}
-.apps>*{flex:1;min-width:0;padding:14px 4px;color:white;gap:8px;font-size:15px;box-shadow:0 6px 16px #0003}
+.apps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.apps>*{grid-column:span 2;min-width:0;padding:14px 4px;color:white;gap:8px;font-size:15px;box-shadow:0 6px 16px #0003}
 .apps svg{width:23px;height:23px;fill:currentColor;stroke:none}
 #facebook{background:linear-gradient(115deg,#1668ef,#074abb)}
 #messenger{background:linear-gradient(130deg,#236cfa,#742fd7 63%,#b12588)}
@@ -65,6 +66,14 @@ h2 svg{color:var(--gold)}
 #locked,#destination{width:100%;min-height:52px;margin:14px 0 0;font-size:17px}
 #locked{color:#c0cec9;background:#02090855;border-style:dashed;cursor:not-allowed}
 #destination{color:#141810;background:linear-gradient(105deg,#ffe8b0,#eab358);box-shadow:0 7px 25px #eab35833;font-weight:800}
+#instagram,#tiktok{grid-column:span 3}
+#instagram{background:linear-gradient(115deg,#a733ae,#c02164 58%,#b44916)}
+#tiktok{background:#101016;border-color:#ffffff40}
+#tiktok svg{filter:drop-shadow(-1.5px -1px #25f4ee) drop-shadow(1.5px 1px #fe2c55)}
+#fallback{display:flex;flex-wrap:wrap;gap:8px}
+#fallback input{border:1px solid var(--line);border-radius:10px;background:#0003;color:inherit}
+#fallback>*{flex:auto}
+#hint{font-size:13px;color:#c0cec9;margin:10px 0 0}
 #confirm{background:var(--mint);color:#082017;flex:1}
 #fallback{margin:10px 0 15px}
 #fallback input{width:100%;padding:10px;font-size:15px}
@@ -123,10 +132,13 @@ h2{font-size:19px}.apps{gap:7px}.apps>*{font-size:clamp(11px,3.25vw,15px)}.apps 
 <p id="instruction" role="status"></p>
 <div class="apps" id="options" hidden>
 <a class="action" target="_blank" rel="noopener noreferrer" id="facebook"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 22v-9h3l.5-3.6H14V7c0-1.1.3-1.8 1.9-1.8H18V2a26 26 0 0 0-3-.2c-3.1 0-5 1.9-5 5.2v2.4H7V13h3v9z"/></svg>Facebook</a>
-<button id="messenger"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1C5.8 1 1 5.5 1 11.6c0 3.2 1.3 6 3.7 8v3.2l3.5-1.9c1.2.4 2.4.6 3.8.6 6.2 0 11-4.4 11-10S18.2 1 12 1M5 15l5.7-6.1 3.6 2.7 5-2.7-5.7 6.1-3.5-2.8z"/></svg>Messenger</button>
+<a class="action" id="messenger" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1C5.8 1 1 5.5 1 11.6c0 3.2 1.3 6 3.7 8v3.2l3.5-1.9c1.2.4 2.4.6 3.8.6 6.2 0 11-4.4 11-10S18.2 1 12 1M5 15l5.7-6.1 3.6 2.7 5-2.7-5.7 6.1-3.5-2.8z"/></svg>Messenger</a>
 <a class="action" target="_blank" rel="noopener noreferrer" id="whatsapp"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" d="M2 22l1.5-5A10 10 0 1 1 7 20.5Z"/><path d="M8 6.5c-3 2-1 6 2 8.5s7 3 7.7-.2c.2-.7-3-2.2-3.4-1.9l-1.3 1.3c-1.5-.6-3-2-3.6-3.4l1-1.4c.2-.4-1-3.6-2.4-2.9"/></svg>WhatsApp</a>
+<a class="action" id="instagram" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/></g><circle cx="17.7" cy="6.3" r="1.3"/></svg>Instagram</a>
+<a class="action" id="tiktok" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 2h3.6c.3 3.1 2 4.8 5.1 5.2v3.7A9 9 0 0 1 16.6 9v6.7a6.8 6.8 0 1 1-7.8-6.8v3.9a3.1 3.1 0 1 0 4.2 2.9z"/></svg>TikTok</a>
 </div>
-<div id="fallback" hidden><input aria-label="CineVault URL" readonly><a class="action" id="messages" href="https://www.facebook.com/messages/" target="_blank" rel="noopener noreferrer">Open Messenger ↗</a></div>
+<p id="hint"></p>
+<div id="fallback" hidden><input id="linkField" aria-label="CineVault URL" readonly><button id="copyLink"></button><a class="action" id="messages" target="_blank" rel="noopener noreferrer"></a></div>
 <div id="pending" class="row" hidden><button id="confirm"></button><button id="cancel"></button></div>
 <button id="locked" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>Unlock Movie</button>
 <div id="unlocked" hidden></div>
@@ -158,15 +170,22 @@ const words={
  about:['About the film','সিনেমা সম্পর্কে'],
  story:['The Russo brothers return to the Avengers after Infinity War and Endgame. This time the heroes have to work with people from worlds they barely know. The trailer raises a question that matters as much as who can stop Doom. Who can they trust?','ইনফিনিটি ওয়ার ও এন্ডগেমের পর আবার অ্যাভেঞ্জার্সের পরিচালনায় ফিরেছেন রুশো ভাইয়েরা। এবার নায়কদের পাশে লড়তে হবে অন্য জগতের অপরিচিত মানুষদের। ডুমকে কে থামাবে, তার পাশাপাশি ট্রেলারটি আরেকটি প্রশ্ন তোলে। এই লড়াইয়ে কাকে বিশ্বাস করা যায়?'],
  directors:['Directors','পরিচালক'],writers:['Writers','চিত্রনাট্য'],cast:['Selected cast','অভিনয়ে'],
- messages:['Open Messenger ↗','Messenger খুলুন ↗'],
+ hint:['Messenger, Instagram and TikTok also copy the link so you can paste it in a chat.','Messenger, Instagram বা TikTok চাপলে চ্যাটে পেস্ট করার জন্য লিংক কপি করার চেষ্টা হবে।'],
  confirm:['✓ I shared it','✓ শেয়ার করেছি'],cancel:['Go back','ফিরে যান'],
  faq:['How does the counter work?','শেয়ার কীভাবে গণনা হয়?'],
- answer:['Choose any of the three apps. Send this page to interested people, then return and confirm each share once. Opening an app alone never counts. The count stays in this browser. We cannot verify delivery or see recipients.','তিনটি অ্যাপের যেকোনোটি বেছে নিন। আগ্রহী কাউকে পেজটি পাঠিয়ে এখানে ফিরে প্রতিবার একবার নিশ্চিত করুন। শুধু অ্যাপ খুললে কাউন্ট বাড়বে না। অগ্রগতি এই ব্রাউজারে সেভ হয়। কে পেয়েছেন বা মেসেজ পৌঁছেছে কি না আমরা দেখতে পাই না।'],
+ answer:['Choose any of the five apps. Send this page to interested people, then return and confirm each share once. Opening an app alone never counts. The count stays in this browser. We cannot verify delivery or see recipients.','পাঁচটি অ্যাপের যেকোনোটি বেছে নিন। আগ্রহী কাউকে পেজটি পাঠিয়ে এখানে ফিরে প্রতিবার একবার নিশ্চিত করুন। শুধু অ্যাপ খুললে কাউন্ট বাড়বে না। অগ্রগতি এই ব্রাউজারে সেভ হয়। কে পেয়েছেন বা মেসেজ পৌঁছেছে কি না আমরা দেখতে পাই না।'],
   notice:['FTG Box is an external site with ads and possible pop-ups. Full movie availability is unverified.','FTG Box একটি বাইরের সাইট। সেখানে বিজ্ঞাপন ও পপ-আপ থাকতে পারে। পুরো সিনেমা পাওয়া যাবে কি না যাচাই করা যায়নি।'],
   footer:['CineVault • Independent fan page','CineVault • স্বাধীন ফ্যান পেজ'],
   official:['Official movie info ↗','সিনেমার অফিসিয়াল তথ্য ↗']
 };
-let count=0,bn=false,attempt='',temporary=false,busy=false,error='';
+let count=0,bn=false,attempt='',temporary=false,copied=false,copyId=0;
+const chats={
+  Messenger:'https://www.facebook.com/messages/new/',
+  Instagram:'https://www.instagram.com/direct/new/',
+  TikTok:'https://www.tiktok.com/messages'
+};
+const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+  (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
 function read(){
   try{
     const n=Number(localStorage.getItem(key));
@@ -190,18 +209,24 @@ function render(){
   $('lock').setAttribute('d',done?'M7 10V7a5 5 0 0 1 10 0M9 16l2 2 4-4':'M7 10V7a5 5 0 0 1 10 0v3M12 15v2');
   [...$('steps').children].forEach((el,i)=>el.classList.toggle('done',i<count));
 
-  $('instruction').textContent=done?t('Five shares confirmed. Unlock Movie opens the external FTG Box page.','পাঁচটি শেয়ার নিশ্চিত হয়েছে। Unlock Movie চাপলে FTG Box সাইটটি খুলবে।'):
-    attempt==='copied'?t('Link copied. Open Messenger, paste it into a chat and send. Then confirm here.','লিংক কপি হয়েছে। Messenger খুলে চ্যাটে পেস্ট করে পাঠান। তারপর এখানে নিশ্চিত করুন।'):
-    attempt==='manual'?t('Copy the link below and send it in Messenger. Then confirm here.','নিচের লিংক কপি করে Messenger-এ পাঠান। তারপর এখানে নিশ্চিত করুন।'):
-    attempt?t('Did you share on '+attempt+'? Only confirm after sending.',attempt+'-এ পাঠিয়েছেন? পাঠানোর পরেই নিশ্চিত করুন।'):
-    t('Choose an app, share this page and return to confirm. '+(5-count)+' of 5 left.','অ্যাপ বেছে শেয়ার করুন। ফিরে এসে নিশ্চিত করুন। আর '+num(5-count)+'টি বাকি।');
-  if(!attempt&&!done&&typeof navigator.share==='function'&&matchMedia('(pointer:coarse)').matches){
-    $('instruction').textContent+=t(' For Messenger, select it in the share menu.',' Messenger ব্যবহার করলে শেয়ার মেনুতে সেটি বেছে নিন।');
-  }
-  $('options').hidden=done||!!attempt;
+  const chat=Object.hasOwn(chats,attempt);
+  $('instruction').textContent=chat?
+    (copied?t('Link copied. Paste it in a '+attempt+' chat and send.', 'লিংক কপি হয়েছে। '+attempt+' চ্যাটে পেস্ট করে পাঠান।'):
+    t('Copy the link and send it in a '+attempt+' chat.', 'লিংক কপি করে '+attempt+' চ্যাটে পাঠান।'))+
+    (done?'':t(' Then confirm here.',' তারপর এখানে নিশ্চিত করুন।')):
+    attempt?t('Did you share on '+attempt+'? Confirm only after sending.',attempt+'-এ পাঠিয়েছেন? পাঠানোর পর নিশ্চিত করুন।'):
+    done?t('Five shares confirmed. You can open FTG Box or share again.','৫টি শেয়ার নিশ্চিত করেছেন। এখন FTG Box খুলতে বা আবার শেয়ার করতে পারেন।'):
+    t('Choose an app, send the link, then return to confirm. '+(5-count)+' left.','অ্যাপ বেছে লিংক পাঠান। ফিরে এসে নিশ্চিত করুন। আর '+num(5-count)+'টি বাকি।');
+  $('options').hidden=!!attempt&&!done;
+  $('hint').hidden=!!attempt;
   $('pending').hidden=done||!attempt;
-  $('fallback').hidden=!['manual','copied'].includes(attempt);
-  $('fallback').children[0].hidden=attempt!=='manual';
+  $('fallback').hidden=!chat;
+  if(chat){
+    $('linkField').hidden=copied;
+    $('copyLink').textContent=copied?t('Copy again','আবার কপি করুন'):t('Copy link','লিংক কপি করুন');
+    $('messages').href=chats[attempt];
+    $('messages').textContent=t('Open '+attempt+' ↗',attempt+' খুলুন ↗');
+  }
   $('locked').hidden=done;
   $('unlocked').hidden=!done;
   $('unlocked').replaceChildren();
@@ -211,44 +236,46 @@ function render(){
     a.textContent='Unlock Movie';a.setAttribute('aria-describedby','notice');
     $('unlocked').append(a);
   }
-  $('warning').textContent=error||(temporary?t('Storage unavailable. Progress lasts for this visit only.','স্টোরেজ বন্ধ থাকায় অগ্রগতি সাময়িক।'):'');
+  $('warning').textContent=(temporary?t('Storage unavailable. Progress lasts for this visit only.','স্টোরেজ বন্ধ থাকায় অগ্রগতি সাময়িক।'):'');
   $('warning').hidden=!$('warning').textContent;
 }
 $('language').onclick=()=>{bn=!bn;save(key+'.lang',bn?'bn':'en');render()};
 $('facebook').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url);
 $('whatsapp').href='https://wa.me/?text='+encodeURIComponent(title+'\n'+url);
-$('fallback').children[0].value=url;
-$('fallback').children[0].onclick=e=>e.target.select();
+$('linkField').value=url;
+$('linkField').onclick=e=>e.target.select();
+for(const [app,link] of Object.entries(chats))$(app.toLowerCase()).href=link;
+if(mobile){
+  $('messenger').href='fb-messenger://share?link='+encodeURIComponent(url);
+  $('messenger').target='_self';
+}
 const pendingKey=key+'.pending';
 function persistAttempt(){
   try{sessionStorage.setItem(pendingKey,JSON.stringify({attempt,count}))}catch{}
 }
-function begin(mode){
-  if(count>=5||attempt)return;
-  attempt=mode;error='';persistAttempt();render();
+async function copyURL(){
+  const id=++copyId;
+  try{
+    await navigator.clipboard.writeText(url);
+    if(id===copyId){copied=true;render()}
+  }catch{
+    if(id===copyId){copied=false;render();$('linkField').select()}
+  }
 }
-for(const app of ['Facebook','WhatsApp']){
+$('copyLink').onclick=copyURL;
+for(const app of ['Facebook','WhatsApp',...Object.keys(chats)]){
   $(app.toLowerCase()).onclick=e=>{
-    if(busy||attempt||count>=5){e.preventDefault();return}
-    begin(app);
+    if(attempt&&count<5){e.preventDefault();return}
+    ++copyId;
+    copied=false;
+    const chat=Object.hasOwn(chats,app);
+    attempt=count<5||chat?app:'';
+    if(chat)copyURL();
+    persistAttempt();
+    render();
   };
 }
-$('messenger').onclick=async()=>{
-  if(busy||attempt||count>=5)return;
-  busy=true;error='';
-  try{
-    if(typeof navigator.share==='function'&&matchMedia('(pointer:coarse)').matches){
-      try{
-        await navigator.share({title,text:title,url});begin('Messenger');return;
-      }catch(e){
-        if(e.name==='AbortError'){error=t('Sharing canceled. Count unchanged.','শেয়ার বাতিল হয়েছে। কাউন্ট অপরিবর্তিত।');render();return}
-      }
-    }
-    try{await navigator.clipboard.writeText(url);begin('copied')}
-    catch{begin('manual')}
-  }finally{busy=false}
-};
-function clearAttempt(){attempt='';persistAttempt();render()}
+function clearAttempt(){++copyId;copied=false;attempt='';persistAttempt();render()}
 $('cancel').onclick=()=>{clearAttempt();$('facebook').focus()};
 $('confirm').onclick=()=>{
   if(!attempt||count>=5)return;
@@ -261,7 +288,7 @@ window.addEventListener('storage',e=>{
 read();
 try{
   const prior=JSON.parse(sessionStorage.getItem(pendingKey));
-  if(count<5&&prior?.count===count&&['Facebook','WhatsApp','Messenger','manual','copied'].includes(prior.attempt))attempt=prior.attempt;
+  if(count<5&&prior?.count===count&&['Facebook','WhatsApp',...Object.keys(chats)].includes(prior.attempt))attempt=prior.attempt;
 }catch{}
 render();
 </script>
