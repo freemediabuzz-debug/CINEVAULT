@@ -96,3 +96,61 @@ h2{font-size:19px}.apps{gap:7px}.apps>*{font-size:clamp(11px,3.25vw,15px)}.apps 
 #fallback button,#fallback a{padding:10px;min-width:0}
 #messages{background:#1658bd;color:white}
 #guide{margin:0;flex-basis:100%;font-size:14px;color:#d3e7df}
+
+/* CineVault • emerald and gold */
+body:after{background:radial-gradient(ellipse at 26% 46%,#0e90652b,transparent 49%),linear-gradient(105deg,#02120fb0,#04171173 38%,#020b0beb 82%),linear-gradient(#030a0977,transparent 45%,#030a09)}
+header{border-image:linear-gradient(90deg,#ecbc6e88,#86efc030,transparent) 1}
+.brand svg{filter:drop-shadow(0 2px 10px #faca6e38)}
+#language,.trailer{color:#ffe6ac;border-color:#f6d59070;background:linear-gradient(125deg,#413822a6,#071512cc);box-shadow:inset 0 1px #fff2,0 5px 15px #0003}
+#language{border-radius:24px;min-height:44px;padding:8px 19px}
+figure{box-shadow:0 28px 60px #000b,0 0 0 5px #01150eca,0 0 0 6px #eacf8838,0 0 90px #29ed9e40}
+figure img{transition:transform .65s ease}
+figure:after{animation:none}
+h1 span{background-image:linear-gradient(174deg,#fffade 14%,#ffd88f 50%,#c58b38 86%);filter:drop-shadow(0 4px 18px #fcb14f22)}
+.trailer{padding:6px 18px 6px 7px;font-size:15px;min-height:46px}
+.trailer svg{width:32px;height:32px;padding:9px;color:#172013;background:linear-gradient(135deg,#fff3bb,#e7a843);border-radius:50%;box-shadow:0 0 14px #ffc65f42}
+.card{background:radial-gradient(ellipse at top left,#1b3930,transparent 65%) padding-box,linear-gradient(140deg,#10241f,#071413) padding-box,linear-gradient(140deg,#fadc97a6,#699f8855 35%,#5bd6ab77) border-box;border-color:transparent;box-shadow:0 20px 48px #0006,inset 0 1px #ffffff08}
+.card h2 svg{width:34px;height:34px;border-radius:11px;padding:6px;background:#ffda8312;border:1px solid #ffda8336}
+#count{background:#03141199;border:1px solid #7af7c437;padding:3px 12px;border-radius:20px;font-size:16px;font-variant-numeric:tabular-nums}
+#steps i{height:8px;box-shadow:inset 0 1px 3px #0006}
+#steps .done{box-shadow:0 0 12px #3df2ac55,inset 0 1px #fff6}
+.apps .action,#destination{position:relative;overflow:hidden;border-radius:15px;border-color:#ffffff45;font-weight:700;box-shadow:inset 0 1px #ffffff30,inset 0 -3px #0002,0 5px 12px #0003;transition:transform .2s,box-shadow .2s,filter .2s}
+.apps .action{padding:11px 3px;min-height:58px;text-shadow:0 1px 3px #0005}
+.apps svg{width:32px;height:32px;padding:5px;border-radius:10px;background:#ffffff19;box-shadow:inset 0 1px #ffffff30}
+#facebook{background:linear-gradient(125deg,#237bfe,#0741b2)}
+#messenger{background:linear-gradient(128deg,#126ce4,#7134df 52%,#c32186)}
+#whatsapp{background:linear-gradient(125deg,#07895d,#00523f)}
+#instagram{background:linear-gradient(115deg,#6738ce,#be216e 47%,#c53731 80%,#ed8526)}
+#tiktok{background:linear-gradient(120deg,#134348,#11121b 34%,#15131c 68%,#512034)}
+#tiktok svg{background:none;box-shadow:none}
+#locked,#destination{border-radius:15px;min-height:55px}
+#locked{background:linear-gradient(115deg,#25322c,#15221f);border:1px solid #fcd89338;color:#e3ddc9}
+#locked svg{color:var(--gold)}
+#destination{background:linear-gradient(115deg,#edb654,#fff2bd 45%,#f6ba55);box-shadow:inset 0 2px #fff7,0 6px 22px #fcbf5033}
+#destination:after{content:"";width:16px;height:16px;background:linear-gradient(currentColor,currentColor) right top/12px 2px no-repeat,linear-gradient(currentColor,currentColor) right top/2px 12px no-repeat,linear-gradient(135deg,transparent 45%,currentColor 46% 54%,transparent 55%)}
+#confirm:disabled{opacity:.55;cursor:not-allowed}
+#notice,#hint{line-height:1.55;color:#c7d8d2}
+summary{color:#eddaae;padding:5px 0}
+#film h2:before{content:"";width:4px;height:1em;background:var(--gold);border-radius:3px}
+#film dl{border-left:1px solid #f4d49242;padding-left:6%}
+@media(max-width:1090px){.apps .action{flex-direction:column;gap:5px}}
+@media(max-width:760px){
+.trailer{justify-self:stretch}
+.card{padding:16px;border-radius:18px}
+.apps .action{padding:9px 1px;border-radius:12px}
+.apps svg{width:34px;height:34px}
+#film dl{padding:16px 0 0;border:0;border-top:1px solid var(--line)}
+#count{padding:3px 9px;font-size:14px}
+}
+@media(max-width:365px){.card{padding:12px}.apps .action{font-size:10.5px}.card h2{font-size:16px;gap:6px}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+figure:hover img{transform:scale(1.035)}
+.apps .action:before,#destination:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 29%,#fff3,transparent 71%);transform:translateX(-110%)}
+.apps .action:hover:before,#destination:hover:before{animation:glint .65s ease-out}
+@keyframes glint{to{transform:translateX(110%)}}
+.apps .action:hover,#destination:hover{transform:translateY(-3px);box-shadow:inset 0 1px #fff5,0 8px 16px #0006;border-color:#fffb}
+}
+@media(prefers-reduced-motion:no-preference){
+.apps .action:active,#destination:active,.trailer:active,button:enabled:active{transform:scale(.965)}
+}
+@media(prefers-reduced-motion:reduce),(hover:none){button:hover:not(:disabled),.action:hover,.trailer:hover{transform:none}}
