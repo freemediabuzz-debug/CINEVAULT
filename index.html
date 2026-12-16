@@ -3,301 +3,215 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CineVault — Discover films & build your watchlist</title>
-<meta name="description" content="Explore 40 hand-picked films, from sci-fi epics to Studio Ghibli classics. Find trailers, filter by runtime and keep a personal watchlist.">
+<title>Avengers: Doomsday (2026) • CineVault</title>
+<meta name="description" content="Share the Avengers: Doomsday page five times and confirm each share to reveal the external FTG Box link.">
+<meta name="theme-color" content="#070e0c">
 <link rel="canonical" href="https://freemediabuzz-debug.github.io/CINEVAULT/">
-<meta name="theme-color" content="#0a0b10">
-<meta property="og:title" content="CineVault • Find your next film">
-<meta property="og:type" content="website">
 <meta property="og:url" content="https://freemediabuzz-debug.github.io/CINEVAULT/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w1280/bSXfU4dwZyBA1vMmXvejdRXBvuF.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Avengers: Doomsday • CineVault">
+<meta property="og:description" content="Five confirmed shares unlock the FTG Box page.">
+<meta property="og:image" content="https://i.pinimg.com/1200x/cb/09/11/cb09119585a6a77efd2d740a374fd7c7.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://image.tmdb.org">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23ff533c' width='32' height='32' rx='9'/%3E%3Cpath fill='white' d='M11 7L25 16L11 25Z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23eac981' rx='9'/%3E%3Cpath d='M11 7L25 16L11 25Z'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--bg:#0a0b10;--line:#292b34;--light:#b2b6c4;--red:#ff5844}
-body{margin:0;background:var(--bg);color:#fafafa;font:15px/1.5 Arial,sans-serif}
-body:has(dialog[open]){overflow:hidden}
-.wrap{width:min(90%,1440px);margin:auto}
-header,footer{border-bottom:1px solid var(--line);background:#0e0f15}
-.row,button,.btn,.logo,nav{display:flex;align-items:center;gap:10px}
-.row{flex-wrap:wrap}.between{justify-content:space-between}
-header .wrap{min-height:76px;gap:clamp(14px,3vw,52px)}
-.logo{font-size:23px;letter-spacing:-1.2px;font-weight:1000;gap:0}
-.logo span{color:var(--red)}
-.logo svg{width:34px;height:34px;margin-right:9px}
-svg{width:18px;height:18px;flex:none}
-button,a,select,input{font:inherit;color:inherit;text-decoration:none}
-button,select,.btn,input{border:1px solid var(--line);background:#181920;border-radius:10px;min-height:43px;padding:0 15px;font-size:14px}
-button,select,.btn{cursor:pointer;font-weight:600;justify-content:center;transition:.2s}
-button:hover,.btn:hover,select:hover{background:#30323d}
-:focus-visible{outline:3px solid #ffac86;outline-offset:3px}
-nav button{padding:0 6px;background:none;border:0;color:var(--light);border-radius:0}
-nav button[aria-pressed=true]{color:white;box-shadow:inset 0 -2px var(--red)}
-.search{position:relative;margin-left:auto;width:min(30vw,355px)}
-.search svg{position:absolute;left:14px;top:13px;color:var(--light)}
-input{width:100%;padding-left:43px}
-input::placeholder{color:#acafbc}
-#hero{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(410px,36vw,570px);background:radial-gradient(ellipse at 80% 50%,#997859,#343346 36%,#10111a 70%)}
-#hero img,#hero:after,.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#hero img{z-index:-2;object-position:62% 42%}
-#hero:after{content:"";z-index:-1;background:linear-gradient(90deg,#090a10f5,#090a10a6 38%,transparent 78%),linear-gradient(0deg,var(--bg),transparent 43%)}
-#feature{padding:50px 0 66px;max-width:610px}
-.kicker{font-size:11px;letter-spacing:2.6px;color:#ff8978;text-transform:uppercase;font-weight:800}
-.kicker:before{content:"";display:inline-block;background:var(--red);width:25px;height:2px;vertical-align:middle;margin-right:12px}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(46px,6vw,93px);line-height:1.04;letter-spacing:-.06em;margin:14px 0}
-p{line-height:1.65;color:#d1d3df;max-width:480px;margin:17px 0 25px;font-size:16px}
-.meta{color:#dedfeb;font-size:14px;font-weight:bold}
-.meta b{color:#ff8471;margin:0 7px}
-.primary{background:#ea3b28;border-color:transparent;box-shadow:0 6px 24px #e7392433;color:white}
-.primary:hover{background:#ff513b}
-#feature button,#feature a{min-height:49px;padding:0 21px}
-#pager{position:absolute;right:5%;bottom:40px}
-#pager button,.close,.save{width:42px;height:42px;min-height:0;padding:0;border-radius:50%;background:#101119c9;border-color:#ffffff40}
-#pager button:hover,.close:hover,.save:hover{background:#44444a}
-#pager span{letter-spacing:2px;font-size:12px;margin-right:8px}
-#library{padding:28px 0 70px;min-height:65vh}
-h2{font-size:clamp(25px,2.4vw,36px);letter-spacing:-.045em}
-#count{color:var(--light);font-size:14px}
-#genres{flex-wrap:nowrap;overflow:auto;padding:5px 3px 10px;scrollbar-width:thin;scrollbar-color:#363843 transparent;margin:15px -3px}
-#genres button{border-radius:30px;white-space:nowrap;min-height:37px;font-size:13px}
-#genres [aria-pressed=true]{background:#f7f7fa;color:#14151a}
-#grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 19px}
-article{position:relative;min-width:0}
-.tile{display:block;width:100%;text-align:left;background:none!important;padding:0;border:none}
-.cover{position:relative;display:grid;place-items:center;aspect-ratio:2/3;overflow:hidden;border-radius:13px;border:1px solid #ffffff15;background:linear-gradient(145deg,#101323,hsl(var(--h) 45% 30%),#101019);text-align:center;font-size:21px;letter-spacing:-.6px;padding:12px}
-.cover img{transition:transform .35s}
-.tile:hover img{transform:scale(1.045)}
-.tile:hover strong{color:#ff8978}
-.tile strong{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:16px;margin:11px 0 3px}
-small,footer{color:var(--light);font-size:13px}
-.save{position:absolute;right:9px;top:9px;width:36px;height:36px}
-[aria-pressed=true].save,[aria-pressed=true].saved{background:#b32c20;color:white}
-footer{border-top:1px solid var(--line);padding:30px 0}
-footer a{text-decoration:underline}
-dialog{width:min(94%,740px);border:1px solid #393b47;border-radius:20px;padding:26px;background:#13141c;color:white;max-height:90dvh}
-dialog::backdrop{background:#030408cf;backdrop-filter:blur(6px)}
-.close{position:absolute;top:13px;right:13px;z-index:2}
-.details{display:grid;grid-template-columns:32% 1fr;gap:24px}
-.details .cover{align-self:start}
-.details h2{line-height:1.08;margin:14px 26px 13px 0}
-.details p{font-size:15px;margin:12px 0}
-.related{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
-.related h3{margin-bottom:10px}
-#empty{text-align:center;padding:48px 0}#empty button{margin:20px auto}
+:root{color-scheme:dark;--gold:#f4d38e;--muted:#b7c5bf;--line:#ffffff21}
+body{margin:0;background:#070e0c;color:#fff;font:16px/1.55 Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 18% 40%,#21584180,transparent 55%),radial-gradient(ellipse at 92% 5%,#23534060,transparent 56%),linear-gradient(115deg,transparent 47%,#ffffff05 48%,transparent 60%)}
+.wrap{width:min(1100px,90%);margin:auto}
+header,footer,.row,.brand,button,.action,.choice{display:flex;align-items:center;gap:10px}
+header,footer,.row{justify-content:space-between}
+header{height:82px;border-bottom:1px solid var(--line)}
+.brand{font-weight:1000;font-size:22px;letter-spacing:-1px;gap:0}
+.brand span,.gold,a{color:var(--gold)}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.brand svg{width:34px;height:34px;margin-right:10px}
+main{display:grid;grid-template-columns:39% 1fr;align-items:center;gap:7%;padding:clamp(36px,5vw,74px) 0}
+figure{margin:0;position:relative;aspect-ratio:2/3;border-radius:22px;overflow:hidden;border:1px solid #f4d38e50;background:radial-gradient(#23513f,#09120e);box-shadow:0 24px 64px #0009;display:grid;place-items:center;text-align:center;color:var(--gold);font:700 24px Georgia}
+figure img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.eyebrow{display:flex;align-items:center;gap:12px;text-transform:uppercase;font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:bold}
+.eyebrow:before{content:"";width:28px;height:2px;background:currentColor}
+h1{font:700 clamp(48px,5.1vw,76px)/.98 Georgia,serif;letter-spacing:-.055em;margin:15px 0 17px}
+h1 span{display:block;color:var(--gold)}
+.meta{display:flex;align-items:center;gap:12px;font-size:14px;color:#e5ede8;flex-wrap:wrap}
+.meta i{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+p{color:var(--muted);margin:12px 0 20px}
+.card{background:linear-gradient(130deg,#1a2923ed,#0e1815);border:1px solid #ffffff29;border-radius:22px;padding:clamp(18px,2vw,28px);box-shadow:0 15px 42px #0003}
+h2{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.5px;margin:0;line-height:1.35}
+h2 svg{color:var(--gold)}
+#count{color:var(--gold);font-size:17px;font-weight:bold;white-space:nowrap}
+#steps{display:flex;gap:7px;margin:17px 0}
+#steps i{flex:1;border-radius:9px;background:#ffffff20;height:7px;transition:background .25s}
+#steps .done{background:#76e9b2;box-shadow:0 0 9px #7affc333}
+.card p{font-size:14px;margin:12px 0 17px}
+button,.action{border:1px solid var(--line);background:#ffffff08;color:white;font:600 14px/1.4 Arial,sans-serif;border-radius:11px;min-height:46px;padding:10px 15px;cursor:pointer;justify-content:center;text-decoration:none;transition:background .2s,transform .2s}
+button:hover,.action:hover{background:#ffffff17;transform:translateY(-1px)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #99ffcb;outline-offset:3px}
+button:disabled{opacity:.6;cursor:wait}
+#language{min-height:38px}
+.primary,.primary:hover{width:100%;min-height:52px;background:linear-gradient(110deg,#f9e1ac,#e6ba67);color:#1c180e;font-size:16px;box-shadow:0 6px 20px #e6ba6715}
+.primary:hover{filter:brightness(1.08)}
+.choice{margin-top:10px}.choice>*{flex:1}
+#destination,#confirm{background:linear-gradient(105deg,#a3f0c7,#58d89a);color:#061e14}
+#cancel{margin:9px auto 0;width:100%}
+small,footer,details{font-size:13px;color:var(--muted)}
+small{display:block;margin-top:14px}
+details{margin-top:17px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;color:#e0e9e3}
+details p{margin-bottom:0!important}
+#warning{color:var(--gold)}
+footer{padding:23px 0;border-top:1px solid var(--line);flex-wrap:wrap}
 [hidden]{display:none!important}
-@media(max-width:1120px){#grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:920px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}header .wrap{gap:10px;justify-content:space-between;padding:12px 0}.search{width:100%}#pager{bottom:12px}#feature{padding-bottom:79px}select{max-width:30vw;padding:0 6px}}
-@media(max-width:720px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}.details{display:block}.details .cover{width:110px;float:left;margin:0 16px 12px 0}.details p{clear:both}dialog{padding:18px}.filters{width:100%;gap:6px}.filters select{flex:1;min-width:0;font-size:12px}.logo{font-size:19px}.logo svg{width:27px;margin-right:6px}nav,nav button{gap:5px}nav button{font-size:13px}#hero:after{background:linear-gradient(0deg,var(--bg),#090a10c7 50%,#090a101c)}#feature{padding-top:137px}#feature p{font-size:14px}#feature button,#feature a{padding:0 14px;min-height:44px}#hero img{object-position:63% center}.meta{font-size:13px}#library{padding-top:23px}}
-@media(max-width:560px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 13px}.tile strong{font-size:14px}.cover{font-size:16px}#pager button{width:36px;height:36px}nav button{padding:0 3px}h1{font-size:clamp(37px,10vw,54px)}.details h2{font-size:21px}.details .cover{width:84px}.details .cover span{font-size:12px}}
+:lang(bn) .eyebrow{letter-spacing:1px}
+@media(max-width:850px){
+main{gap:4%;grid-template-columns:35% 1fr}h1{font-size:46px}.wrap{width:93%}
+}
+@media(max-width:680px){
+.wrap{width:91%}header{height:66px}.brand{font-size:19px}
+main{display:grid;grid-template-columns:32% 1fr;gap:18px 16px;padding:24px 0}
+section,.intro{display:contents}figure{border-radius:13px;font-size:13px}
+.headline{grid-column:2}.eyebrow{font-size:9px;letter-spacing:1.4px;gap:7px}.eyebrow:before{width:16px}
+h1{font-size:clamp(28px,7.8vw,46px);margin:10px 0 13px}
+.meta{font-size:12px;gap:7px}
+#synopsis,.card{grid-column:1/-1}#synopsis{margin:0;font-size:14px}
+h2{font-size:18px}.choice>*{padding:9px 6px}footer{font-size:12px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-#hero img.portrait{left:37%;width:63%;object-position:50% 44%;mask-image:linear-gradient(90deg,transparent,#000 45%)}
-@media(max-width:720px){#hero img.portrait{left:0;width:100%;mask-image:none;object-position:center 38%}.filters button{padding:0 8px;font-size:12px}#genres{scrollbar-width:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap row">
-<a class="logo" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#ff513c"/><path d="M11 7L25 16L11 25Z" fill="white"/></svg>CINE<span>VAULT</span></a>
-<nav><button id="browse" aria-pressed="true">Discover</button><button id="list" aria-pressed="false">Watchlist <span id="total">0</span></button></nav>
-<label class="search row"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" placeholder="Search films, directors, years…" aria-label="Search films, directors or years"></label>
-</div></header>
+<div class="wrap">
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#edc77f" stroke="none"/><path d="M11 7L25 16L11 25Z" fill="#071510" stroke="none"/></svg>CINE<span>VAULT</span></div>
+<button id="language" lang="bn">বাংলা</button></header>
 <main>
-<section id="hero" aria-label="Spotlight"><div class="wrap"><div id="feature" aria-live="polite"></div></div>
-<div id="pager" class="row"><span></span><button id="prev" aria-label="Previous film">❮</button><button id="next" aria-label="Next film">❯</button></div></section>
-<section class="wrap" id="library">
-<div class="row between"><div class="row"><h2 id="heading">Explore films</h2><span id="count" aria-live="polite"></span></div>
-<div class="row filters">
-<button id="random">⤨ &nbsp; Pick for me</button>
-<select id="length" aria-label="Running time"><option value="">Any length</option><option value="short">Under 90 min</option><option value="mid">90–120 min</option><option value="long">Over 120 min</option></select>
-<select id="sort" aria-label="Sort by"><option>Featured</option><option>Newest</option><option>Oldest</option><option>A–Z</option><option>Shortest</option></select>
-</div></div>
-<div class="row" id="genres" aria-label="Genres"></div>
-<div id="grid"></div>
-<div id="empty" hidden><h3></h3><button>Explore all films</button></div>
-</section></main>
-<footer><div class="wrap row between"><div>CineVault • Film discovery guide<br>Watchlist saved in this browser only. Availability varies by region.</div>
-<div>Film data from <a href="https://github.com/janaipakos/ghibliapi">Studio Ghibli API</a> and editorial selections.<br>Artwork via <a href="https://www.themoviedb.org/">TMDB</a> and Pinterest. Independent of TMDB.</div></div></footer>
-<dialog id="film" aria-labelledby="name"><button class="close" aria-label="Close film details">✕</button><div id="info"></div></dialog>
-<script>
+<figure><span>AVENGERS<br>DOOMSDAY</span><img fetchpriority="high" src="https://i.pinimg.com/1200x/cb/09/11/cb09119585a6a77efd2d740a374fd7c7.jpg" alt="Avengers: Doomsday poster" onerror="this.hidden=true"></figure>
+<section>
+<div class="intro">
+<div class="headline">
+<div class="eyebrow" id="featured">Featured film</div>
+<h1 lang="en">Avengers: <span>Doomsday</span></h1>
+<div class="meta">2026<i></i><span id="genre">Action / Sci-Fi</span><i></i>Marvel Studios</div>
+</div>
+<p id="synopsis">The Avengers, the Fantastic Four and their allies face a common enemy in Doctor Doom.</p>
+</div>
+<div class="card">
+<div class="row" aria-live="polite"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path id="lock" d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg><span id="heading"></span></h2><span id="count"></span></div>
+<div id="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<p id="instruction" role="status"></p>
+<div id="options" hidden>
+<button class="primary" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.5 10.5l7-4M8.5 13.5l7 4"/></svg><span id="shareLabel"></span></button>
+<div class="choice"><button id="copy"></button><a class="action" rel="noopener noreferrer" target="_blank" id="telegram"></a></div>
+</div>
+<div id="pending" hidden><button id="confirm" class="primary"></button><button id="cancel"></button></div>
+<div id="unlocked" hidden></div>
+<noscript>Enable JavaScript to use the five-share counter.</noscript>
+<small id="notice"></small><small id="warning" role="alert" hidden></small>
+<details><summary id="faq"></summary><p id="answer"></p></details>
+</div>
+</section>
+</main>
+<footer><span id="footer"></span><a href="https://movies.disney.com/avengers-doomsday" target="_blank" rel="noopener noreferrer" id="official"></a></footer>
+</div><script>
 'use strict';
-// Title, year, minutes, director, genres, artwork, trailer, synopsis, backdrop, original title
-const catalog = [
-["Interstellar","2014","168","Christopher Nolan","Sci-Fi Drama","gEU2QniE6E77NI6lCU6MxlNBvIx","z4zTaTV4CH5","A pilot leaves his children on a failing Earth to search for a new home. Across a wormhole, every hour costs him years." ,""],
-["Dune: Part Two","2024","166","Denis Villeneuve","Sci-Fi Adventure","1pdfLvkbY9ohJlCjQH2CZjjYVvJ","Way9Dexny3w","On Arrakis, Paul finds a place among the Fremen and a future he fears in their prophecies.",""],
-["Spider-Man: Across the Spider-Verse","2023","140","Joaquim Dos Santos, Kemp Powers & Justin K. Thompson","Animation Action","8Vt6mWEReuy4Of61Lnj5Xj704m8","shW9i6k8cB0","Miles Morales meets a society of Spider-People whose rules put his family at risk."],
-["Parasite","2019","132","Bong Joon Ho","Thriller Drama","7IiTTgloJzvGI1TAYymCfbfl3vT","5xH0HfJHsaY","One tutoring job gives a struggling family a foothold in a wealthy Seoul household."],
-["Avengers: Doomsday","2026","0","Anthony & Joe Russo","Action Sci-Fi","pin","","Heroes from across the Marvel universe face Doctor Doom. See Disney for release details and previews."],
-["Oppenheimer","2023","180","Christopher Nolan","Drama History","8Gxv8gSFCU0XGDykEGv7zR1n2ua","uYPbbksJxIg","A physicist looks back on the wartime project that made him famous as a hearing threatens his career."],
-["Everything Everywhere All at Once","2022","139","Daniel Kwan & Daniel Scheinert","Comedy Sci-Fi","w3LxiVYdWWRvEVdn5RYq6jIqkb1","wxN1T1uxQ2g","A laundromat owner visits lives she might have lived while trying to reach her daughter in this one."],
-["The Dark Knight","2008","152","Christopher Nolan","Action Thriller","qJ2tW6WMUDux911r6m7haRef0WH","EXeTwQWrcwY","The Joker turns Gotham’s trust in its heroes into a dangerous experiment."],
-["Coco","2017","105","Lee Unkrich","Animation Fantasy","gGEsBPAijhVUFoiNpgZXqRVWJt2","Ga6RYejo6Hk","A boy follows a guitar into the Land of the Dead to uncover the story behind his family’s ban on music."],
-["Inception","2010","148","Christopher Nolan","Sci-Fi Thriller","oYuLEt3zVCKq57qu2F8dT7NIa6f","YoHD9XEInc0","A thief who steals secrets from dreams takes on the delicate task of planting an idea."],
-["La La Land","2016","128","Damien Chazelle","Romance Drama","uDO8zWDhfWwoFdKS4fzkUJt0Rf0","0pdqf4P9MB8","An actor and a jazz pianist fall in love in Los Angeles as their careers pull them in different directions."],
-["Mad Max: Fury Road","2015","120","George Miller","Action Adventure","8tZYtuWezp8JbcsvHYO0O46tFbo","hEJnMQG9ev8","Furiosa leads an escape across the desert with an unwilling passenger chained to the convoy."],
-["The Matrix","1999","136","Lana & Lilly Wachowski","Sci-Fi Action","f89U3ADr1oiB1s9GkdPOEpXUk5H","vKQi3bBA1y8","A programmer follows a mysterious message into the world behind his everyday reality."],
-["Whiplash","2014","106","Damien Chazelle","Drama","7fn624j5lj3xTme2SgiLCeuedmO","7d_jQycdQGo","An ambitious jazz drummer earns a place in an ensemble run by a punishing conductor."],
-["The Grand Budapest Hotel","2014","100","Wes Anderson","Comedy Adventure","eWdyYQreja6JGCzqHWXpWHDrrPo","1Fg5iWmQjwk","A lobby boy helps a concierge untangle a disputed inheritance in a changing Europe."],
-["Inside Out","2015","95","Pete Docter","Animation Comedy","2H1TmgdfNtsKlU9jKdeNyYL5y8T","yRUAzGQ3nSY","A move to San Francisco throws the emotions running Riley’s inner world into disarray."],
-["Arrival","2016","116","Denis Villeneuve","Sci-Fi Drama","x2FJsf1ElAgr63Y3PNPtJrcmpoe","tFMo3UJ4B4g","A linguist begins a conversation with alien visitors and learns to see time differently."],
-["The Shawshank Redemption","1994","142","Frank Darabont","Drama","9cqNxx0GxF0bflZmeSMuL5tnGzr","PLl99DlL6b4","Two men build a friendship over decades inside a Maine prison."],
-["The Godfather","1972","175","Francis Ford Coppola","Drama Crime","3bhkrj58Vtu7enYsRolD1fZdja1","","A reluctant son returns home and is drawn into his father’s criminal empire."],
-["Pulp Fiction","1994","154","Quentin Tarantino","Crime Thriller","d5iIlFn5s0ImszYzBPb8JPIfbXD","","A boxer, two hitmen and a pair of robbers cross paths in Los Angeles."],
-["Castle in the Sky","1986","124","Hayao Miyazaki","Animation Adventure","npOnzAbLh6VOIu3naU5QaEcTepo","","Two children follow a mysterious crystal to a city above the clouds.","3cyjYtLWCBE1uvWINHFsFnE8LUK","天空の城ラピュタ"],
-["Grave of the Fireflies","1988","89","Isao Takahata","Animation Drama","qG3RYlIVpTYclR9TYIsy8p7m7AT","","Two siblings try to survive in Japan during the final months of World War II.","vkZSd0Lp8iCVBGpFH9L7LzLusjS","火垂るの墓"],
-["My Neighbor Totoro","1988","86","Hayao Miyazaki","Animation Fantasy","rtGDOeG9LzoerkDGZF9dnVeLppL","","Two sisters move to the countryside and meet a quiet giant in the woods.","etqr6fOOCXQOgwrQXaKwenTSuzx","となりのトトロ"],
-["Kiki's Delivery Service","1989","102","Hayao Miyazaki","Animation Fantasy","7nO5DUMnGUuXrA4r2h6ESOKQRrx","","A young witch starts a courier service in a seaside town.","h5pAEVma835u8xoE60kmLVopLct","魔女の宅急便"],
-["Only Yesterday","1991","118","Isao Takahata","Animation Drama","xjJU6rwzLX7Jk8HFQfVW6H5guMC","","On a trip to the countryside, Taeko revisits her fifth-grade memories.","isCrlWWI4JrdLKAUAwFb5cjAsH4","おもひでぽろぽろ"],
-["Porco Rosso","1992","93","Hayao Miyazaki","Animation Adventure","byKAndF6KQSDpGxp1mTr23jPbYp","","A pilot with a curious curse patrols the Adriatic skies.","nAeCzilMRXvGaxiCpv63ZRVRVgh","紅の豚"],
-["Pom Poko","1994","119","Isao Takahata","Animation Comedy","kowo9E1e1JcWLXj9cCvAOFZcy5n","","A community of shape-shifting tanuki tries to protect its forest.","jScPd0u0jeo66l8gwDl7W9hDUnM","平成狸合戦ぽんぽこ"],
-["Whisper of the Heart","1995","111","Yoshifumi Kondō","Animation Romance","5E3Hvbu0bg38ouYf6chGftVGqZ7","","A library card leads a young reader to an aspiring violin maker.","fRtaDgmj0CirvqFUG1XN48BDY1l","耳をすませば"],
-["Princess Mononoke","1997","134","Hayao Miyazaki","Animation Adventure","jHWmNr7m544fJ8eItsfNk8fs2Ed","","A cursed prince walks into a conflict between a mining settlement and the spirits of the forest.","6pTqSq0zYIWCsucJys8q5L92kUY","もののけ姫"],
-["My Neighbors the Yamadas","1999","104","Isao Takahata","Animation Comedy","wTGuHmMIBBgKakY80J1D52VvQKI","","Family life unfolds in a series of watercolor sketches.","nDOsicEg4RHDq0t23JKGSb58z6u","ホーホケキョ となりの山田くん"],
-["Spirited Away","2001","124","Hayao Miyazaki","Animation Fantasy","39wmItIWsg5sZMyRUHLkWBcuVCM","","In a bathhouse for spirits, Chihiro must find work and remember her name to bring her parents home.","bSXfU4dwZyBA1vMmXvejdRXBvuF","千と千尋の神隠し"],
-["The Cat Returns","2002","75","Hiroyuki Morita","Animation Fantasy","avPMO5cnaGHgLaNiAIhy33WoQLm","","Saving a cat brings Haru an unexpected royal proposal.","d4BTZvckFTthyhGX27LZnWxl0tl","猫の恩返し"],
-["Howl's Moving Castle","2004","119","Hayao Miyazaki","Animation Fantasy","TkTPELv4kC3u1lkloush8skOjE","","A young hat maker seeks refuge from a curse in a wandering castle.","hjlvbMKhQm7N8tYynr8yQ8GBmqe","ハウルの動く城"],
-["Tales from Earthsea","2006","116","Gorō Miyazaki","Animation Adventure","67yYwCPq7NbxSF6BIIXCMD34sY0","","A wizard and a prince investigate a world slipping out of balance.","j276noIGGmfi66EnCfewsL2OVTX","ゲド戦記"],
-["Ponyo","2008","100","Hayao Miyazaki","Animation Fantasy","mikKSEdk5kLhflWXbp4S5mmHsDo","","A small fish dreams of joining her friend on land.","6a1qZ1qat26mAIK3Lq8iYdGpyHm","崖の上のポニョ"],
-["Arrietty","2010","94","Hiromasa Yonebayashi","Animation Adventure","oc2OB2KDmSRDMelKEAA1n4YRQL0","","A tiny girl living beneath the floorboards is spotted on her first borrowing expedition.","7Z7WVzJsSReG8B0CaPk0bvWD7tK","借りぐらしのアリエッティ"],
-["From Up on Poppy Hill","2011","91","Gorō Miyazaki","Animation Romance","rRLYX4RZIyloHSJwvZKAhphAjiB","","Two students campaign to save their school clubhouse in 1960s Yokohama.","xtPBZYaWQMQxRpy7mkdk5n1bTxs","コクリコ坂から"],
-["The Wind Rises","2013","126","Hayao Miyazaki","Animation History","jfwSexzlIzaOgxP9A8bTA6t8YYb","","An engineer pursues his dreams of flight as Japan approaches war.","stM3jlD4nSJhlvR2DE7XnB0eN25","風立ちぬ"],
-["The Tale of the Princess Kaguya","2013","137","Isao Takahata","Animation Fantasy","mWRQNlWXYYfd2z4FRm99MsgHgiA","","A bamboo cutter finds a tiny child who grows up longing for the hills of her childhood.","lMaWlYThCSnsmW3usxWTpSuyZp1","かぐや姫の物語"],
-["When Marnie Was There","2014","103","Hiromasa Yonebayashi","Animation Drama","vug1dvDI1tSa60Z8qjCuUE7ntkO","","A summer by the marsh brings Anna a mysterious new friend.","axUX7urQDwCGQ9qbgh2Yys7qY9J","思い出のマーニー"]
-];
-const $=s=>document.querySelector(s);
-const films=catalog.map(([title,year,min,director,genres,poster,trailer,story,wide,original],id)=>({
-  title,year,min:+min,director,tags:genres.split(' '),poster,trailer,story,wide,original,id,
-  slug:title.toLowerCase().replace(/[^a-z0-9]+/g,'-'),
-}));
-const spotlight=[30,1,28,0,32];
-const modal=$('#film'), query=$('#query'), duration=$('#length'), sort=$('#sort');
-const key='cinevault.watchlist.v2';
-let saved=new Set(), genre='All', onlySaved=false, slide=0, results=[];
-try {
-  const stored=JSON.parse(localStorage.getItem(key));
-  if(Array.isArray(stored))saved=new Set(films.filter(f=>stored.includes(f.slug)).map(f=>f.slug));
-} catch {}
-const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="'+d+'"/></svg>';
-const bookmark=icon('M6 3H18V21L12 17L6 21Z');
-const play=icon('M6 4L20 12L6 20Z');
-const art=(f,wide=false)=>f.poster==='pin'?'https://i.pinimg.com/1200x/cb/09/11/cb09119585a6a77efd2d740a374fd7c7.jpg':
-  'https://image.tmdb.org/t/p/'+(wide?'w1280/'+f.wide:'w342/'+f.poster)+'.jpg';
-document.addEventListener('error',e=>{
-  const img=e.target;
-  if(img.tagName!=='IMG')return;
-  if(img.dataset.fallback){
-    img.className='portrait';
-    img.src=img.dataset.fallback;
-    delete img.dataset.fallback;
-  }else img.remove();
-},true);
-function cover(f){
-  return `<div class="cover" style="--h:${f.id*47}"><span aria-hidden="true">${f.title}</span><img loading="lazy" alt="" src="${art(f)}"></div>`;
+const $=id=>document.getElementById(id);
+const url='https://freemediabuzz-debug.github.io/CINEVAULT/';
+const destination='https://learnify69.github.io/FTG-BOX/';
+const title='Avengers: Doomsday (2026) • CineVault';
+const key='cinevault.doomsday.v3';
+const nativeShare=typeof navigator.share==='function';
+const words={
+  featured:['Featured film','ফিচারড সিনেমা'],
+  genre:['Action / Sci-Fi','অ্যাকশন / সাই-ফাই'],
+  synopsis:['The Avengers, the Fantastic Four and their allies face a common enemy in Doctor Doom.','ডক্টর ডুমের মুখোমুখি হতে একসঙ্গে লড়বে অ্যাভেঞ্জার্স, ফ্যান্টাস্টিক ফোর ও তাদের মিত্ররা।'],
+  copy:['Copy link','লিংক কপি করুন'],
+  telegram:['Telegram ↗','টেলিগ্রাম ↗'],
+  confirm:['I sent this share ✓','আমি শেয়ার করেছি ✓'],
+  cancel:['Not sent • Go back','পাঠাইনি • ফিরে যান'],
+  faq:['How are shares counted?','শেয়ার কীভাবে গণনা করা হয়?'],
+  answer:['Send this page to someone who wants it. Return and confirm each send once. Opening a share window or copying the link alone never counts. Your browser saves the count locally. We cannot verify delivery or see recipients.','আগ্রহী কাউকে এই পেজটি পাঠিয়ে ফিরে আসুন। প্রতিবার পাঠানোর পর একবার নিশ্চিত করুন। শুধু শেয়ার উইন্ডো খোলা বা লিংক কপি করলে গণনা হবে না। এই ব্রাউজারেই অগ্রগতি সেভ হয়। কে পেয়েছেন বা মেসেজ পৌঁছেছে কি না, আমরা দেখতে পাই না।'],
+  notice:['FTG Box is an external site with ads and possible pop-ups. Full movie availability is unverified.','FTG Box একটি বাইরের সাইট। সেখানে বিজ্ঞাপন ও পপ-আপ থাকতে পারে। পুরো সিনেমা পাওয়া যাবে কি না যাচাই করা যায়নি।'],
+  footer:['CineVault • Independent fan page','CineVault • স্বাধীন ফ্যান পেজ'],
+  official:['Official movie info ↗','সিনেমার অফিসিয়াল তথ্য ↗']
+};
+let count=0,bn=false,attempt='',temporary=false,busy=false,error='';
+function read(){
+  try{
+    const n=Number(localStorage.getItem(key));
+    count=Number.isInteger(n)&&n>=0&&n<=5?n:0;
+    bn=localStorage.getItem(key+'.lang')==='bn';
+  }catch{temporary=true}
 }
-function meta(f){
-  return `<div class="meta">${f.year} <b>·</b> ${f.tags.join(' / ')} ${f.min?'<b>·</b> '+Math.floor(f.min/60)+'h '+f.min%60+'m':''}</div>`;
+function save(k,value){
+  try{localStorage.setItem(k,String(value))}catch{temporary=true}
 }
-const external=(url,label,cls='')=>`<a class="btn ${cls}" target="_blank" rel="noopener noreferrer" href="${url}">${label}</a>`;
-function preview(f){
-  if(f.poster==='pin')return external('https://movies.disney.com/avengers-doomsday','Disney previews ↗','primary');
-  return f.trailer?external('https://www.youtube.com/watch?v='+f.trailer,play+' Watch trailer','primary'):
-    external('https://www.youtube.com/results?search_query='+encodeURIComponent(f.title+' '+f.year+' official trailer'),'Find trailer ↗','primary');
-}
-function saveButton(f,compact=false){
-  const on=saved.has(f.slug);
-  return `<button class="${compact?'save':'saved'}" data-save="${f.id}" aria-label="Watchlist for ${f.title}" aria-pressed="${on}">${on?icon('M4 12L10 18L20 6'):bookmark}${compact?'':on?'Saved':'Watchlist'}</button>`;
-}
-function feature(){
-  const f=films[spotlight[slide]];
-  $('#feature').innerHTML=`<img fetchpriority="high" class="${f.wide?'':'portrait'}" data-fallback="${art(f)}" src="${f.wide?art(f,true):art(f).replace('/w342/','/w780/')}" alt=""><div class="kicker">In the spotlight</div><h1>${f.title}</h1>${meta(f)}<p>${f.story}</p><div class="row">${preview(f)}<button data-film="${f.id}">Film details ↗</button></div>`;
-  $('#pager span').textContent='0'+(slide+1)+' / 05';
-}
-$('#prev').onclick=()=>{slide=(slide+spotlight.length-1)%spotlight.length;feature()};
-$('#next').onclick=()=>{slide=(slide+1)%spotlight.length;feature()};
-const genres=['All',...new Set(films.flatMap(f=>f.tags))];
-$('#genres').innerHTML=genres.map(g=>`<button data-tag="${g}">${g}</button>`).join('');
-const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’:-]/g,'');
+const t=(en,bd)=>bn?bd:en;
+const num=n=>String(n).replace(/\d/g,x=>bn?'০১২৩৪৫৬৭৮৯'[x]:x);
 function render(){
-  const terms=normalize(query.value.trim()).split(/\s+/);
-  results=films.filter(f=>{
-    if(onlySaved&&!saved.has(f.slug))return false;
-    if(genre!=='All'&&!f.tags.includes(genre))return false;
-    if(duration.value&&(!f.min||(f.min<90?'short':f.min<=120?'mid':'long')!==duration.value))return false;
-    const haystack=normalize([f.title,f.original,f.director,f.year,...f.tags,f.original?'ghibli':''].join(' '));
-    return terms.every(t=>haystack.includes(t));
-  });
-  const order=[null,(a,b)=>b.year-a.year,(a,b)=>a.year-b.year,(a,b)=>a.title.localeCompare(b.title),(a,b)=>(a.min||999)-(b.min||999)][sort.selectedIndex];
-  if(order)results.sort(order);
-  $('#hero').hidden=onlySaved||!!query.value.trim();
-  $('#heading').textContent=onlySaved?'My watchlist':query.value.trim()?'Search results':'Explore films';
-  $('#count').textContent=results.length+(results.length===1?' film':' films');
-  $('#total').textContent=saved.size;
-  $('#list').setAttribute('aria-pressed',onlySaved);
-  $('#browse').setAttribute('aria-pressed',!onlySaved);
-  document.querySelectorAll('[data-tag]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tag===genre));
-  $('#grid').innerHTML=results.map(f=>`<article><button class="tile" data-film="${f.id}" title="${f.title}">${cover(f)}<strong>${f.title}</strong><small>${f.year} &nbsp;·&nbsp; ${f.tags[0]}</small></button>${saveButton(f,true)}</article>`).join('');
-  $('#empty').hidden=!!results.length;
-  $('#random').disabled=!results.length;
-  $('#empty h3').textContent=onlySaved&&!saved.size?'Save a film using its bookmark to see it here.':'No matches. Try a different title or filter.';
-}
-function reset(list=false){
-  onlySaved=list;genre='All';query.value='';sort.selectedIndex=duration.selectedIndex=0;
-  $('#genres').scrollLeft=0;render();window.scrollTo(0,0);
-}
-$('#browse').onclick=$('#empty button').onclick=()=>reset();
-$('#list').onclick=()=>reset(true);
-query.oninput=duration.onchange=sort.onchange=render;
-function openFilm(f){
-  history.replaceState(null,'','#film/'+f.slug);
-  details(f);
-}
-function details(f){
-  const search=encodeURIComponent(f.title);
-  const score=m=>m.tags.filter(g=>f.tags.includes(g)).length+Number(m.director===f.director);
-  const related=films.filter(m=>m!==f&&score(m)).sort((a,b)=>score(b)-score(a)).slice(0,3);
-  $('#info').innerHTML=`<div class="details">${cover(f)}<div>
-    <div class="kicker">Film guide</div><h2 id="name">${f.title}</h2>${meta(f)}
-    <small>${f.original?f.original+' · ':''}Directed by ${f.director}</small>
-    <p>${f.story}</p><div class="row">${preview(f)}${saveButton(f)}
-    ${external('https://www.justwatch.com/us/search?q='+search,'JustWatch US ↗')}
-    ${external('https://www.imdb.com/find/?q='+search+'&s=tt','IMDb search ↗')}
-    <button id="copy">Copy link</button></div><div role="status" id="status"></div></div></div>
-    <div class="related"><h3>More like this</h3><div class="row">${related.map(m=>`<button data-film="${m.id}">${m.title}</button>`).join('')}</div></div>`;
-  $('#copy').onclick=async()=>{
-    const status=$('#status');
-    try{await navigator.clipboard.writeText(location.href);status.textContent='Link copied.'}
-    catch{const input=document.createElement('input');input.value=location.href;input.readOnly=true;status.replaceChildren(input);input.select()}
-  };
-  if(!modal.open)modal.showModal();
-  modal.scrollTop=0;$('.close').focus();
-}
-$('.close').onclick=()=>modal.close();
-modal.onclose=()=>history.replaceState(null,'',location.pathname+location.search);
-function route(){
-  const match=films.find(f=>location.hash==='#film/'+f.slug);
-  if(match)details(match);else if(modal.open)modal.close();
-}
-window.onhashchange=route;
-$('#random').onclick=()=>{if(results.length)openFilm(results[Math.floor(Math.random()*results.length)])};
-document.addEventListener('click',e=>{
-  const button=e.target.closest('button');
-  if(!button)return;
-  const d=button.dataset;
-  if(d.tag){genre=d.tag;render()}
-  if(d.film!==undefined)openFilm(films[d.film]);
-  if(d.save!==undefined){
-    const f=films[d.save],inModal=modal.contains(button);
-    saved.has(f.slug)?saved.delete(f.slug):saved.add(f.slug);
-    try{localStorage.setItem(key,JSON.stringify([...saved]))}
-    catch{$('footer .wrap div').textContent='Storage unavailable. Watchlist kept for this session only.'}
-    render();
-    if(inModal)button.outerHTML=saveButton(f);
-    const target=$(inModal?'#info .saved':'#grid [data-save="'+f.id+'"]')||$('#list');
-    target.focus({preventScroll:true});
+  document.documentElement.lang=bn?'bn':'en';
+  $('language').textContent=t('বাংলা','English');
+  $('language').lang=t('bn','en');
+  for(const [id,pair] of Object.entries(words))$(id).textContent=pair[+bn];
+  const done=count===5;
+  $('heading').textContent=done?t('FTG Box unlocked','FTG Box আনলক হয়েছে'):t('Share to unlock','শেয়ার করে আনলক করুন');
+  $('count').textContent=num(count)+' / '+num(5);
+  $('lock').setAttribute('d',done?'M7 10V7a5 5 0 0 1 10 0M9 16l2 2 4-4':'M7 10V7a5 5 0 0 1 10 0v3M12 15v2');
+  [...$('steps').children].forEach((el,i)=>el.classList.toggle('done',i<count));
+  $('instruction').textContent=done?t('All five shares confirmed. Open FTG Box in a new tab below.','পাঁচটি শেয়ার নিশ্চিত হয়েছে। নিচের বাটনে FTG Box নতুন ট্যাবে খুলবে।'):
+    attempt==='copy'?t('Link copied. Paste it into a message and send it before confirming.','লিংক কপি হয়েছে। মেসেজে পেস্ট করে পাঠানোর পর নিশ্চিত করুন।'):
+    attempt?t('Did you send the page? Confirm only if you sent it.','পেজটি কি পাঠিয়েছেন? পাঠিয়ে থাকলেই নিশ্চিত করুন।'):
+    t('Share this page five times to reveal the FTG Box link. Return here after each send to confirm it.','FTG Box লিংক পেতে এই পেজটি পাঁচবার শেয়ার করুন। প্রতিবার পাঠানোর পর এখানে ফিরে এসে নিশ্চিত করুন।');
+  $('options').hidden=done||!!attempt;
+  $('pending').hidden=done||!attempt;
+  $('shareLabel').textContent=t('Share','শেয়ার')+' '+num(count+1)+' / '+num(5)+(nativeShare?'':t(' via email',' ইমেইলে'));
+  $('unlocked').hidden=!done;
+  $('unlocked').replaceChildren();
+  if(done){
+    const a=document.createElement('a');
+    a.href=destination;a.target='_blank';a.rel='noopener noreferrer';a.className='action primary';a.id='destination';
+    a.textContent=t('Open FTG Box ↗','FTG Box খুলুন ↗');
+    $('unlocked').append(a);
   }
+  $('warning').textContent=error||(temporary?t('Progress is temporary because storage is unavailable.','স্টোরেজ বন্ধ থাকায় অগ্রগতি সাময়িক।'):'');
+  $('warning').hidden=!$('warning').textContent;
+}
+function begin(mode){
+  if(count===5||attempt)return;
+  attempt=mode;error='';render();
+}
+$('language').onclick=()=>{bn=!bn;save(key+'.lang',bn?'bn':'en');render()};
+$('telegram').href='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(title);
+$('telegram').onclick=e=>{if(busy||attempt||count>=5)e.preventDefault();else setTimeout(()=>begin('telegram'),0)};
+async function send(mode){
+  if(busy||attempt||count>=5)return;
+  busy=true;error='';
+  try{
+    if(mode==='copy'){
+      try{await navigator.clipboard.writeText(url)}
+      catch{
+        const box=document.createElement('textarea');box.value=url;box.readOnly=true;
+        document.body.append(box);box.select();
+        try{if(!document.execCommand('copy'))throw Error('copy')}finally{box.remove()}
+      }
+    }else if(nativeShare)await navigator.share({title,text:title,url});
+    else location.href='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(url);
+    begin(mode);
+  }catch(e){
+    error=e.name==='AbortError'?t('Share canceled. Your count is unchanged.','শেয়ার বাতিল হয়েছে। কাউন্ট পরিবর্তন হয়নি।'):t('Could not share. Try another option.','শেয়ার করা যায়নি। অন্য অপশন ব্যবহার করুন।');
+    render();
+  }finally{busy=false}
+}
+$('copy').onclick=()=>send('copy');
+$('share').onclick=()=>send('share');
+$('cancel').onclick=()=>{attempt='';render();$('share').focus()};
+$('confirm').onclick=()=>{
+  if(!attempt||count>=5)return;
+  attempt='';count++;save(key,count);render();
+  $(count===5?'destination':'share').focus();
+};
+window.addEventListener('storage',e=>{
+  if(e.key===key||e.key===null){read();attempt='';render()}
 });
-feature();render();route();
+read();render();
 </script>
-</body>
-</html>
+</body></html>
