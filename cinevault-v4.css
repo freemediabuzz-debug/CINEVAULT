@@ -41,8 +41,8 @@ h2 svg{color:var(--gold)}
 #steps i{height:7px;flex:1;border-radius:8px;background:#ffffff21}
 #steps .done{background:linear-gradient(90deg,#35cc92,#86efc0);box-shadow:0 0 10px #60ffc544}
 #instruction{font-size:15px;margin:13px 0 15px}
-.apps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-.apps>*{grid-column:span 2;min-width:0;padding:14px 4px;color:white;gap:8px;font-size:15px;box-shadow:0 6px 16px #0003}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.apps>*{min-width:0;padding:14px 4px;color:white;gap:8px;font-size:15px;box-shadow:0 6px 16px #0003}
 .apps svg{width:23px;height:23px;fill:currentColor;stroke:none}
 #facebook{background:linear-gradient(115deg,#1668ef,#074abb)}
 #messenger{background:linear-gradient(130deg,#236cfa,#742fd7 63%,#b12588)}
@@ -50,10 +50,7 @@ h2 svg{color:var(--gold)}
 #locked,#destination{width:100%;min-height:52px;margin:14px 0 0;font-size:17px}
 #locked{color:#c0cec9;background:#02090855;border-style:dashed;cursor:not-allowed}
 #destination{color:#141810;background:linear-gradient(105deg,#ffe8b0,#eab358);box-shadow:0 7px 25px #eab35833;font-weight:800}
-#instagram,#tiktok{grid-column:span 3}
 #instagram{background:linear-gradient(115deg,#a733ae,#c02164 58%,#b44916)}
-#tiktok{background:#101016;border-color:#ffffff40}
-#tiktok svg{filter:drop-shadow(-1.5px -1px #25f4ee) drop-shadow(1.5px 1px #fe2c55)}
 #fallback{display:flex;flex-wrap:wrap;gap:8px}
 #fallback textarea{border:1px solid var(--line);border-radius:10px;background:#0003;color:inherit}
 #fallback>*{flex:auto}
@@ -121,8 +118,6 @@ h1 span{background-image:linear-gradient(174deg,#fffade 14%,#ffd88f 50%,#c58b38 
 #messenger{background:linear-gradient(128deg,#126ce4,#7134df 52%,#c32186)}
 #whatsapp{background:linear-gradient(125deg,#07895d,#00523f)}
 #instagram{background:linear-gradient(115deg,#6738ce,#be216e 47%,#c53731 80%,#ed8526)}
-#tiktok{background:linear-gradient(120deg,#134348,#11121b 34%,#15131c 68%,#512034)}
-#tiktok svg{background:none;box-shadow:none}
 #locked,#destination{border-radius:15px;min-height:55px}
 #locked{background:linear-gradient(115deg,#25322c,#15221f);border:1px solid #fcd89338;color:#e3ddc9}
 #locked svg{color:var(--gold)}
@@ -145,8 +140,8 @@ summary{color:#eddaae;padding:5px 0}
 @media(max-width:365px){.card{padding:12px}.apps .action{font-size:10.5px}.card h2{font-size:16px;gap:6px}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
 figure:hover img{transform:scale(1.035)}
-.apps .action:before,#destination:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 29%,#fff3,transparent 71%);transform:translateX(-110%)}
-.apps .action:hover:before,#destination:hover:before{animation:glint .65s ease-out}
+#destination:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 29%,#fff3,transparent 71%);transform:translateX(-110%)}
+#destination:hover:before{animation:glint .65s ease-out}
 @keyframes glint{to{transform:translateX(110%)}}
 .apps .action:hover,#destination:hover{transform:translateY(-3px);box-shadow:inset 0 1px #fff5,0 8px 16px #0006;border-color:#fffb}
 }
@@ -154,3 +149,49 @@ figure:hover img{transform:scale(1.035)}
 .apps .action:active,#destination:active,.trailer:active,button:enabled:active{transform:scale(.965)}
 }
 @media(prefers-reduced-motion:reduce),(hover:none){button:hover:not(:disabled),.action:hover,.trailer:hover{transform:none}}
+
+/* Four equal share actions */
+#options{gap:13px;isolation:isolate}
+#facebook{--accent:#54aeff;background:linear-gradient(120deg,#277df6,#1049bd 72%,#12348c)}
+#messenger{--accent:#d185ff;background:linear-gradient(125deg,#215fe7,#722ddd 54%,#b01a83)}
+#whatsapp{--accent:#39edac;background:linear-gradient(120deg,#009661,#00684f 67%,#064837)}
+#instagram{--accent:#ff9267;background:radial-gradient(ellipse at 100% 110%,#ffac35,transparent 48%),linear-gradient(125deg,#712cd5,#bd205d 68%,#de3b2b)}
+#options .action{
+ --delay:0s;flex-direction:row;justify-content:flex-start;gap:13px;
+ padding:12px 16px;min-height:72px;border-radius:19px;
+ font-size:16px;letter-spacing:.1px;border-color:#fff5;
+ box-shadow:inset 0 1px #fff4,inset 0 -4px #0002,0 4px 0 #01070680,0 8px 18px #0003;
+ background-size:125% 100%;transition:transform .22s,box-shadow .25s,background-position .4s;
+ -webkit-tap-highlight-color:transparent
+}
+#options .action:nth-child(2){--delay:.14s}
+#options .action:nth-child(3){--delay:.28s}
+#options .action:nth-child(4){--delay:.42s}
+#options svg{width:43px;height:43px;padding:9px;border-radius:50%;background:linear-gradient(140deg,#fff4,#fff1);box-shadow:inset 0 0 0 1px #fff4,0 4px 10px #0002}
+#options .action:before,#options .action:after{content:"";position:absolute;pointer-events:none}
+#options .action:before{inset:0;background:linear-gradient(110deg,transparent 32%,#fff3 49%,transparent 66%);transform:translateX(-110%)}
+#options .action:after{width:8px;height:8px;right:20px;border:solid #fffd;border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .25s}
+@media(max-width:920px) and (min-width:761px),(max-width:530px){
+ #options{gap:10px}
+ #options .action{flex-direction:column;justify-content:center;gap:5px;padding:10px 2px 12px;font-size:clamp(13px,3.6vw,15px)}
+ #options .action:after{top:15px;right:14px;width:6px;height:6px;opacity:.72}
+}
+@media(prefers-reduced-motion:no-preference){
+ #options .action{animation:rise .48s cubic-bezier(.2,.85,.3,1.25) var(--delay) backwards}
+ #options .action:before{animation:sweep 8s calc(1s + var(--delay)) infinite}
+ #options svg{animation:pop .6s ease-out var(--delay) backwards}
+ #steps .done{animation:light .45s ease-out}
+ @keyframes rise{from{opacity:0;transform:translateY(12px) scale(.95)}}
+ @keyframes sweep{0%{transform:translateX(-110%)}14%,100%{transform:translateX(110%)}}
+ @keyframes pop{from{transform:scale(.68) rotate(-20deg)}70%{transform:scale(1.1) rotate(5deg)}}
+ @keyframes light{from{transform:scaleX(.4);opacity:.4}}
+ @keyframes bounceIcon{35%{transform:rotate(-12deg) translateY(-3px) scale(1.12)}70%{transform:rotate(7deg) scale(1.05)}}
+ #options .action:is(:focus-visible,:active) svg{animation:bounceIcon .5s ease-out}
+ #options .action:active{transform:translateY(3px) scale(.96);box-shadow:inset 0 3px 9px #0004,0 0 18px color-mix(in srgb,var(--accent) 40%,transparent)}
+ @media(hover:hover){
+ #options .action:hover:not(:active){transform:translateY(-4px);background-position:100% 0;box-shadow:inset 0 1px #fff6,0 5px 0 #0004,0 10px 24px color-mix(in srgb,var(--accent) 30%,transparent)}
+ #options .action:hover svg{animation:bounceIcon .55s ease-out}
+ #options .action:hover:after{transform:translateX(4px) rotate(45deg)}
+ }
+}
+@media(prefers-reduced-motion:reduce){#options .action:before,#options .action:after{animation:none;transition:none}}

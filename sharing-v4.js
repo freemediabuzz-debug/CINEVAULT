@@ -17,7 +17,7 @@ const words={
  about:['About the film','সিনেমা সম্পর্কে'],
  story:['The Russo brothers return to the Avengers after Infinity War and Endgame. This time the heroes have to work with people from worlds they barely know. The trailer raises a question that matters as much as who can stop Doom. Who can they trust?','ইনফিনিটি ওয়ার ও এন্ডগেমের পর আবার অ্যাভেঞ্জার্সের পরিচালনায় ফিরেছেন রুশো ভাইয়েরা। এবার নায়কদের পাশে লড়তে হবে অন্য জগতের অপরিচিত মানুষদের। ডুমকে কে থামাবে, তার পাশাপাশি ট্রেলারটি আরেকটি প্রশ্ন তোলে। এই লড়াইয়ে কাকে বিশ্বাস করা যায়?'],
  directors:['Directors','পরিচালক'],writers:['Writers','চিত্রনাট্য'],cast:['Selected cast','অভিনয়ে'],
- hint:['For Instagram or TikTok, choose the app in the share menu if shown, or paste the link in a chat.','শেয়ার মেনুতে Instagram বা TikTok থাকলে বেছে নিন। না থাকলে চ্যাটে লিংক পেস্ট করুন।'],
+ hint:['For Instagram, choose the app in the share menu if shown, or paste the link in a chat.','শেয়ার মেনুতে Instagram থাকলে বেছে নিন। না থাকলে চ্যাটে লিংক পেস্ট করুন।'],
  confirm:['✓ I shared it','✓ শেয়ার করেছি'],cancel:['Go back','ফিরে যান'],
  faq:['How does the counter work?','শেয়ার কীভাবে গণনা হয়?'],
  answer:['Choose any of the five apps. Send this page to interested people, then return and confirm each share once. Opening an app alone never counts. The count stays in this browser. We cannot verify delivery or see recipients.','পাঁচটি অ্যাপের যেকোনোটি বেছে নিন। আগ্রহী কাউকে পেজটি পাঠিয়ে এখানে ফিরে প্রতিবার একবার নিশ্চিত করুন। শুধু অ্যাপ খুললে কাউন্ট বাড়বে না। অগ্রগতি এই ব্রাউজারে সেভ হয়। কে পেয়েছেন বা মেসেজ পৌঁছেছে কি না আমরা দেখতে পাই না।'],
@@ -29,13 +29,12 @@ let count=0,bn=false,attempt='',temporary=false,copied=false,copyId=0;
 const chats={
   Messenger:'https://www.facebook.com/messages/new/',
   Instagram:'https://www.instagram.com/direct/new/',
-  TikTok:'https://www.tiktok.com/messages'
 };
 const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
   (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
 const messengerURL=url+'trailer.html';
 const linkFor=app=>app==='Messenger'?messengerURL:url;
-const direct=app=>app==='Instagram'||app==='TikTok';
+const direct=app=>app==='Instagram';
 let opened=false,handedOff=false;
 const shareData={text:url};
 function canShareLink(){
@@ -117,13 +116,12 @@ function render(){
     field.setAttribute('aria-label','CineVault URL');
     $('copyLink').textContent=copied?t('Copy again','আবার কপি করুন'):t('Copy link','লিংক কপি করুন');
     $('messages').href=chats[attempt];
-    $('messages').textContent=attempt==='Instagram'?t('New Instagram message ↗','Instagram মেসেজ লিখুন ↗'):dm?t('TikTok messages ↗','TikTok মেসেজ ↗'):t('Open Messenger ↗','Messenger খুলুন ↗');
+    $('messages').textContent=attempt==='Instagram'?t('New Instagram message ↗','Instagram মেসেজ লিখুন ↗'):t('Open Messenger ↗','Messenger খুলুন ↗');
     $('posterFile').hidden=attempt!=='Messenger';
     $('posterFile').textContent=t('Save poster ↓','পোস্টার সেভ করুন ↓');
     $('guide').hidden=false;
     $('guide').textContent=
       attempt==='Messenger'?t('No preview? Save the poster and attach it in the chat.','প্রিভিউ না দেখালে পোস্টার সেভ করে চ্যাটে ছবি হিসেবে দিন।'):
-      attempt==='TikTok'?t('In TikTok, choose Inbox → Chat, select a friend and paste the link.','TikTok-এ Inbox → Chat থেকে বন্ধু বেছে লিংক পেস্ট করুন।'):
       t('In Instagram, go to Messages → New message, select a friend and paste the link.','Instagram-এ Messages → New message থেকে বন্ধু বেছে লিংক পেস্ট করুন।');
   }
   $('locked').hidden=done;
