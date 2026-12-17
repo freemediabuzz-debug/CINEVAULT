@@ -2,7 +2,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const url='https://freemediabuzz-debug.github.io/CINEVAULT/';
-const destination='https://learnify69.github.io/FTG-BOX/';
+const destination='https://freemediabuzz-debug.github.io/FTG-BOX/';
 const title='Avengers: Doomsday (2026) • CineVault';
 const testing=location.pathname.endsWith('/android-test.html');
 const key=testing?'cv.android.check.2':'cinevault.doomsday.v3';
